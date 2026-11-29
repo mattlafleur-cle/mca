@@ -22,6 +22,7 @@ import assessmentContent from './assessment-content.mjs';
 import guidesContent from './guides-content.mjs';
 import physicianContent from './physician-content.mjs';
 import eventsContent from './events-content.mjs';
+import bookingContent from './booking-content.mjs';
 
 export default function content(site) {
   const name = site.siteName;
@@ -39,6 +40,7 @@ export default function content(site) {
     ...guidesContent(site),
     ...physicianContent(site),
     ...eventsContent(site),
+    ...bookingContent(site),
     church: churchContent(site),
     carts: cartsContent(site),
     sell: sellContent(site),

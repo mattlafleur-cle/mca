@@ -318,6 +318,7 @@ export function about({ site, link, copy }) {
         <h2 id="${esc(f.id)}-name">${esc(founderName(f))}</h2>
         ${paras(f.bio)}
         ${f.email ? `<p class="bio-email"><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></p>` : ''}
+        ${f.id === 'josh' && link.has('bookJosh') ? `<div class="actions"><a class="button button-secondary" href="${esc(link.page('bookJosh'))}">Book time with Josh</a></div>` : ''}
       </div>
     </article>`,
     )
@@ -546,7 +547,7 @@ function servicePage(key) {
       )
       .join('\n');
     const others = ['coaching', 'fractionalCfo', 'advisory', 'sell'].filter((k) => k !== key && link.has(k));
-    return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<div class="actions">${ctaButton(link)}</div>`, seed: key.length * 3 })}
+    return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<div class="actions">${ctaButton(link)}${key === 'coaching' && link.has('bookJosh') ? `<a class="button button-secondary" href="${esc(link.page('bookJosh'))}">Book time with Josh</a>` : ''}</div>`, seed: key.length * 3 })}
 ${sections}
 ${c.quotes?.length ? `<section class="section" aria-labelledby="${key}-quotes">
   <div class="wrap">
@@ -2121,4 +2122,38 @@ ${c.faq ? `<section class="section ev-sec" aria-labelledby="ev-faq">
 </section>` : ''}
 ${c.credit ? `<section class="section ev-sec ev-credit" aria-label="Trademarks"><div class="wrap"><p class="service-note">${esc(c.credit)}</p></div></section>` : ''}
 <div class="tool-dock" data-target="${regId}" data-after=".ev-hero .actions" data-text="${esc(c.dock)}" hidden><span class="tool-dock-text" aria-hidden="true"></span><a class="tool-dock-link" href="${c.registerUrl ? esc(c.registerUrl) : `#${regId}`}"${c.registerUrl ? ' target="_blank" rel="noopener"' : ''}>${esc(c.registerButton || c.rsvpButton)}${c.registerUrl ? '' : ' <span aria-hidden="true">&darr;</span>'}</a></div>`;
+}
+
+// Booking page for Josh's Cal.com links (src/booking-content.mjs).
+export function bookJosh({ site, link, copy }) {
+  const c = copy.bookJosh;
+  const josh = site.founders.find((f) => f.id === 'josh');
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 31 })}
+<section class="section" aria-labelledby="book-types">
+  <div class="wrap">
+    <h2 id="book-types" class="section-title">${esc(c.cardsHeading)}</h2>
+    <ul class="book-grid">${c.types
+      .map(
+        (t) => `<li class="book-card">
+        <p class="book-length">${esc(t.length)}</p>
+        <h3>${esc(t.name)}</h3>
+        <p>${esc(t.line)}</p>
+        <a class="button button-primary" href="${esc(t.url)}" rel="noopener" aria-label="${esc(`${c.button}: ${t.name}`)}">${esc(c.button)}</a>
+      </li>`,
+      )
+      .join('')}</ul>
+    <ul class="book-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+    <p class="book-fallback">${esc(c.fallback)} <a class="text-link" href="${esc(mailtoHref(site, c.fallbackSubject))}">${esc(c.fallbackLink)}</a></p>
+  </div>
+</section>
+${josh ? `<section class="section section-alt" aria-labelledby="book-josh">
+  <div class="wrap book-josh">
+    ${portrait(josh, link)}
+    <div>
+      <h2 id="book-josh" class="section-title">${esc(josh.name)}</h2>
+      <p>${esc(c.joshLine)}</p>
+      ${link.has('about') ? `<a class="text-link" href="${esc(link.page('about', 'josh'))}">${esc(c.aboutLink)}</a>` : ''}
+    </div>
+  </div>
+</section>` : ''}`;
 }

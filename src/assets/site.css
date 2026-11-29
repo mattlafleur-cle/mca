@@ -1417,3 +1417,26 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
   .ev-hero-media img { aspect-ratio: 16 / 10; }
   .ev-hero-media figcaption { display: none; }
 }
+
+/* Book with Josh (/book-with-josh/), 2026-11-29. */
+.book-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.book-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.4rem 1.4rem 1.5rem; background: var(--paper-card); border: 1px solid var(--rule); border-top: 4px solid var(--maple); }
+.book-card:nth-child(2) { border-top-color: var(--brand-orange); }
+.book-card:nth-child(3) { border-top-color: var(--brand-red); }
+.book-card h3, .book-card p { margin: 0; }
+.book-card .button { margin-top: auto; align-self: flex-start; }
+.book-card p:not(.book-length) { color: var(--ink-muted); padding-bottom: 0.4rem; }
+.book-length { font-size: var(--step--1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--maple-ink); }
+.book-notes { margin: 1.5rem 0 0; padding-left: 1.2rem; color: var(--ink-muted); }
+.book-notes li + li { margin-top: 0.3rem; }
+.book-fallback { margin: 1rem 0 0; }
+.book-fallback .text-link, .book-josh .text-link { display: inline-block; padding-block: 0.7rem; }
+.book-josh { display: flex; align-items: center; gap: 1.5rem; }
+.book-josh .portrait { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; flex: none; }
+.book-josh .section-title { margin-bottom: 0.4rem; }
+.book-josh p { margin: 0 0 0.5rem; }
+@media (max-width: 52rem) { .book-grid { grid-template-columns: 1fr; } }
+@media (max-width: 30rem) { .book-josh { flex-direction: column; align-items: flex-start; } }
+/* About bios: let long emails and roles wrap so narrow phones never scroll sideways (2026-11-29). */
+.bio-email, .bio-email a, .person-role { overflow-wrap: anywhere; }
+.section-title + .book-grid { margin-top: clamp(1.25rem, 1rem + 1vw, 2rem); }
