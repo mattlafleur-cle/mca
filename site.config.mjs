@@ -78,8 +78,9 @@ export default {
     shareUrl: 'https://forms.close.com/034fJ4emUWp6r3M41yNoqm',
     script: 'https://webforms.closeiocdn.com/webforms.js',
   },
-  bookingUrl: 'https://fantastical.app/mattlafleur/maple-creek-advisors',
-  // Must match the meeting length configured in Fantastical.
+  // Matt's Cal.com intro call (switched from Fantastical Openings on 2026-11-30).
+  bookingUrl: 'https://cal.com/mattlafleur/20-minute-intro-call-with-maple-creek-advisors',
+  // Must match the meeting length configured in Cal.com.
   bookingLength: '20-minute',
 
   // BUILD: peer community plus method, led by Josh and Matt. The page links out only to the destination below.

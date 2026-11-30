@@ -36,7 +36,7 @@ Nothing on this list has been signed off. Since 2026-09-29 the review site is li
 - [x] **Shared inbox.** Every page now uses hello@maplecreekadvisors.com (Matt, 2026-10-12). Setting: `contact.recipients` in `site.config.mjs`. Send a test message to confirm it reaches both Josh and Matt.
 - [ ] **Test the contact path end to end.** Send a message from a phone and a desktop email client and confirm both founders receive it.
 - [ ] **Response time.** None is promised. Add `contact.responseTime` only if the founders commit to one.
-- [x] **Booking link.** https://fantastical.app/mattlafleur/maple-creek-advisors (20-minute intro conversation, Matt's Fantastical Openings), set 2026-09-29. Every primary button now says "Schedule a conversation" and opens it; email stays on the Contact page as a backup. If the meeting length changes in Fantastical, update `bookingLength` in `site.config.mjs`.
+- [x] **Booking link.** https://cal.com/mattlafleur/20-minute-intro-call-with-maple-creek-advisors (20-minute intro call on Matt's Cal.com, replacing Fantastical on 2026-11-30; first set 2026-09-29). Every primary button now says "Schedule a conversation" and opens it; email stays on the Contact page as a backup. If the meeting length changes in Cal.com, update `bookingLength` in `site.config.mjs`.
 - [ ] **Address and phone.** None are shown. Decide whether either should appear.
 
 ## Domain, indexing, and hosting
