@@ -152,6 +152,8 @@ export default {
     {
       id: 'matt',
       email: 'matt@maplecreekadvisors.com',
+      // Direct link to Matt's Cal.com page for the About button (2026-11-30); /book-with-matt/ stays hidden for now.
+      bookingUrl: 'https://cal.com/mattlafleur',
       name: 'Matt LaFleur',
       role: 'Financial clarity, strategy, and operations',
       knowsAbout: ['Fractional CFO services', 'Financial reporting', 'Cash flow forecasting', 'Nonprofit and church finance', 'The 6 Types of Working Genius', 'Practical AI for small organizations'],

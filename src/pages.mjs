@@ -319,6 +319,7 @@ export function about({ site, link, copy }) {
         ${paras(f.bio)}
         ${f.email ? `<p class="bio-email"><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></p>` : ''}
         ${f.id === 'josh' && link.has('bookJosh') ? `<div class="actions"><a class="button button-secondary" href="${esc(link.page('bookJosh'))}">Book time with Josh</a></div>` : ''}
+        ${f.bookingUrl ? `<div class="actions"><a class="button button-secondary" href="${esc(f.bookingUrl)}" rel="noopener">Book time with ${esc(f.name.split(' ')[0])}</a></div>` : ''}
       </div>
     </article>`,
     )
