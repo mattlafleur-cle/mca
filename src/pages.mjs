@@ -2124,10 +2124,12 @@ ${c.credit ? `<section class="section ev-sec ev-credit" aria-label="Trademarks">
 <div class="tool-dock" data-target="${regId}" data-after=".ev-hero .actions" data-text="${esc(c.dock)}" hidden><span class="tool-dock-text" aria-hidden="true"></span><a class="tool-dock-link" href="${c.registerUrl ? esc(c.registerUrl) : `#${regId}`}"${c.registerUrl ? ' target="_blank" rel="noopener"' : ''}>${esc(c.registerButton || c.rsvpButton)}${c.registerUrl ? '' : ' <span aria-hidden="true">&darr;</span>'}</a></div>`;
 }
 
-// Booking page for Josh's Cal.com links (src/booking-content.mjs).
-export function bookJosh({ site, link, copy }) {
-  const c = copy.bookJosh;
-  const josh = site.founders.find((f) => f.id === 'josh');
+// Booking pages (/book-with-josh/, /book-with-matt/): one card per booking type, linking to that person's booking page
+// (src/booking-content.mjs). A type with no url yet shows a disabled "Not open yet" button.
+export function bookingPage({ site, link, copy, route }) {
+  const c = copy[route.key];
+  const person = [...site.founders, ...(site.team || [])].find((f) => f.id === c.person);
+  const first = person ? person.name.split(' ')[0].toLowerCase() : 'person';
   return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 31 })}
 <section class="section" aria-labelledby="book-types">
   <div class="wrap">
@@ -2138,7 +2140,9 @@ export function bookJosh({ site, link, copy }) {
         <p class="book-length">${esc(t.length)}</p>
         <h3>${esc(t.name)}</h3>
         <p>${esc(t.line)}</p>
-        <a class="button button-primary" href="${esc(t.url)}" rel="noopener" aria-label="${esc(`${c.button}: ${t.name}`)}">${esc(c.button)}</a>
+        ${t.url
+          ? `<a class="button button-primary" href="${esc(t.url)}" rel="noopener" aria-label="${esc(`${c.button}: ${t.name}`)}">${esc(c.button)}</a>`
+          : `<span class="button button-primary is-pending" aria-disabled="true">${esc(c.pendingButton || 'Not open yet')}</span>`}
       </li>`,
       )
       .join('')}</ul>
@@ -2146,13 +2150,13 @@ export function bookJosh({ site, link, copy }) {
     <p class="book-fallback">${esc(c.fallback)} <a class="text-link" href="${esc(mailtoHref(site, c.fallbackSubject))}">${esc(c.fallbackLink)}</a></p>
   </div>
 </section>
-${josh ? `<section class="section section-alt" aria-labelledby="book-josh">
+${person ? `<section class="section section-alt" aria-labelledby="book-${first}">
   <div class="wrap book-josh">
-    ${portrait(josh, link)}
+    ${portrait(person, link)}
     <div>
-      <h2 id="book-josh" class="section-title">${esc(josh.name)}</h2>
-      <p>${esc(c.joshLine)}</p>
-      ${link.has('about') ? `<a class="text-link" href="${esc(link.page('about', 'josh'))}">${esc(c.aboutLink)}</a>` : ''}
+      <h2 id="book-${first}" class="section-title">${esc(person.name)}</h2>
+      <p>${esc(c.personLine)}</p>
+      ${link.has('about') ? `<a class="text-link" href="${esc(link.page('about', person.id))}">${esc(c.aboutLink)}</a>` : ''}
     </div>
   </div>
 </section>` : ''}`;

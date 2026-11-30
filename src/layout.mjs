@@ -88,7 +88,9 @@ export function routes(site) {
     { key: 'holidayParty', label: 'Holiday Party', path: '/holiday-party/', file: 'holiday-party.html', out: 'holiday-party/index.html', standalone: true, template: 'eventPage' },
     // Physician practice page and owner guides (published 2026-11-18). Indexed, in the sitemap, and in the footer.
     { key: 'physicianPractices', label: 'Physician practices', path: '/physician-practices/', file: 'physician-practices.html', out: 'physician-practices/index.html', standalone: true, footer: true },
-    { key: 'bookJosh', label: 'Book with Josh', path: '/book-with-josh/', file: 'book-with-josh.html', out: 'book-with-josh/index.html', standalone: true },
+    { key: 'bookJosh', label: 'Book with Josh', path: '/book-with-josh/', file: 'book-with-josh.html', out: 'book-with-josh/index.html', standalone: true, template: 'bookingPage' },
+    // Hidden and unindexed until Matt's booking links replace the placeholders in src/booking-content.mjs.
+    { key: 'bookMatt', label: 'Book with Matt', path: '/book-with-matt/', file: 'book-with-matt.html', out: 'book-with-matt/index.html', hidden: true, noindex: true, template: 'bookingPage' },
     { key: 'guides', label: 'Guides', path: '/guides/', file: 'guides.html', out: 'guides/index.html', standalone: true, footer: true },
     ...ownerGuideRoutes(site),
     { key: 'notFound', label: 'Page not found', path: '/404.html', file: '404.html', out: '404.html', hidden: true },

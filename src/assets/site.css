@@ -1440,3 +1440,4 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 /* About bios: let long emails and roles wrap so narrow phones never scroll sideways (2026-11-29). */
 .bio-email, .bio-email a, .person-role { overflow-wrap: anywhere; }
 .section-title + .book-grid { margin-top: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.book-card .button.is-pending { opacity: 0.55; cursor: default; pointer-events: none; }
