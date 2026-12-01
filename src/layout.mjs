@@ -1,11 +1,51 @@
 // Shared page shell, header, footer, and small components.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import workingGeniusGuides, { typeSlugs, industrySlugs } from './working-genius-guides-content.mjs';
+import guidesContent, { guideSlugs } from './guides-content.mjs';
 
 export const esc = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// Owner guides under /guides/ (src/guides-content.mjs), rendered by the shared guideArticle template.
+function ownerGuideRoutes(site) {
+  const guides = guidesContent(site);
+  return guideSlugs.map((slug) => {
+    const g = guides[`guide-${slug}`];
+    return {
+      key: `guide-${slug}`,
+      label: g.headline,
+      path: `/guides/${slug}/`,
+      file: `guides-${slug}.html`,
+      out: `guides/${slug}/index.html`,
+      standalone: true,
+      template: 'guideArticle',
+      parent: 'guides',
+      article: true,
+    };
+  });
+}
+
 // Route table. `path` is the clean production URL; `file` is the flat file used for the artifact preview.
+function guideRoutes(site) {
+  const guides = workingGeniusGuides(site);
+  return [...typeSlugs, ...industrySlugs].map((slug) => {
+    const g = guides[`wg-${slug}`];
+    return {
+      key: `wg-${slug}`,
+      // Types use their name (Wonder); industries drop the 'Working Genius for' prefix (Construction and the trades).
+      label: g.name || g.headline.replace(/^Working Genius for /, '').replace(/^./, (ch) => ch.toUpperCase()),
+      path: `/working-genius/${slug}/`,
+      file: `working-genius-${slug}.html`,
+      out: `working-genius/${slug}/index.html`,
+      standalone: true,
+      guide: g.template === 'wgType' ? 'type' : 'industry',
+      template: g.template,
+      parent: 'workingGenius',
+    };
+  });
+}
+
 export function routes(site) {
   const list = [
     { key: 'home', label: 'Home', path: '/', file: 'index.html', out: 'index.html' },
@@ -15,6 +55,7 @@ export function routes(site) {
     { key: 'fractionalCfo', label: 'Fractional CFO', path: '/fractional-cfo/', file: 'fractional-cfo.html', out: 'fractional-cfo/index.html', service: true },
     { key: 'advisory', label: 'Business advisory', path: '/business-advisory/', file: 'business-advisory.html', out: 'business-advisory/index.html', service: true },
     { key: 'sell', label: 'Selling your business', path: '/sell-your-business/', file: 'sell-your-business.html', out: 'sell-your-business/index.html', service: true },
+    { key: 'speaking', label: 'Speaking', path: '/speaking/', file: 'speaking.html', out: 'speaking/index.html', service: true },
     // Grow pages: in the top menu under "Grow", in the footer services list, and indexed.
     { key: 'growTeam', label: 'Grow your team', path: '/grow-your-team/', file: 'grow-your-team.html', out: 'grow-your-team/index.html', service: true, grow: true },
     { key: 'growBusiness', label: 'Grow your business', path: '/grow-your-business/', file: 'grow-your-business.html', out: 'grow-your-business/index.html', service: true, grow: true },
@@ -27,12 +68,31 @@ export function routes(site) {
     // Standalone page for churches: published and indexed, but not linked from the menu, footer, or Home.
     { key: 'church', label: 'Churches', path: '/church/', file: 'church.html', out: 'church/index.html', standalone: true },
     { key: 'carts', label: 'Golf cart businesses', path: '/carts/', file: 'carts.html', out: 'carts/index.html', standalone: true },
+    // Interactive tools: indexed, in the sitemap, and listed under the Tools menu.
+    { key: 'assessment', label: 'Owner Freedom Assessment', path: '/owner-freedom-assessment/', file: 'owner-freedom-assessment.html', out: 'owner-freedom-assessment/index.html', standalone: true, tool: true },
+    { key: 'timeBack', label: 'Owner Freedom Calculator', path: '/owner-freedom-calculator/', file: 'owner-freedom-calculator.html', out: 'owner-freedom-calculator/index.html', standalone: true, tool: true },
+    { key: 'profit', label: 'Profit Levers Calculator', path: '/profit-levers-calculator/', file: 'profit-levers-calculator.html', out: 'profit-levers-calculator/index.html', standalone: true, tool: true },
+    { key: 'noAlumni', label: 'Maple Creek Advisors and No Alumni', path: '/no-alumni/', file: 'no-alumni.html', out: 'no-alumni/index.html', standalone: true },
     { key: 'announcement', label: 'Announcement', path: '/announcement/', file: 'announcement.html', out: 'announcement/index.html', standalone: true },
     { key: 'onboarding', label: 'Onboarding', path: '/onboarding/', file: 'onboarding.html', out: 'onboarding/index.html', hidden: true, noindex: true },
     { key: 'clients', label: 'Client updates', path: '/client-updates/', file: 'client-updates.html', out: 'client-updates/index.html', hidden: true, noindex: true },
     { key: 'brands', label: 'Family of brands', path: '/brands/', file: 'brands.html', out: 'brands/index.html', hidden: true, noindex: true },
     // Event page for Josh's J-TEC session (2026-11-11). Unlisted and noindex; /JTEC/ redirects here (see scripts/build.mjs).
     { key: 'jtec', label: 'J-TEC', path: '/jtec/', file: 'jtec.html', out: 'jtec/index.html', hidden: true, noindex: true },
+    // Working Genius guides: one page per type and per industry, under /working-genius/. Indexed and in the
+    // sitemap; reached from the Working Genius page. `template` names the shared renderer in src/pages.mjs.
+    ...guideRoutes(site),
+    // December 2026 events. Indexed and linked from the home page; retire after the events (drop the routes and the
+    // home cards, or mark them hidden) so past events do not linger.
+    { key: 'workshop', label: 'Working Genius Workshop', path: '/working-genius-workshop/', file: 'working-genius-workshop.html', out: 'working-genius-workshop/index.html', standalone: true, template: 'eventPage' },
+    { key: 'holidayParty', label: 'Holiday Party', path: '/holiday-party/', file: 'holiday-party.html', out: 'holiday-party/index.html', standalone: true, template: 'eventPage' },
+    // Physician practice page and owner guides (published 2026-11-18). Indexed, in the sitemap, and in the footer.
+    { key: 'physicianPractices', label: 'Physician practices', path: '/physician-practices/', file: 'physician-practices.html', out: 'physician-practices/index.html', standalone: true, footer: true },
+    { key: 'bookJosh', label: 'Book with Josh', path: '/book-with-josh/', file: 'book-with-josh.html', out: 'book-with-josh/index.html', standalone: true, template: 'bookingPage' },
+    // Hidden and unindexed until Matt's booking links replace the placeholders in src/booking-content.mjs.
+    { key: 'bookMatt', label: 'Book with Matt', path: '/book-with-matt/', file: 'book-with-matt.html', out: 'book-with-matt/index.html', hidden: true, noindex: true, template: 'bookingPage' },
+    { key: 'guides', label: 'Guides', path: '/guides/', file: 'guides.html', out: 'guides/index.html', standalone: true, footer: true },
+    ...ownerGuideRoutes(site),
     { key: 'notFound', label: 'Page not found', path: '/404.html', file: '404.html', out: '404.html', hidden: true },
   ];
   return list.filter((r) => r.key !== 'build' || site.build.showPage);
@@ -108,7 +168,27 @@ export function contourSvg({ width = 640, height = 520, lines = 11, seed = 3, cl
 }
 
 // Two lanes (people and numbers) that meet in one plan. Labels are real text so they scale.
-export function lanesDiagram() {
+export function lanesDiagram({ owner = false } = {}) {
+  if (owner) {
+    // Three lanes (home page): the owner, the people, and the numbers join into one plan.
+    return `<figure class="lanes">
+  <svg viewBox="0 0 560 300" role="img" aria-labelledby="lanes-title">
+    <title id="lanes-title">Three lines, labeled the owner, the people, and the numbers, start apart and join into a single line labeled one plan.</title>
+    <path class="lane lane-owner" d="M24 40 C 190 40, 250 150, 360 150"/>
+    <path class="lane lane-people" d="M24 150 L 360 150"/>
+    <path class="lane lane-numbers" d="M24 260 C 190 260, 250 150, 360 150"/>
+    <path class="lane lane-plan" d="M360 150 L 536 150"/>
+    <circle class="lane-dot" cx="24" cy="40" r="6"/>
+    <circle class="lane-dot" cx="24" cy="150" r="6"/>
+    <circle class="lane-dot" cx="24" cy="260" r="6"/>
+    <circle class="lane-join" cx="360" cy="150" r="9"/>
+    <text x="40" y="26" class="lane-label">The owner</text>
+    <text x="40" y="136" class="lane-label">The people</text>
+    <text x="40" y="290" class="lane-label">The numbers</text>
+    <text x="536" y="134" class="lane-label" text-anchor="end">One plan</text>
+  </svg>
+</figure>`;
+  }
   return `<figure class="lanes">
   <svg viewBox="0 0 560 240" role="img" aria-labelledby="lanes-title">
     <title id="lanes-title">Two lines, one labeled the people side and one labeled the numbers side, start apart and join into a single line labeled one plan.</title>
@@ -140,16 +220,16 @@ export function ctaButton(link, { variant = 'primary', text } = {}) {
 
 function header(site, link, current) {
   const items = routes(site).filter((r) => !r.hidden && !r.service && !r.standalone && r.key !== 'home' && r.key !== 'contact');
-  const grow = routes(site).filter((r) => r.grow);
-  const inGrow = grow.some((r) => r.key === current);
-  // "Grow" is a disclosure menu: <details> keeps it usable without JavaScript and by keyboard.
-  const growItem = grow.length
-    ? `<li class="nav-group"><details${inGrow ? ' class="is-current"' : ''}><summary>Grow</summary><ul>${grow
-        .map((r) => `<li><a href="${esc(link.page(r.key))}"${r.key === current ? ' aria-current="page"' : ''}>${esc(r.label)}</a></li>`)
-        .join('')}</ul></details></li>`
-    : '';
+  // "Grow" and "Tools" are disclosure menus: <details> keeps them usable without JavaScript and by keyboard.
+  const group = (label, list) =>
+    list.length
+      ? `<li class="nav-group"><details${list.some((r) => r.key === current) ? ' class="is-current"' : ''}><summary>${esc(label)}</summary><ul>${list
+          .map((r) => `<li><a href="${esc(link.page(r.key))}"${r.key === current ? ' aria-current="page"' : ''}>${esc(r.label)}</a></li>`)
+          .join('')}</ul></details></li>`
+      : '';
+  const menus = group('Grow', routes(site).filter((r) => r.grow)) + group('Tools', routes(site).filter((r) => r.tool));
   const navItems = items
-    .map((r) => `<li><a href="${esc(link.page(r.key))}"${r.key === current ? ' aria-current="page"' : ''}>${esc(r.label)}</a></li>${r.key === 'services' ? growItem : ''}`)
+    .map((r) => `<li><a href="${esc(link.page(r.key))}"${r.key === current ? ' aria-current="page"' : ''}>${esc(r.label)}</a></li>${r.key === 'services' ? menus : ''}`)
     .join('');
   return `<header class="site-header">
   <div class="wrap header-inner">
@@ -165,7 +245,7 @@ function header(site, link, current) {
 
 function footer(site, link) {
   const items = routes(site).filter((r) => !r.hidden && !r.service && !r.standalone);
-  const services = routes(site).filter((r) => r.service);
+  const services = routes(site).filter((r) => r.service || r.footer);
   const year = new Date().getFullYear();
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
@@ -183,7 +263,7 @@ function footer(site, link) {
       <ul>${site.contact.recipients.map((e) => `<li><a href="mailto:${esc(e)}">${esc(e)}</a></li>`).join('')}</ul>
     </div>
   </div>
-  ${site.location.areasServed?.length ? `<div class="wrap footer-areas"><p><span class="footer-label">Areas we serve</span> ${esc(site.location.areasServed.join(', '))}, and communities across ${esc(site.location.region)}.</p></div>` : ''}
+  ${site.location.showAreasInFooter && site.location.areasServed?.length ? `<div class="wrap footer-areas"><p><span class="footer-label">Areas we serve</span> ${esc(site.location.areasServed.join(', '))}, and communities across ${esc(site.location.region)}.</p></div>` : ''}
   <div class="wrap footer-base"><p>&copy; ${year} ${esc(site.siteName)}</p>${site.footerNote ? `<p>${esc(site.footerNote)}</p>` : ''}</div>
 </footer>`;
 }
@@ -256,6 +336,110 @@ export function structuredData(site, route, meta) {
       url: `${base}${route.path}`,
     });
   }
+  // Services page: the full service catalog, and the free tools, as structured data.
+  if (route.key === 'services' && meta.glance?.length) {
+    const table = Object.fromEntries(routes(site).map((r) => [r.key, r]));
+    const url = (it) => (it.key && table[it.key] ? `${base}${table[it.key].path}` : `${base}${route.path}#${it.anchor}`);
+    org.hasOfferCatalog = {
+      '@type': 'OfferCatalog',
+      name: `${site.siteName} services`,
+      itemListElement: meta.glance.map((g) => ({
+        '@type': 'OfferCatalog',
+        name: g.need,
+        itemListElement: g.items.map((it) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: it.text, url: url(it), provider: { '@id': orgId } } })),
+      })),
+    };
+    const tools = (meta.toolsLinks || []).filter((t) => table[t.key]);
+    if (tools.length) {
+      graph.push({
+        '@type': 'ItemList',
+        '@id': `${base}${route.path}#tools`,
+        name: 'Free tools for business owners',
+        itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.text, url: `${base}${table[t.key].path}` })),
+      });
+    }
+  }
+  // No Alumni page: No Alumni as its own organization (not sameAs), with its co-founders linked by person id.
+  if (route.key === 'noAlumni') {
+    graph.push({
+      '@type': 'Organization',
+      '@id': 'https://www.noalumni.com/#organization',
+      name: 'No Alumni',
+      url: 'https://www.noalumni.com/',
+      description: 'A Northeast Ohio company and movement that celebrates every path to success and helps teams, schools, and organizations build workplaces where people thrive.',
+      founder: ['greg', 'matt'].map((id) => ({ '@id': `${base}/about/#${id}` })),
+    });
+  }
+  // Event pages: one upcoming Event node. Town only, no street (scripts/check.mjs keeps addresses out of structured data).
+  if (meta.event && meta.venue) {
+    graph.push({
+      '@type': 'Event',
+      '@id': `${base}${route.path}#event`,
+      name: meta.event.name,
+      description: meta.description,
+      startDate: meta.event.start,
+      endDate: meta.event.end,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: meta.venue.name, address: { '@type': 'PostalAddress', addressLocality: meta.venue.town, addressRegion: meta.venue.region, addressCountry: 'US' } },
+      organizer: { '@id': orgId },
+      url: `${base}${route.path}`,
+      ...(meta.ogImage ? { image: `${base}/assets/${meta.ogImage}` } : {}),
+      ...(meta.event.performers?.length ? { performer: meta.event.performers.map((id) => ({ '@id': `${base}/about/#${id}` })) } : {}),
+      ...(meta.event.free ? { isAccessibleForFree: true } : {}),
+      offers: {
+        '@type': 'Offer',
+        price: meta.event.price || '0',
+        priceCurrency: 'USD',
+        availability: meta.event.availability || 'https://schema.org/InStock',
+        url: meta.event.offerUrl || `${base}${route.path}#register`,
+        ...(meta.event.validThrough ? { validThrough: meta.event.validThrough } : {}),
+      },
+    });
+  }
+  // Speaking page: past sessions with full details as Event nodes, with the speaker as performer.
+  // Town only, no street: scripts/check.mjs keeps street addresses out of structured data.
+  if (route.key === 'speaking') {
+    for (const r of (meta.recent || []).filter((x) => x.isoDate && x.venue)) {
+      // Performers: speaker ids when a session has more than one presenter, else the speaker's name.
+      const everyone = [...site.founders, ...(site.team || [])];
+      const performers = r.speakerIds ? r.speakerIds.map((id) => everyone.find((x) => x.id === id)).filter(Boolean) : everyone.filter((x) => x.name === r.speaker);
+      graph.push({
+        '@type': 'Event',
+        name: `${r.title}, ${r.event}`,
+        startDate: r.isoDate,
+        ...(r.isoEnd ? { endDate: r.isoEnd } : {}),
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: { '@type': 'Place', name: r.venue, address: { '@type': 'PostalAddress', addressLocality: r.place.split(',')[0], addressRegion: r.region || 'OH', addressCountry: 'US' } },
+        description: r.detail,
+        ...(performers.length ? { performer: performers.length === 1 ? { '@id': `${base}/about/#${performers[0].id}` } : performers.map((x) => ({ '@id': `${base}/about/#${x.id}` })) } : {}),
+      });
+    }
+  }
+  // Pages under a parent (the Working Genius guides): a breadcrumb trail, and for type pages a defined term.
+  if (route.parent) {
+    const table = Object.fromEntries(routes(site).map((r) => [r.key, r]));
+    const parent = table[route.parent];
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${base}${route.path}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: parent.label, item: `${base}${parent.path}` },
+        { '@type': 'ListItem', position: 3, name: route.label, item: `${base}${route.path}` },
+      ],
+    });
+    if (route.guide === 'type') {
+      graph.push({
+        '@type': 'DefinedTerm',
+        '@id': `${base}${route.path}#term`,
+        name: `${meta.name} (The 6 Types of Working Genius)`,
+        description: meta.answer,
+        inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'The 6 Types of Working Genius' },
+      });
+    }
+  }
   // Dated, attributed pages: a WebPage node with last-modified date and reviewers (people by id).
   if (meta.dateModified) {
     const people = [...site.founders, ...(site.team || [])];
@@ -268,8 +452,25 @@ export function structuredData(site, route, meta) {
       description: meta.description,
       dateModified: meta.dateModified,
       isPartOf: { '@id': `${base}/#website` },
-      about: { '@id': `${base}${route.path}#service` },
+      about: route.guide === 'type' ? { '@id': `${base}${route.path}#term` } : meta.serviceType ? { '@id': `${base}${route.path}#service` } : { '@id': orgId },
+      ...(route.parent ? { breadcrumb: { '@id': `${base}${route.path}#breadcrumb` } } : {}),
       ...(reviewers.length ? { reviewedBy: reviewers.map((id) => ({ '@id': `${base}/about/#${id}` })) } : {}),
+    });
+  }
+  // Owner guides: an Article attributed to the reviewing team members.
+  if (route.article) {
+    const people = [...site.founders, ...(site.team || [])];
+    const authors = (meta.reviewedBy || []).filter((id) => people.some((p) => p.id === id));
+    graph.push({
+      '@type': 'Article',
+      '@id': `${base}${route.path}#article`,
+      headline: meta.headline,
+      description: meta.description,
+      url: `${base}${route.path}`,
+      ...(meta.dateModified ? { dateModified: meta.dateModified } : {}),
+      ...(authors.length ? { author: authors.map((id) => ({ '@id': `${base}/about/#${id}` })) } : {}),
+      publisher: { '@id': orgId },
+      mainEntityOfPage: { '@id': `${base}${route.path}#webpage` },
     });
   }
   if (meta.datePublished) {
@@ -310,9 +511,9 @@ export function pageShell({ site, link, mode, route, meta, body }) {
     `<meta property="og:description" content="${esc(meta.description)}">`,
     `<meta property="og:locale" content="en_US">`,
     canonical ? `<meta property="og:url" content="${esc(canonical)}">` : '',
-    site.canonicalDomain && site.ogImage ? `<meta property="og:image" content="${esc(site.canonicalDomain)}/assets/${esc(site.ogImage)}">` : '',
-    site.canonicalDomain && site.ogImage ? `<meta property="og:image:alt" content="${esc(site.siteName)}">` : '',
-    site.canonicalDomain && site.ogImage ? `<meta name="twitter:card" content="summary_large_image">` : '',
+    site.canonicalDomain && (meta.ogImage || site.ogImage) ? `<meta property="og:image" content="${esc(site.canonicalDomain)}/assets/${esc(meta.ogImage || site.ogImage)}">` : '',
+    site.canonicalDomain && (meta.ogImage || site.ogImage) ? `<meta property="og:image:alt" content="${esc(meta.ogAlt || site.siteName)}">` : '',
+    site.canonicalDomain && (meta.ogImage || site.ogImage) ? `<meta name="twitter:card" content="summary_large_image">` : '',
     `<meta name="theme-color" content="#231f20">`,
     `<link rel="icon" href="${esc(link.asset('favicon.svg'))}" type="image/svg+xml">`,
     `<link rel="apple-touch-icon" href="${esc(link.asset('apple-touch-icon.png'))}">`,

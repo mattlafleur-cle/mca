@@ -22,21 +22,21 @@ Nothing on this list has been signed off. Since 2026-09-29 the review site is li
 
 - [x] **Josh's bio.** Verify titles, chronology (built and sold a construction company), current programs, and the BUILD description. Setting: `founders` in `site.config.mjs`. Approved: Josh greenlit the full site on 2026-09-29 (reported by Matt).
 - [x] **Matt's bio.** Verify "CPA licensed in Ohio and California" and "more than 14 years of experience" (updated by Matt 2026-10-02), and approve the wording. Approved: Josh greenlit the full site on 2026-09-29 (reported by Matt).
-- [x] **Photos.** Founder portraits added 2026-10-02 from photos Matt supplied. A professional headshot of Josh would be an upgrade over the cropped family photo.
+- [x] **Photos.** Founder portraits added 2026-10-02 from photos Matt supplied. Josh's professional headshot replaced the cropped family photo on 2026-11-30.
 
 ## BUILD
 
 - [x] **BUILD destination.** Every external BUILD link points to https://buildowners.com/ (Matt, 2026-10-02; earlier it pointed to maplecreekcoaching.com/build/). Setting: `build` in `site.config.mjs` (`showPage: false` removes the page). Approved: Josh greenlit the full site on 2026-09-29 (reported by Matt).
 - [x] **BUILD description.** Approve the wording. It says BUILD is associated with Josh's work, separate from advisory engagements, and not a required step. It does not describe BUILD's legal structure, fees, or event schedule. Approved: Josh greenlit the full site on 2026-09-29 (reported by Matt).
 
-- [ ] **BUILD gatherings list.** The BUILD page lists breakfast (Akron, Independence), lunch (Akron), and happy hour (Akron, Norton / Cuyahoga Falls), taken from the BUILD plan dated 2026-10-02, with format descriptions from buildowners.com. Keep the method, Toolbox count, and format descriptions in step with buildowners.com. Keep `build.gatherings` in `site.config.mjs` current as locations change.
+- [ ] **BUILD gatherings list.** The BUILD page lists breakfast (Akron, Independence; Avon or Westlake and Medina starting in 2027), lunch (Akron; Parma starting in 2027), and happy hour (Akron, Norton / Cuyahoga Falls), from the BUILD plan dated 2026-10-02 and the 2027 rooms added 2026-11-25, with format descriptions from buildowners.com. Keep the method, Toolbox count, and format descriptions in step with buildowners.com. Keep `build.gatherings` in `site.config.mjs` current as locations change.
 
 ## Contact
 
 - [x] **Shared inbox.** Every page now uses hello@maplecreekadvisors.com (Matt, 2026-10-12). Setting: `contact.recipients` in `site.config.mjs`. Send a test message to confirm it reaches both Josh and Matt.
 - [ ] **Test the contact path end to end.** Send a message from a phone and a desktop email client and confirm both founders receive it.
 - [ ] **Response time.** None is promised. Add `contact.responseTime` only if the founders commit to one.
-- [x] **Booking link.** https://fantastical.app/mattlafleur/maple-creek-advisors (20-minute intro conversation, Matt's Fantastical Openings), set 2026-09-29. Every primary button now says "Schedule a conversation" and opens it; email stays on the Contact page as a backup. If the meeting length changes in Fantastical, update `bookingLength` in `site.config.mjs`.
+- [x] **Booking link.** https://cal.com/mattlafleur/20-minute-intro-call-with-maple-creek-advisors (20-minute intro call on Matt's Cal.com, replacing Fantastical on 2026-11-30; first set 2026-09-29). Every primary button now says "Schedule a conversation" and opens it; email stays on the Contact page as a backup. If the meeting length changes in Cal.com, update `bookingLength` in `site.config.mjs`.
 - [ ] **Address and phone.** None are shown. Decide whether either should appear.
 
 ## Domain, indexing, and hosting

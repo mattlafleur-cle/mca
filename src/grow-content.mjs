@@ -39,8 +39,9 @@ export default function growContent(site) {
       eyebrow: 'Grow your team',
       // Answer-first definition near the top of the page (what AI answers and search snippets quote).
       answer: 'Growing your team means putting the right people on the right work. Maple Creek Advisors uses The 6 Types of Working Genius to show where each person does their best work, and the Ideal Team Player model to hire people who are humble, hungry, and people smart.',
-      dateModified: '2026-11-10',
-      reviewedBy: ['matt'],
+      // Dated automatically from content changes (src/page-dates.json); shown in search data only, not on the page.
+      dated: true,
+      hideDate: true,
       headline: 'The right people, on the right work.',
       lead: 'Most team problems are fit problems: good people stuck in work that drains them, or hires who were never the right fit. We help you see where energy and fit are missing, and fix both.',
       offers: [
@@ -80,16 +81,17 @@ export default function growContent(site) {
       description: `EOS, the Time-Rich Company framework, and practical systems and AI for owner-led businesses in ${region}: growth without more chaos.`,
       serviceType: 'Business operating system, productivity, and systems consulting',
       eyebrow: 'Grow your business',
-      answer: 'Growing your business without more chaos takes a clear operating system, time back for the people running it, and systems that work together. Maple Creek Advisors teaches leadership teams EOS through a Certified EOS Implementer, runs the Time-Rich Company framework, and sets up practical systems and AI.',
-      dateModified: '2026-11-10',
-      reviewedBy: ['matt'],
+      answer: 'Growing your business without more chaos takes a clear operating system, time back for the people running it, and systems that work together. Maple Creek Advisors teaches leadership teams EOS through an EOS Implementer, runs the Time-Rich Company framework, and sets up practical systems and AI.',
+      // Dated automatically from content changes (src/page-dates.json); shown in search data only, not on the page.
+      dated: true,
+      hideDate: true,
       headline: 'Growth that does not come with more chaos.',
       lead: 'Clear goals, a simple plan, and steady accountability, so the business can grow without running you into the ground.',
       offers: [
         {
           tag: 'Operating system',
           heading: 'Run your team on EOS®',
-          body: 'Josh Muller is a Certified EOS Implementer with deep experience running businesses on EOS. He teaches your leadership team the Entrepreneurial Operating System (EOS®) and helps you use it to scale your business.',
+          body: 'Josh Muller is an EOS Implementer with deep experience running businesses on EOS. He teaches your leadership team the Entrepreneurial Operating System (EOS®) and helps you use it to scale your business.',
           list: [
             'One clear vision your leadership team agrees on and can share',
             'Quarterly Rocks, a weekly Scorecard on the numbers that drive the business, and a weekly meeting that solves issues instead of circling them',
@@ -107,6 +109,7 @@ export default function growContent(site) {
             'A half-day, full-day, or five-week format that fits your schedule',
           ],
           button: 'Get your time back',
+          link: { key: 'timeBack', text: 'Try the Owner Freedom Calculator' },
         },
         {
           tag: 'Systems and technology',
@@ -130,8 +133,9 @@ export default function growContent(site) {
       serviceType: 'Financial operations and fractional CFO services',
       eyebrow: 'Grow your financial ops',
       answer: 'Financial operations are the books, cash planning, and monthly reporting that keep a growing business on solid ground. Maple Creek Advisors closes and reconciles the books monthly, plans cash around uneven sales, and reviews the numbers with you each month, led by a CPA and fractional CFO.',
-      dateModified: '2026-11-10',
-      reviewedBy: ['matt'],
+      // Dated automatically from content changes (src/page-dates.json); shown in search data only, not on the page.
+      dated: true,
+      hideDate: true,
       headline: 'Numbers you trust, and know what to do with.',
       lead: 'Growth puts weight on your books, your cash, and your reporting. We make sure the numbers keep up, and that they tell you what to do next.',
       offers: [
@@ -146,6 +150,7 @@ export default function growContent(site) {
           ],
           button: 'Talk numbers with us',
           link: { key: 'fractionalCfo', text: 'More about fractional CFO services' },
+          tool: { key: 'profit', text: 'Try the Profit Levers Calculator' },
         },
       ],
     },

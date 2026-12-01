@@ -12,7 +12,9 @@ export default {
 
   // Disclosure shown in every page footer. Added 2026-09-29 at Matt's direction so the individual CPA
   // license in his bio is not read as the practice holding itself out as a CPA firm (Ohio R.C. 4701.14).
-  footerNote: 'Maple Creek Advisors is not a registered CPA firm and does not provide attest services.',
+  // Footer disclosure removed 2026-11-28 at Matt's direction (option A). The "Are you a CPA firm?" answers on the
+  // Services, service, church, carts, and announcement pages still state it. Set footerNote again to restore the line.
+  footerNote: '',
 
   // Domain the site is served from (no trailing slash). Set 2026-09-29 at Matt's direction so the
   // founders can review the live site on the real domain. Hosting: GitHub Pages (see README).
@@ -40,9 +42,11 @@ export default {
   // Location language shown in the footer and About page. No street address or phone is published.
   location: {
     region: 'Northeast Ohio',
-    serviceLine: 'Offices in Cuyahoga Falls and Elyria. Working with owners across Northeast Ohio, in person and remotely.',
-    // Office towns (confirmed by Matt, 2026-10-02). Street addresses and phone are not published yet.
-    offices: ['Cuyahoga Falls', 'Elyria'],
+    serviceLine: 'Based in Northeast Ohio, with offices in Cuyahoga Falls, Elyria, and Lakewood. Serving clients across the country and around the world, in person and remotely.',
+    // The town list stays in structured data (areaServed) and llms.txt; Matt asked to drop it from the visible footer (2026-11-28).
+    showAreasInFooter: false,
+    // Office towns (confirmed by Matt, 2026-10-02; Lakewood added 2026-11-28). Street addresses and phone are not published.
+    offices: ['Cuyahoga Falls', 'Elyria', 'Lakewood'],
     // Towns named on the site and in structured data. Add towns as the practice expands.
     areasServed: [
       'Akron', 'Cuyahoga Falls', 'Cleveland', 'Elyria', 'Lakewood', 'Rocky River', 'Westlake', 'Bay Village',
@@ -74,8 +78,9 @@ export default {
     shareUrl: 'https://forms.close.com/034fJ4emUWp6r3M41yNoqm',
     script: 'https://webforms.closeiocdn.com/webforms.js',
   },
-  bookingUrl: 'https://fantastical.app/mattlafleur/maple-creek-advisors',
-  // Must match the meeting length configured in Fantastical.
+  // Matt's Cal.com intro call (switched from Fantastical Openings on 2026-11-30).
+  bookingUrl: 'https://cal.com/mattlafleur/20-minute-intro-call-with-maple-creek-advisors',
+  // Must match the meeting length configured in Cal.com.
   bookingLength: '20-minute',
 
   // BUILD: peer community plus method, led by Josh and Matt. The page links out only to the destination below.
@@ -89,11 +94,12 @@ export default {
     retreatUrl: 'https://buildowners.com/#retreat-to-advance',
     urlLabel: 'Visit the BUILD website',
     // Formats from buildowners.com and places from the BUILD plan Matt shared, both 2026-10-02.
+    // 2027 rooms added 2026-11-25 to match buildowners.com: breakfasts in Avon or Westlake and Medina, lunch in Parma.
     // Leave places empty where none is set. Update as gatherings change.
     fullName: 'Business United in Leadership Development',
     gatherings: [
-      { format: 'Breakfast', detail: 'Monthly, first thing. The mastermind feel, opened up to more people.', places: 'Akron and Independence' },
-      { format: 'Lunch', detail: 'A noon table for owners who cannot do mornings.', places: 'Akron' },
+      { format: 'Breakfast', detail: 'Monthly, first thing. The mastermind feel, opened up to more people.', places: 'Akron and Independence. Starting in 2027: Avon or Westlake, and Medina.' },
+      { format: 'Lunch', detail: 'A midday table for owners who cannot do mornings.', places: 'Akron. Starting in 2027: Parma.' },
       { format: 'Happy hour', detail: 'Relaxed networking with other owners.', places: 'Akron and Norton / Cuyahoga Falls' },
       { format: 'Workshop', detail: 'Quarterly, built around one specific need, with a speaker and lunch.', places: '' },
       { format: 'Mastermind Club', detail: 'Five to eight owners, monthly, in depth. Members join one at a time.', places: '' },
@@ -134,8 +140,9 @@ export default {
       role: 'Coaching, leadership, and vision',
       // Structured data only (search and AI answers): expertise and credentials.
       knowsAbout: ['Business coaching', 'Entrepreneurial Operating System (EOS)', 'Leadership team facilitation', 'Strategic planning', 'BUILD peer groups for business owners'],
-      credentials: [{ name: 'Certified EOS Implementer', recognizedBy: { name: 'EOS Worldwide', url: 'https://www.eosworldwide.com/' } }],
-      photo: { src: 'photos/josh-muller.jpg', width: 480, height: 480, alt: 'Josh Muller, smiling, outdoors in front of green trees' },
+      affiliations: [{ name: 'No Alumni', url: 'https://www.noalumni.com/' }],
+      credentials: [{ name: 'EOS Implementer', recognizedBy: { name: 'EOS Worldwide', url: 'https://www.eosworldwide.com/' } }],
+      photo: { src: 'photos/josh-muller.jpg', width: 480, height: 480, alt: 'Josh Muller, smiling, in a dark button-up shirt' },
       short:
         'Josh built and sold a construction company before he started coaching owners and facilitating leadership teams. He knows the weight of owner decisions because he has carried it.',
       bio: [
@@ -146,14 +153,17 @@ export default {
     {
       id: 'matt',
       email: 'matt@maplecreekadvisors.com',
+      // Direct link to Matt's Cal.com page for the About button (2026-11-30); /book-with-matt/ stays hidden for now.
+      bookingUrl: 'https://cal.com/mattlafleur',
       name: 'Matt LaFleur',
       role: 'Chief Integrator',
       knowsAbout: ['Fractional CFO services', 'Financial reporting', 'Cash flow forecasting', 'Nonprofit and church finance', 'The 6 Types of Working Genius', 'Practical AI for small organizations'],
+      affiliations: [{ name: 'No Alumni', url: 'https://www.noalumni.com/' }],
       credentials: [
         { name: 'Certified Public Accountant (Ohio)', category: 'license', recognizedBy: { name: 'Accountancy Board of Ohio', url: 'https://acc.ohio.gov/' } },
         { name: 'Certified Public Accountant (California)', category: 'license', recognizedBy: { name: 'California Board of Accountancy', url: 'https://www.dca.ca.gov/cba/' } },
       ],
-      photo: { src: 'photos/matt-lafleur.jpg', width: 480, height: 480, alt: 'Matt LaFleur, smiling, outdoors with trees and water behind him' },
+      photo: { src: 'photos/matt-lafleur.jpg', width: 480, height: 480, alt: 'Matt LaFleur, smiling, in a navy crew-neck shirt' },
       short:
         'Matt is a CPA, an entrepreneur, and a financial and operating adviser with more than 14 years of experience. He helps owners understand their numbers and use them to make decisions.',
       bio: [

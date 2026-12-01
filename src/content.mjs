@@ -12,7 +12,17 @@ import announcementContent from './announcement-content.mjs';
 import brandsContent from './brands-content.mjs';
 import growContent from './grow-content.mjs';
 import workingGeniusContent from './working-genius-content.mjs';
+import workingGeniusGuides from './working-genius-guides-content.mjs';
 import jtecContent from './jtec-content.mjs';
+import timeBackContent from './time-back-content.mjs';
+import speakingContent from './speaking-content.mjs';
+import noAlumniContent from './no-alumni-content.mjs';
+import profitContent from './profit-content.mjs';
+import assessmentContent from './assessment-content.mjs';
+import guidesContent from './guides-content.mjs';
+import physicianContent from './physician-content.mjs';
+import eventsContent from './events-content.mjs';
+import bookingContent from './booking-content.mjs';
 
 export default function content(site) {
   const name = site.siteName;
@@ -21,6 +31,16 @@ export default function content(site) {
     ...servicePages(site),
     ...growContent(site),
     ...workingGeniusContent(site),
+    ...workingGeniusGuides(site),
+    ...timeBackContent(site),
+    ...speakingContent(site),
+    ...noAlumniContent(site),
+    ...profitContent(site),
+    ...assessmentContent(site),
+    ...guidesContent(site),
+    ...physicianContent(site),
+    ...eventsContent(site),
+    ...bookingContent(site),
     church: churchContent(site),
     carts: cartsContent(site),
     sell: sellContent(site),
@@ -61,6 +81,18 @@ export default function content(site) {
       ],
       chooserStartLabel: 'Start with',
       chooserUnsure: 'Not sure which one fits? That is what the first conversation is for.',
+      toolsEyebrow: 'Tools for owners',
+      eventsHeading: 'Upcoming events',
+      // Route keys; each card uses that event's `home` copy and disappears after its date (src/events-content.mjs).
+      events: ['workshop', 'holidayParty'],
+      eventsPlace: 'Both at The Business Commons of Cuyahoga Falls',
+      toolsHeading: 'Three quick ways to look at your business differently.',
+      toolsIntro: 'Each takes a few minutes and runs entirely in your browser. We never see your answers.',
+      tools: [
+        { key: 'assessment', name: 'Owner Freedom Assessment', question: 'Does your business give you the life you want?', body: 'Rate 25 statements in about ten minutes and see where you stand on six areas, with a first step for the two that need it most.', cta: 'Take the Owner Freedom Assessment' },
+        { key: 'timeBack', name: 'Owner Freedom Calculator', question: 'How much of your life is your business consuming?', body: 'Compare the hours you work with the hours you would choose, and see what the gap adds up to over a year.', cta: 'Try the Owner Freedom Calculator' },
+        { key: 'profit', name: 'Profit Levers Calculator', question: 'What could a small improvement do for your bottom line?', body: 'Explore how changes in pricing, direct costs, or overhead could affect your estimated operating profit.', cta: 'Try the Profit Levers Calculator' },
+      ],
       pillarsHeading: 'Multiple perspectives. One practical path forward.',
       pillarsIntro: 'Start with the part of the business that needs attention first. You do not need all three.',
       pillars: [
@@ -116,10 +148,10 @@ export default function content(site) {
           numbers: 'Would the financials hold up for a buyer, a successor, or a lender?',
         },
       ],
-      integratedHeading: 'The people side and the numbers side belong in the same conversation.',
+      integratedHeading: 'The owner, the people, and the numbers belong in the same conversation.',
       integratedBody: [
-        'Josh and Matt can work with an owner together when leadership, operations, and financial decisions intersect. They can also start in the part of the business that needs attention first.',
-        'The engagement should fit the actual decision in front of you.',
+        'Most owners who feel stuck are carrying the business on their own shoulders. We start there: helping you step out of the middle of every decision, putting the right people on the right work, and making the numbers clear enough to guide what comes next.',
+        'Josh, Greg, and Matt can work on all three together, or start where the business needs attention first.',
       ],
       integratedLink: 'See how an engagement comes together',
       peopleHeading: 'The people you would partner with',
@@ -129,13 +161,82 @@ export default function content(site) {
     },
 
     services: {
-      title: `Business Coaching, Advisory, and Fractional CFO | ${name}`,
+      title: `Services: Coaching, EOS, Working Genius, Fractional CFO | ${name}`,
       description:
-        'Business coaching, fractional CFO support, bookkeeping and financial operations, and integrated business advisory for owner-led businesses across Northeast Ohio.',
+        'Business coaching, EOS, Working Genius, team and culture work, fractional CFO support, and help selling a business, for owner-led companies in Northeast Ohio.',
       eyebrow: 'Services',
       headline: 'Start with your most pressing question.',
       lead:
         'Some owners need a coach. Some need a clearer financial picture. Many need both, with a practical way to turn insight into action.',
+      // Answer-first summary under the hero (what search snippets and AI answers quote).
+      answer: `${name} helps the owners of owner-led businesses with both the people side and the numbers side of running a company: business coaching and EOS, team and culture work including The 6 Types of Working Genius, fractional CFO support and financial operations, custom retreats, and help selling a business. Josh Muller, Matt LaFleur, and Greg Snyder lead the work, on their own or together, for owners across Northeast Ohio.`,
+      // Dated automatically from content changes (src/page-dates.json); shown in search data only, not on the page.
+      dated: true,
+      hideDate: true,
+
+      // At a glance: every offer grouped by the owner's need. Each item links to its detail page (key) or,
+      // where there is no detail page, to its section on this page (anchor).
+      glanceHeading: 'Everything we offer, at a glance',
+      glanceIntro: 'Find the need that sounds most like yours. Each one links to the details.',
+      glance: [
+        {
+          need: 'Leadership and coaching',
+          line: 'For the owner and the leadership team.',
+          items: [
+            { text: 'Business coaching', key: 'coaching' },
+            { text: 'EOS with an EOS Implementer', key: 'growBusiness' },
+            { text: 'Retreat to Advance: custom retreats', anchor: 'retreats' },
+            { text: 'Keynotes, workshops, and team sessions', key: 'speaking' },
+          ],
+        },
+        {
+          need: 'Your team',
+          line: 'The right people, on the right work.',
+          items: [
+            { text: 'The 6 Types of Working Genius', key: 'workingGenius' },
+            { text: 'Ideal Team Player hiring', key: 'growTeam' },
+            { text: 'Culture and team building with Greg', anchor: 'team' },
+          ],
+        },
+        {
+          need: 'Your numbers',
+          line: 'Numbers you trust, and know what to do with.',
+          items: [
+            { text: 'Fractional CFO support', key: 'fractionalCfo' },
+            { text: 'Bookkeeping and financial operations', key: 'growFinance' },
+          ],
+        },
+        {
+          need: 'How the business runs',
+          line: 'Growth without more chaos.',
+          items: [
+            { text: 'The Time-Rich Company framework', key: 'growBusiness' },
+            { text: 'Systems and processes that work together', key: 'growBusiness' },
+          ],
+        },
+        {
+          need: 'What comes next',
+          line: 'The decisions that shape the next chapter.',
+          items: [
+            { text: 'Selling your business', key: 'sell' },
+            { text: 'Integrated advisory across all of these', key: 'advisory' },
+          ],
+        },
+        {
+          need: 'Physician practices',
+          line: 'For owners of concierge, direct primary care, and hybrid practices.',
+          items: [
+            { text: 'Business help for physician practice owners', key: 'physicianPractices' },
+            { text: 'Guide: five numbers every membership practice owner should know', key: 'guide-membership-practice-numbers' },
+          ],
+        },
+      ],
+      toolsLine: 'Not sure yet? Try a free tool first:',
+      toolsLinks: [
+        { key: 'assessment', text: 'Owner Freedom Assessment' },
+        { key: 'timeBack', text: 'Owner Freedom Calculator' },
+        { key: 'profit', text: 'Profit Levers Calculator' },
+      ],
       sections: [
         {
           id: 'coaching',
@@ -161,6 +262,64 @@ export default function content(site) {
           moreLinks: [{ page: 'workingGenius', text: 'The 6 Types of Working Genius for your team' }],
         },
         {
+          id: 'operating-system',
+          page: 'growBusiness',
+          pageLinkText: 'EOS and the Time-Rich Company framework in detail',
+          cta: 'Talk through how the business runs',
+          emailSubject: 'EOS and operating rhythm',
+          lane: 'Led by Josh',
+          title: 'EOS and an operating rhythm',
+          body: [
+            'Josh Muller is an EOS Implementer with deep experience running businesses on EOS. He teaches leadership teams the Entrepreneurial Operating System (EOS\u00ae) and helps them use it to grow without more chaos. Our Time-Rich Company framework helps teams cut wasted time and spend their best hours on the work that matters most.',
+          ],
+          listHeading: 'Work can include',
+          items: [
+            'One clear vision the leadership team agrees on and can share',
+            'Quarterly Rocks, a weekly Scorecard, and a weekly meeting that solves issues',
+            'Clear ownership of every seat',
+            'Time-Rich Company sessions in a half-day, full-day, or five-week format',
+          ],
+          note: 'EOS\u00ae and Entrepreneurial Operating System\u00ae are registered trademarks of EOS Worldwide.',
+        },
+        {
+          id: 'retreats',
+          cta: 'Talk about a retreat',
+          emailSubject: 'Retreat to Advance',
+          title: 'Retreat to Advance',
+          body: [
+            'Custom retreat programming for owners and leadership teams, in any length, format, or style. Step away to go deeper: take stock, distill what matters, and set the path ahead.',
+          ],
+          listHeading: 'Retreats can include',
+          items: [
+            'A clear look at where the business and the team stand',
+            'Time to decide what matters most for the season ahead',
+            'Planning the leadership team leaves with and owns',
+          ],
+          externalLink: 'retreat',
+          externalLinkText: 'Retreat to Advance details on the BUILD website',
+        },
+        {
+          id: 'team',
+          page: 'growTeam',
+          pageLinkText: 'Growing your team in detail',
+          cta: 'Talk through a team question',
+          emailSubject: 'Team and culture',
+          lane: 'Led by Greg',
+          title: 'Team, culture, and Working Genius',
+          body: [
+            'Greg Snyder, a Certified Working Genius Facilitator, leads our team and culture work. We help owners put people on the work that gives them energy, hire people who are humble, hungry, and people smart, and build a culture that holds up as the business grows.',
+          ],
+          listHeading: 'Work can include',
+          items: [
+            'Working Genius assessments, team maps, and workshops',
+            'Ideal Team Player assessments and interview questions',
+            'Culture and team-building work with leaders and teams',
+            'A coaching plan for the gaps the work uncovers',
+          ],
+          moreLinks: [{ page: 'workingGenius', text: 'The 6 Types of Working Genius' }],
+          note: 'The 6 Types of Working Genius and The Ideal Team Player are models created by Patrick Lencioni and The Table Group.',
+        },
+        {
           id: 'financial-clarity',
           page: 'fractionalCfo',
           pageLinkText: 'Fractional CFO services in detail',
@@ -181,6 +340,8 @@ export default function content(site) {
         },
         {
           id: 'financial-operations',
+          page: 'growFinance',
+          pageLinkText: 'Financial operations in detail',
           cta: 'Talk through your financial operations',
           emailSubject: 'Bookkeeping and financial operations',
           lane: 'Led by Matt',
@@ -242,6 +403,37 @@ export default function content(site) {
       scopeHeading: 'Scope comes first',
       scope:
         'The right starting point depends on your business. We will agree on the people, questions, and work involved before an engagement begins.',
+      faqHeading: 'Common questions',
+      faq: [
+        {
+          q: 'Which service is right for my business?',
+          a: 'Start with the question in front of you: a leadership decision, a team problem, unclear numbers, or the next chapter of the business. A 20-minute conversation with Josh or Matt is usually enough to recommend a sensible starting point, and you do not need every service to get value from one.',
+        },
+        {
+          q: 'How is the work scoped and priced?',
+          a: 'We agree on the scope, cadence, and fees before work begins, so there are no surprises. Engagements are shaped around your business, not a fixed package.',
+        },
+        {
+          q: 'Who will I work with?',
+          a: `Josh Muller leads coaching, EOS, and leadership work. Matt LaFleur, a CPA licensed in Ohio and California, leads fractional CFO and financial operations work. Greg Snyder, a Certified Working Genius Facilitator, leads team and culture work. When a challenge touches more than one area, they work on it together.`,
+        },
+        {
+          q: 'How do the services fit together?',
+          a: 'Most hard decisions in an owner-led business have a people side and a numbers side. You can start with one service and add another when it helps, or have Josh, Matt, and Greg work on a defined challenge together, so the team plan and the financial plan move in the same direction.',
+        },
+        {
+          q: 'Do you only work in Northeast Ohio?',
+          a: 'Our offices are in Cuyahoga Falls, Elyria, and Lakewood, and we work with owners across Northeast Ohio in person and remotely. Much of the work can also happen remotely for owners farther away.',
+        },
+        {
+          q: 'Do you prepare taxes or perform audits?',
+          a: `No. ${name} is not a registered CPA firm and does not provide tax preparation or attest services such as audits, reviews, or compilations.`,
+        },
+        {
+          q: 'Is there a way to start before talking with you?',
+          a: 'Yes. The Owner Freedom Calculator compares the hours you work with the hours you would choose, and the Profit Levers Calculator explores how pricing and cost changes could affect your estimated operating profit. Both are free and run in your browser; we never see your answers.',
+        },
+      ],
     },
 
     howWeWork: {
@@ -292,25 +484,27 @@ export default function content(site) {
         },
         {
           q: 'Where are you located, and do you work outside Northeast Ohio?',
-          a: 'We have offices in Cuyahoga Falls and Elyria and work with owners across Northeast Ohio. Much of the work can also happen remotely, so owners elsewhere are welcome too.',
+          a: 'We have offices in Cuyahoga Falls, Elyria, and Lakewood and work with owners across Northeast Ohio. Much of the work can also happen remotely, so owners elsewhere are welcome too.',
         },
       ],
     },
 
     about: {
-      title: `About Josh Muller and Matt LaFleur | ${name}`,
+      title: `About Josh Muller, Matt LaFleur, and Greg Snyder | ${name}`,
       description:
-        'Meet Josh Muller, business coach and former construction company owner, and Matt LaFleur, a CPA and financial and operating adviser.',
+        'Meet Josh Muller, business coach and former construction company owner; Matt LaFleur, CPA and fractional CFO; and Greg Snyder, Certified Working Genius Facilitator.',
       eyebrow: 'About',
       headline: 'Building a better business means working with the owner, the team, and the facts at the same time.',
-      togetherHeading: 'Why the two of us',
+      togetherHeading: 'Why work with us',
+      noAlumniLine: 'Josh, Matt, and Greg also lead No Alumni.',
+      noAlumniLink: 'How Maple Creek Advisors and No Alumni fit together',
       together: [
-        'Josh helps owners and teams see the human and leadership side of the next move. Matt brings the financial and operating view.',
-        `${name} brings those two perspectives into one relationship, so a sound decision connects to the work required to carry it out.`,
+        'Josh helps owners get unstuck and lead the next move. Greg puts the right people on the right work. Matt brings the financial and operating view.',
+        `${name} brings the owner, the people, and the numbers into one relationship, so a sound decision connects to the work required to carry it out.`,
       ],
       whoHeading: 'Who we work with',
       who:
-        'Business owners, entrepreneurs, and leadership teams of owner-led companies, typically 5 to 50 people, in any industry. We have offices in Cuyahoga Falls and Elyria, work across Northeast Ohio, and much of the work can also happen remotely.',
+        'Business owners, entrepreneurs, and leadership teams of owner-led companies, typically 5 to 50 people, in any industry. We have offices in Cuyahoga Falls, Elyria, and Lakewood, work across Northeast Ohio, and much of the work can also happen remotely.',
       valuesHeading: 'What we care about',
       values: [
         { title: 'Honest conversations', body: 'We say what we see, respectfully, and expect the same from you.' },
@@ -375,7 +569,7 @@ export default function content(site) {
       linkIntro: 'The current schedule and more are on the BUILD website.',
     },
     contact: {
-      title: `Contact ${name} | Cuyahoga Falls and Elyria, Ohio`,
+      title: `Contact ${name} | Cuyahoga Falls, Elyria, and Lakewood, Ohio`,
       description:
         'Schedule an intro conversation or email Josh Muller and Matt LaFleur at Maple Creek Advisors about leadership, the numbers, or the way your business runs.',
       eyebrow: 'Contact',

@@ -1,5 +1,8 @@
 // Page bodies. Copy comes from src/content.mjs; facts come from site.config.mjs.
 import { esc, ctaButton, contourSvg, lanesDiagram, mailtoHref } from './layout.mjs';
+import { typeSlugs, industrySlugs } from './working-genius-guides-content.mjs';
+import { guideSlugs } from './guides-content.mjs';
+import { buildHolidayLogo } from './build-holiday-logo.mjs';
 
 const paras = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('');
 
@@ -66,6 +69,25 @@ export function home({ site, link, copy }) {
     </div>
   </div>
 </section>
+${(() => {
+  const evs = (c.events || []).filter((k) => link.has(k) && isUpcoming(copy[k]));
+  return evs.length
+    ? `<section class="section home-events" aria-labelledby="events-heading">
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <h2 id="events-heading" class="section-title">${esc(c.eventsHeading)}</h2>
+      <p class="home-events-place">${esc(c.eventsPlace)}</p>
+    </div>
+    <ul class="event-cards">${evs
+      .map((k) => {
+        const e = copy[k].home;
+        return `<li><a class="event-card" href="${esc(link.page(k))}"><span class="event-date"><strong>${esc(e.date)}</strong><span>${esc(e.time)}</span></span><span class="event-body"><span class="event-name">${esc(e.name)}</span><span class="event-line">${esc(e.line)}</span><span class="tool-card-cta">${esc(e.cta)}</span></span></a></li>`;
+      })
+      .join('')}</ul>
+  </div>
+</section>`
+    : '';
+})()}
 
 <section class="section" aria-labelledby="situations-heading">
   <div class="wrap">
@@ -144,10 +166,25 @@ export function home({ site, link, copy }) {
       ${paras(c.integratedBody)}
       <a class="text-link text-link-light" href="${esc(link.page('howWeWork'))}">${esc(c.integratedLink)}</a>
     </div>
-    ${lanesDiagram()}
+    ${lanesDiagram({ owner: true })}
   </div>
 </section>
 
+${c.tools?.some((t) => link.has(t.key))
+  ? `<section class="section section-alt" aria-labelledby="tools-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">${esc(c.toolsEyebrow)}</p>
+      <h2 id="tools-heading" class="section-title">${esc(c.toolsHeading)}</h2>
+      <p>${esc(c.toolsIntro)}</p>
+    </div>
+    <ul class="tool-cards">${c.tools
+      .filter((t) => link.has(t.key))
+      .map((t) => `<li><a class="tool-card" href="${esc(link.page(t.key))}"><span class="tool-card-name">${esc(t.name)}</span><span class="tool-card-question">${esc(t.question)}</span><span class="tool-card-body">${esc(t.body)}</span><span class="tool-card-cta">${esc(t.cta)}</span></a></li>`)
+      .join('')}</ul>
+  </div>
+</section>`
+  : ''}
 <section class="section" aria-labelledby="people-heading">
   <div class="wrap">
     <div class="section-head section-head-row">
@@ -163,16 +200,33 @@ ${closing(link, c.closingHeading, c.closingBody)}`;
 
 export function services({ site, link, copy }) {
   const c = copy.services;
-  const jump = `<nav class="jump" aria-label="On this page"><ul>${c.sections
-    .map((s) => `<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`)
-    .join('')}</ul></nav>`;
+  // At a glance: every offer grouped by need, linking to a detail page or to its section on this page.
+  const glanceHref = (it) => (it.key && link.has(it.key) ? link.page(it.key) : it.anchor ? `#${it.anchor}` : '');
+  const glance = c.glance?.length
+    ? `<section class="section" aria-labelledby="glance-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="glance-heading" class="section-title">${esc(c.glanceHeading)}</h2>
+      <p>${esc(c.glanceIntro)}</p>
+    </div>
+    <ul class="glance">${c.glance
+      .map((g) => `<li class="glance-group">
+        <h3>${esc(g.need)}</h3>
+        <p>${esc(g.line)}</p>
+        <ul>${g.items.filter(glanceHref).map((it) => `<li><a href="${esc(glanceHref(it))}">${esc(it.text)}</a></li>`).join('')}</ul>
+      </li>`)
+      .join('')}</ul>
+    ${c.toolsLinks?.some((t) => link.has(t.key)) ? `<p class="glance-tools">${esc(c.toolsLine)} ${c.toolsLinks.filter((t) => link.has(t.key)).map((t) => `<a class="text-link" href="${esc(link.page(t.key))}">${esc(t.text)}</a>`).join(' <span aria-hidden="true">&middot;</span> ')}</p>` : ''}
+  </div>
+</section>`
+    : '';
 
   const sections = c.sections
     .map(
       (s, i) => `<section id="${esc(s.id)}" class="service${i % 2 ? ' service-alt' : ''}${s.id === 'integrated' ? ' service-integrated' : ''}" aria-labelledby="${esc(s.id)}-heading">
   <div class="wrap service-inner">
     <div class="service-main">
-      <p class="lane-chip">${esc(s.lane)}</p>
+      ${s.lane ? `<p class="lane-chip">${esc(s.lane)}</p>` : ''}
       <h2 id="${esc(s.id)}-heading">${esc(s.title)}</h2>
       ${paras(s.body)}
       ${s.note ? `<p class="service-note">${esc(s.note)}</p>` : ''}
@@ -182,6 +236,7 @@ export function services({ site, link, copy }) {
       </div>
       ${s.page ? `<a class="text-link${s.id === 'integrated' ? ' text-link-light' : ''}" href="${esc(link.page(s.page))}">${esc(s.pageLinkText)}</a>` : ''}
       ${(s.moreLinks || []).filter((m) => link.has(m.page)).map((m) => `<a class="text-link" href="${esc(link.page(m.page))}">${esc(m.text)}</a>`).join('')}
+      ${s.externalLink === 'retreat' && (site.build.retreatUrl || site.build.url) ? `<a class="text-link" href="${esc(site.build.retreatUrl || site.build.url)}" rel="noopener">${esc(s.externalLinkText)}</a>` : ''}
     </div>
     <div class="service-list">
       <h3>${esc(s.listHeading)}</h3>
@@ -192,8 +247,16 @@ export function services({ site, link, copy }) {
     )
     .join('\n');
 
-  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: jump, seed: 4 })}
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 4 })}
+${answerBlock(site, c)}
+${glance}
 ${sections}
+${c.faq?.length ? `<section class="section section-dark" aria-labelledby="services-faq">
+  <div class="wrap faq-wrap">
+    <h2 id="services-faq" class="section-title">${esc(c.faqHeading)}</h2>
+    <div class="faq">${c.faq.map((f) => `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('')}</div>
+  </div>
+</section>` : ''}
 <section class="section" aria-labelledby="scope-heading">
   <div class="wrap scope">
     <h2 id="scope-heading">${esc(c.scopeHeading)}</h2>
@@ -255,6 +318,8 @@ export function about({ site, link, copy }) {
         <h2 id="${esc(f.id)}-name">${esc(founderName(f))}</h2>
         ${paras(f.bio)}
         ${f.email ? `<p class="bio-email"><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></p>` : ''}
+        ${f.id === 'josh' && link.has('bookJosh') ? `<div class="actions"><a class="button button-secondary" href="${esc(link.page('bookJosh'))}">Book time with Josh</a></div>` : ''}
+        ${f.bookingUrl ? `<div class="actions"><a class="button button-secondary" href="${esc(f.bookingUrl)}" rel="noopener">Book time with ${esc(f.name.split(' ')[0])}</a></div>` : ''}
       </div>
     </article>`,
     )
@@ -275,8 +340,9 @@ export function about({ site, link, copy }) {
     <div class="integrated-copy">
       <h2 id="together-heading" class="section-title">${esc(c.togetherHeading)}</h2>
       ${paras(c.together)}
+      ${c.noAlumniLine && link.has('noAlumni') ? `<p>${esc(c.noAlumniLine)} <a class="text-link text-link-light" href="${esc(link.page('noAlumni'))}">${esc(c.noAlumniLink)}</a></p>` : ''}
     </div>
-    ${lanesDiagram()}
+    ${lanesDiagram({ owner: true })}
   </div>
 </section>
 
@@ -482,8 +548,15 @@ function servicePage(key) {
       )
       .join('\n');
     const others = ['coaching', 'fractionalCfo', 'advisory', 'sell'].filter((k) => k !== key && link.has(k));
-    return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<div class="actions">${ctaButton(link)}</div>`, seed: key.length * 3 })}
+    return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<div class="actions">${ctaButton(link)}${key === 'coaching' && link.has('bookJosh') ? `<a class="button button-secondary" href="${esc(link.page('bookJosh'))}">Book time with Josh</a>` : ''}</div>`, seed: key.length * 3 })}
 ${sections}
+${c.quotes?.length ? `<section class="section" aria-labelledby="${key}-quotes">
+  <div class="wrap">
+    <h2 id="${key}-quotes" class="section-title">${esc(c.quotesHeading)}</h2>
+    <div class="quotes">${c.quotes.map((q) => `<figure class="quote"><blockquote><p>\u201c${esc(q.text)}\u201d</p></blockquote><figcaption>${esc(q.name)}</figcaption></figure>`).join('')}</div>
+    ${c.quotesNote ? `<p class="service-note">${esc(c.quotesNote)}</p>` : ''}
+  </div>
+</section>` : ''}
 <section class="section section-dark" aria-labelledby="${key}-faq">
   <div class="wrap faq-wrap">
     <h2 id="${key}-faq" class="section-title">Common questions</h2>
@@ -906,7 +979,7 @@ function growPage(key) {
       <p>${esc(o.body)}</p>
       <h3 class="grow-get">What you get</h3>
       <ul class="check-list">${o.list.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
-      <div class="actions">${ctaButton(link, { variant: 'secondary', text: o.button })}${o.link && link.has(o.link.key) ? `<a class="text-link" href="${esc(link.page(o.link.key))}">${esc(o.link.text)}</a>` : ''}</div>
+      <div class="actions">${ctaButton(link, { variant: 'secondary', text: o.button })}${o.link && link.has(o.link.key) ? `<a class="text-link" href="${esc(link.page(o.link.key))}">${esc(o.link.text)}</a>` : ''}${o.tool && link.has(o.tool.key) ? `<a class="text-link" href="${esc(link.page(o.tool.key))}">${esc(o.tool.text)}</a>` : ''}</div>
     </article>`,
       )
       .join('\n    ');
@@ -1015,9 +1088,15 @@ ${answerBlock(site, c)}
     <ol class="genius-stages">${c.stages
       .map((st) => `<li class="genius-stage">
         <h3>${esc(st.name)}</h3>
-        <ul>${st.types.map((t) => `<li class="genius-type">${geniusGear(t.letter)}<div><h4>${esc(t.name)}</h4><p>${esc(t.body)}</p></div></li>`).join('')}</ul>
+        <ul>${st.types.map((t) => {
+          const k = `wg-${t.name.toLowerCase()}`;
+          const nameHtml = link.has(k) ? `<a href="${esc(link.page(k))}">${esc(t.name)}</a>` : esc(t.name);
+          return `<li class="genius-type">${geniusGear(t.letter)}<div><h4>${nameHtml}</h4><p>${esc(t.body)}</p></div></li>`;
+        }).join('')}</ul>
       </li>`)
       .join('')}</ol>
+    ${c.typesMore ? `<p class="genius-more">${esc(c.typesMore)}</p>` : ''}
+    ${industrySlugs.some((sl) => link.has(`wg-${sl}`)) ? `<p class="genius-more">${esc(c.industriesLine)} ${industrySlugs.filter((sl) => link.has(`wg-${sl}`)).map((sl) => `<a class="text-link text-link-light" href="${esc(link.page(`wg-${sl}`))}">${esc(copy[`wg-${sl}`].headline.replace('Working Genius for ', ''))}</a>`).join(', ')}.</p>` : ''}
   </div>
 </section>
 <section class="section" aria-labelledby="wg-roi">
@@ -1064,7 +1143,7 @@ function answerBlock(site, c) {
   if (!c.answer) return '';
   const people = [...site.founders, ...(site.team || [])];
   const reviewers = (c.reviewedBy || []).map((id) => people.find((p) => p.id === id)).filter(Boolean);
-  const date = c.dateModified ? new Date(`${c.dateModified}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
+  const date = c.dateModified && !c.hideDate ? new Date(`${c.dateModified}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
   const meta = [
     date ? `Last updated <time datetime="${esc(c.dateModified)}">${esc(date)}</time>` : '',
     reviewers.length ? `Reviewed by ${reviewers.map((r) => esc(r.name)).join(' and ')}` : '',
@@ -1175,4 +1254,911 @@ ${leadsSection({ site, link, id: 'jtec-team', heading: c.teamHeading, ids: ['mat
 <section class="section" aria-label="Trademarks">
   <div class="wrap"><p class="service-note">${esc(c.trademark)}</p></div>
 </section>`;
+}
+
+// Owner Freedom Calculator (/owner-freedom-calculator/). The math and interactivity live in assets/time-back.js;
+// everything stays in the browser. Results, tips, and messages are rendered here so the copy has one home.
+export function timeBack({ site, link, copy }) {
+  const c = copy.timeBack;
+  const f = c.fields;
+  const field = (id, d) => `<div class="tb-field">
+        <label for="tb-${id}">${esc(d.label)}</label>
+        <input id="tb-${id}" name="${id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="tb-${id}-hint tb-${id}-err">
+        <p class="tb-hint" id="tb-${id}-hint">${esc(d.hint)}</p>
+        <p class="tb-error" id="tb-${id}-err" hidden></p>
+      </div>`;
+  const stepGroup = (key, items) => {
+    const l = c.stepLinks[key];
+    return `<div class="tb-steps" data-where="${esc(key)}"${key === 'default' ? '' : ' hidden'}>
+      <ol>${items.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      ${l && link.has(l.key) ? `<p><a class="text-link" href="${esc(link.page(l.key))}">${esc(l.text)}</a></p>` : ''}
+    </div>`;
+  };
+  // Strings the script needs, kept with the rest of the copy.
+  const strings = {
+    equal: c.equalMessage,
+    under: c.underMessage,
+    exampleNote: c.exampleNote,
+    email: site.contact.recipients[0],
+    emailSubject: c.emailSubject,
+  };
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<p class="tb-privacy">${esc(c.privacy)}</p>`, seed: 73 })}
+<section class="section tb-section" aria-labelledby="tb-form-h">
+  <div class="wrap tb-grid">
+    <form class="tb-form" id="tb-form" novalidate>
+      <h2 id="tb-form-h" class="section-title">${esc(c.formHeading)}</h2>
+      <p class="tb-intro">${esc(c.formIntro)}</p>
+      <noscript><p class="tb-noscript">${esc(c.noscript)}</p></noscript>
+      ${field('current', f.current)}
+      ${field('preferred', f.preferred)}
+      ${field('weeks', f.weeks)}
+      <div class="tb-buttons">
+        <button type="button" class="button button-secondary" id="tb-example">${esc(c.exampleButton)}</button>
+        <button type="button" class="tb-clear" id="tb-reset">${esc(c.resetButton)}</button>
+      </div>
+      <p class="tb-example-note" id="tb-example-note" role="status"></p>
+      <p class="tb-hint">${esc(c.limitsNote)}</p>
+      <fieldset class="tb-where">
+        <legend>${esc(c.whereHeading)}</legend>
+        <p class="tb-hint">${esc(c.whereHint)}</p>
+        <div class="tb-chips">${c.where.map((w) => `<label class="tb-chip"><input type="radio" name="where" value="${esc(w.id)}"><span>${esc(w.label)}</span></label>`).join('')}</div>
+      </fieldset>
+    </form>
+
+    <div class="tb-results" id="tb-results" aria-labelledby="tb-results-h">
+      <h2 id="tb-results-h" class="section-title">${esc(c.resultsHeading)}</h2>
+      <p class="tb-empty" id="tb-empty">${esc(c.emptyResult)}</p>
+      <div id="tb-out" hidden>
+        <p class="tb-headline" id="tb-head"></p>
+        <p class="tb-sub" id="tb-sub"></p>
+        <div class="tb-bars" aria-hidden="true">
+          <div class="tb-bar-row"><span class="tb-bar-label">${esc(c.barCurrent)}</span><div class="tb-track"><div class="tb-bar tb-bar-current" id="tb-bar-current"><span class="tb-bar-gap" id="tb-bar-gap"></span></div></div><span class="tb-bar-value" id="tb-val-current"></span></div>
+          <div class="tb-bar-row"><span class="tb-bar-label">${esc(c.barPreferred)}</span><div class="tb-track"><div class="tb-bar tb-bar-preferred" id="tb-bar-preferred"></div></div><span class="tb-bar-value" id="tb-val-preferred"></span></div>
+          <p class="tb-legend" id="tb-legend"><span class="tb-swatch"></span>${esc(c.barGap)}</p>
+        </div>
+        <div id="tb-gap-detail">
+          <dl class="tb-stats">
+            <div><dt>${esc(c.statWeek)}</dt><dd id="tb-stat-week"></dd></div>
+            <div><dt>${esc(c.statYear)}</dt><dd id="tb-stat-year"></dd></div>
+            <div><dt>${esc(c.statDays)}</dt><dd id="tb-stat-days"></dd></div>
+            <div><dt>${esc(c.statWeeks)}</dt><dd id="tb-stat-weeks"></dd></div>
+          </dl>
+          <figure class="tb-dots-figure">
+            <div class="tb-dots" id="tb-dots" aria-hidden="true"></div>
+            <figcaption>${esc(c.dotsCaption)} <span id="tb-dots-more"></span></figcaption>
+          </figure>
+          <div class="tb-goal">
+            <h3>${esc(c.goalHeading)}</h3>
+            <p>${esc(c.goalIntro)}</p>
+            <label for="tb-goal">${esc(c.goalLabel)}: <strong id="tb-goal-value">0</strong></label>
+            <input type="range" id="tb-goal" min="0" max="1" step="0.5" value="0">
+            <p class="tb-goal-result" id="tb-goal-result"></p>
+            <p class="tb-hint">${esc(c.goalNote)}</p>
+          </div>
+        </div>
+        <p class="tb-message" id="tb-message" hidden></p>
+        <p class="tb-assumption">${esc(c.assumption)}</p>
+      </div>
+      <p class="visually-hidden" id="tb-live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="tb-reflect-h">
+  <div class="wrap tb-two">
+    <div>
+      <h2 id="tb-reflect-h" class="section-title">${esc(c.reflectHeading)}</h2>
+      <p>${esc(c.reflectIntro)}</p>
+      <div class="tb-chips tb-reflect">${c.reflect.map((r, i) => `<label class="tb-chip"><input type="checkbox" name="reflect" value="${esc(r)}" id="tb-reflect-${i}"><span>${esc(r)}</span></label>`).join('')}</div>
+    </div>
+    <div>
+      <h2 class="section-title" id="tb-steps-h">${esc(c.stepsHeading)}</h2>
+      <p>${esc(c.stepsIntro)}</p>
+      ${Object.entries(c.steps).map(([k, v]) => stepGroup(k, v)).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" aria-labelledby="tb-cta-h">
+  <div class="wrap tb-cta">
+    <h2 id="tb-cta-h" class="section-title">${esc(c.ctaHeading)}</h2>
+    <p>${esc(c.ctaBody)}</p>
+    <div class="actions">${ctaButton(link, { variant: 'light', text: c.ctaButton })}${link.has('growBusiness') ? `<a class="text-link text-link-light" href="${esc(link.page('growBusiness'))}">${esc(c.ctaFramework)}</a>` : ''}</div>
+    <div class="tb-email">
+      <button type="button" class="tb-email-button" id="tb-email" disabled>${esc(c.emailButton)}</button>
+      <p>${esc(c.emailNote)}</p>
+    </div>
+    ${c.otherTool && link.has('profit') ? `<p class="pl-other"><a class="text-link text-link-light" href="${esc(link.page('profit'))}">${esc(c.otherTool)}</a></p>` : ''}
+  </div>
+</section>
+<div class="tool-dock" data-target="tb-results" hidden><span class="tool-dock-text" aria-hidden="true"></span><a class="tool-dock-link" href="#tb-results">See results <span aria-hidden="true">&darr;</span></a></div>
+<script type="application/json" id="tb-strings">${JSON.stringify(strings).replace(/</g, '\\u003c')}</script>
+<script src="${esc(link.versioned('time-back.js'))}" defer></script>`;
+}
+
+// Profit Levers Calculator (/profit-levers-calculator/). Math and interactivity live in assets/profit-levers.js;
+// everything stays in the browser. Shares the Owner Freedom Calculator's layout classes (tb-*) so the tools match.
+export function profit({ site, link, copy }) {
+  const c = copy.profit;
+  const money = (id, d) => `<div class="tb-field">
+        <label for="pl-${id}">${esc(d.label)}</label>
+        <div class="pl-money"><span aria-hidden="true">$</span><input id="pl-${id}" name="${id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="pl-${id}-hint pl-${id}-err"></div>
+        <p class="tb-hint" id="pl-${id}-hint">${esc(d.hint)}</p>
+        <p class="tb-error" id="pl-${id}-err" hidden></p>
+      </div>`;
+  const lever = (id, d) => `<div class="pl-lever">
+        <div class="pl-lever-head"><label for="pl-lever-${id}">${esc(d.label)}</label><output id="pl-lever-${id}-out" for="pl-lever-${id}">No change</output></div>
+        <input type="range" id="pl-lever-${id}" min="-10" max="10" step="0.5" value="0" data-lever="${id}" aria-valuetext="No change">
+        <div class="pl-ends" aria-hidden="true"><span>&larr; ${esc(d.left)}</span><span>${esc(d.right)} &rarr;</span></div>
+      </div>`;
+  const row = (id, label) => `<tr><th scope="row">${esc(label)}</th><td id="pl-s-${id}"></td><td id="pl-n-${id}"></td></tr>`;
+  const bridge = (id, label) => `<li class="pl-bridge-row" data-row="${id}"><span class="pl-bridge-label">${esc(label)}</span><span class="pl-bridge-track"><span class="pl-bridge-bar" id="pl-b-${id}"></span><span class="pl-bridge-zero"></span></span><span class="pl-bridge-value" id="pl-bv-${id}"></span></li>`;
+  const split = (id, label) => `<div class="pl-split-row"><span class="pl-split-label">${esc(label)}</span><span class="pl-split-track" id="pl-split-${id}"><span class="pl-seg pl-seg-direct"></span><span class="pl-seg pl-seg-overhead"></span><span class="pl-seg pl-seg-profit"></span><span class="pl-seg pl-seg-loss"></span></span></div>`;
+  const steps = Object.entries(c.steps)
+    .map(([k, items]) => `<div class="tb-steps pl-steps" data-lever="${esc(k)}"${k === 'default' ? '' : ' hidden'}>${k === 'default' ? '' : `<h3>${esc(c.levers[k].label)}</h3>`}<ol>${items.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>`)
+    .join('\n      ');
+  const strings = {
+    labels: { price: c.levers.price.label, direct: c.levers.direct.label, overhead: c.levers.overhead.label },
+    neutral: c.neutral,
+    zeroRevenue: c.zeroRevenue,
+    exampleNote: c.exampleNote,
+    email: site.contact.recipients[0],
+    emailSubject: c.emailSubject,
+  };
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<p class="tb-privacy">${esc(c.privacy)}</p>`, seed: 83 })}
+<section class="section tb-section" aria-labelledby="pl-snap-h">
+  <div class="wrap tb-grid">
+    <form class="tb-form" id="pl-form" novalidate>
+      <h2 id="pl-snap-h" class="section-title">${esc(c.snapshotHeading)}</h2>
+      <p class="tb-intro">${esc(c.snapshotIntro)}</p>
+      <noscript><p class="tb-noscript">${esc(c.noscript)}</p></noscript>
+      ${money('revenue', c.fields.revenue)}
+      ${money('direct', c.fields.direct)}
+      ${money('overhead', c.fields.overhead)}
+      <details class="pl-details"><summary>${esc(c.includeSummary)}</summary><ul>${c.include.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></details>
+      <p class="tb-hint">${esc(c.limitsNote)}</p>
+      <div class="tb-buttons">
+        <button type="button" class="button button-secondary" id="pl-example">${esc(c.exampleButton)}</button>
+        <button type="button" class="tb-clear" id="pl-clear">${esc(c.clearButton)}</button>
+      </div>
+      <p class="tb-example-note" id="pl-example-note" role="status"></p>
+
+      <h2 class="section-title pl-levers-h" id="pl-levers-h">${esc(c.leversHeading)}</h2>
+      <p class="tb-intro">${esc(c.leversIntro)}</p>
+      <div class="pl-levers" role="group" aria-labelledby="pl-levers-h">
+        ${lever('price', c.levers.price)}
+        ${lever('direct', c.levers.direct)}
+        ${lever('overhead', c.levers.overhead)}
+      </div>
+      <p class="tb-hint">${esc(c.rangeNote)}</p>
+      <div class="pl-presets" role="group" aria-labelledby="pl-presets-label">
+        <p class="pl-presets-label" id="pl-presets-label">${esc(c.presetsLabel)}</p>
+        <div class="tb-buttons">${c.presets.map((p) => `<button type="button" class="pl-preset" data-lever="${esc(p.lever)}" data-value="${esc(p.value)}">${esc(p.label)}</button>`).join('')}</div>
+        <p class="tb-hint">${esc(c.presetsNote)}</p>
+      </div>
+      <button type="button" class="tb-clear" id="pl-reset">${esc(c.resetLevers)}</button>
+    </form>
+
+    <div class="tb-results pl-results" id="pl-results" aria-labelledby="pl-results-h">
+      <h2 id="pl-results-h" class="section-title">${esc(c.resultsHeading)}</h2>
+      <p class="tb-empty" id="pl-empty">${esc(c.emptyResult)}</p>
+      <p class="tb-message" id="pl-zero" hidden>${esc(c.zeroRevenue)}</p>
+      <div id="pl-out" hidden>
+        <p class="tb-headline pl-headline" id="pl-head"></p>
+        <p class="tb-sub" id="pl-sub"></p>
+        <table class="pl-table">
+          <thead><tr><td></td><th scope="col">${esc(c.colStart)}</th><th scope="col">${esc(c.colScenario)}</th></tr></thead>
+          <tbody>
+            ${row('revenue', c.rowRevenue)}
+            ${row('direct', c.rowDirect)}
+            ${row('overhead', c.rowOverhead)}
+            <tr class="pl-profit-row"><th scope="row" id="pl-profit-label">${esc(c.rowProfit)}</th><td id="pl-s-profit"></td><td id="pl-n-profit"></td></tr>
+            ${row('margin', c.rowMargin)}
+          </tbody>
+        </table>
+        <div class="pl-bridge" id="pl-bridge">
+          <h3>${esc(c.bridgeHeading)}</h3>
+          <ol>
+            ${bridge('start', c.bridgeStart)}
+            ${bridge('price', c.bridgePrice)}
+            ${bridge('direct', c.bridgeDirect)}
+            ${bridge('overhead', c.bridgeOverhead)}
+            ${bridge('end', c.bridgeEnd)}
+          </ol>
+        </div>
+        <div class="pl-split" aria-hidden="true">
+          <h3>${esc(c.splitHeading)}</h3>
+          ${split('start', c.colStart)}
+          ${split('end', c.colScenario)}
+          <p class="pl-legend"><span><i class="pl-key pl-seg-direct"></i>${esc(c.splitDirect)}</span><span><i class="pl-key pl-seg-overhead"></i>${esc(c.splitOverhead)}</span><span><i class="pl-key pl-seg-profit"></i>${esc(c.splitProfit)}</span><span id="pl-legend-loss"><i class="pl-key pl-seg-loss"></i>${esc(c.splitLoss)}</span></p>
+        </div>
+        <details class="pl-details"><summary>${esc(c.assumptionsSummary)}</summary><ul>${c.assumptions.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></details>
+        <div class="pl-reality">
+          <h3>${esc(c.realityHeading)}</h3>
+          <ul>${c.reality.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <p class="visually-hidden" id="pl-live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="pl-reflect-h">
+  <div class="wrap tb-two">
+    <div>
+      <h2 id="pl-reflect-h" class="section-title">${esc(c.reflectHeading)}</h2>
+      <ul class="pl-questions">${c.reflect.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
+    </div>
+    <div>
+      <h2 class="section-title">${esc(c.stepsHeading)}</h2>
+      <p>${esc(c.stepsIntro)}</p>
+      ${steps}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" aria-labelledby="pl-cta-h">
+  <div class="wrap tb-cta">
+    <h2 id="pl-cta-h" class="section-title">${esc(c.ctaHeading)}</h2>
+    <p>${esc(c.ctaBody)}</p>
+    <div class="actions">${ctaButton(link, { variant: 'light', text: c.ctaButton })}${link.has('fractionalCfo') ? `<a class="text-link text-link-light" href="${esc(link.page('fractionalCfo'))}">${esc(c.ctaCfo)}</a>` : ''}</div>
+    <div class="tb-email">
+      <button type="button" class="tb-email-button" id="pl-email" disabled>${esc(c.emailButton)}</button>
+      <p>${esc(c.emailNote)}</p>
+    </div>
+    ${link.has('timeBack') ? `<p class="pl-other"><a class="text-link text-link-light" href="${esc(link.page('timeBack'))}">${esc(c.otherTool)}</a></p>` : ''}
+  </div>
+</section>
+<div class="tool-dock" data-target="pl-results" hidden><span class="tool-dock-text" aria-hidden="true"></span><a class="tool-dock-link" href="#pl-results">See results <span aria-hidden="true">&darr;</span></a></div>
+<script type="application/json" id="pl-strings">${JSON.stringify(strings).replace(/</g, '\\u003c')}</script>
+<script src="${esc(link.versioned('profit-levers.js'))}" defer></script>`;
+}
+
+// Working Genius guides (/working-genius/<type>/ and /working-genius/<industry>/). Shared helpers first.
+function breadcrumb(link, route, parentLabel = 'The 6 Types of Working Genius') {
+  if (!route?.parent || !link.has(route.parent)) return '';
+  return `<nav class="breadcrumb" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="${esc(link.page('home'))}">Home</a></li><li><a href="${esc(link.page(route.parent))}">${esc(parentLabel)}</a></li><li aria-current="page">${esc(route.label)}</li></ol></div></nav>`;
+}
+function guideList(id, heading, items, ordered = false) {
+  const tag = ordered ? 'ol' : 'ul';
+  return `<section class="section" aria-labelledby="${id}"><div class="wrap svc-block"><h2 id="${id}" class="section-title">${esc(heading)}</h2><${tag} class="check-list">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}></div></section>`;
+}
+function guideFaq(id, faq) {
+  if (!faq?.length) return '';
+  return `<section class="section section-dark" aria-labelledby="${id}"><div class="wrap faq-wrap"><h2 id="${id}" class="section-title">Common questions</h2><div class="faq">${faq.map((f) => `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('')}</div></div></section>`;
+}
+function guideCta(link, c) {
+  return `<section class="section" aria-label="Next steps"><div class="wrap guide-cta">
+    <div class="actions">${ctaButton(link, { text: 'Bring Working Genius to your team' })}${link.has('workingGenius') ? `<a class="button button-secondary" href="${esc(link.page('workingGenius'))}">All about Working Genius</a>` : ''}</div>
+    <p class="service-note">${esc(c.credit)}</p>
+  </div></section>`;
+}
+
+export function wgType({ site, link, copy, route }) {
+  const c = copy[route.key];
+  const keys = typeSlugs.map((s) => `wg-${s}`).filter((k) => link.has(k));
+  const i = keys.indexOf(route.key);
+  const prev = keys[i - 1];
+  const next = keys[i + 1];
+  const others = keys
+    .map((k) => `<li><a${k === route.key ? ' aria-current="page"' : ''} href="${esc(link.page(k))}"><span class="guide-letter" aria-hidden="true">${esc(copy[k].letter)}</span>${esc(copy[k].name)}</a></li>`)
+    .join('');
+  return `${breadcrumb(link, route)}
+${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 90 + i })}
+${answerBlock(site, c)}
+${guideList(`${route.key}-looks`, `What ${c.name} looks like at work`, c.looksLike)}
+<section class="section section-alt" aria-labelledby="${route.key}-missing">
+  <div class="wrap svc-block">
+    <h2 id="${route.key}-missing" class="section-title">When no one on the team has ${esc(c.name)}</h2>
+    <ul class="check-list">${c.missing.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+    <h3>When ${esc(c.name)} is a frustration</h3>
+    <p>${esc(c.frustration)}</p>
+  </div>
+</section>
+${guideList(`${route.key}-owners`, 'What owners can do', c.owners, true)}
+${guideFaq(`${route.key}-faq`, c.faq)}
+<section class="section section-alt" aria-labelledby="${route.key}-all">
+  <div class="wrap">
+    <h2 id="${route.key}-all" class="section-title">All six types</h2>
+    <ul class="guide-types">${others}</ul>
+    <p class="guide-prevnext">${prev ? `<a class="text-link" href="${esc(link.page(prev))}">&larr; ${esc(copy[prev].name)}</a>` : ''}${next ? `<a class="text-link" href="${esc(link.page(next))}">${esc(copy[next].name)} &rarr;</a>` : ''}</p>
+  </div>
+</section>
+${guideCta(link, c)}`;
+}
+
+export function wgIndustry({ site, link, copy, route }) {
+  const c = copy[route.key];
+  const related = (c.related || []).filter((r) => link.has(r.key));
+  const types = typeSlugs.map((s) => `wg-${s}`).filter((k) => link.has(k));
+  return `${breadcrumb(link, route)}
+${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 97 })}
+${answerBlock(site, c)}
+<section class="section" aria-labelledby="${route.key}-stalls">
+  <div class="wrap">
+    <h2 id="${route.key}-stalls" class="section-title">${esc(c.stallsHeading)}</h2>
+    <ul class="departments" style="--cols:3">${c.stalls.map((s) => `<li><h3>${esc(s.stage)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ul>
+    <p class="guide-background">${esc(c.background)}</p>
+  </div>
+</section>
+${guideList(`${route.key}-cost`, c.costHeading, c.costs)}
+${guideList(`${route.key}-how`, c.howHeading, c.how, true)}
+${guideFaq(`${route.key}-faq`, c.faq)}
+<section class="section section-alt" aria-labelledby="${route.key}-more">
+  <div class="wrap svc-related">
+    <h2 id="${route.key}-more" class="section-title">Keep exploring</h2>
+    <ul>
+      ${related.map((r) => `<li><a class="text-link" href="${esc(link.page(r.key, r.anchor))}">${esc(r.text)}</a></li>`).join('')}
+      ${types.length ? `<li>The six types: ${types.map((k) => `<a class="text-link" href="${esc(link.page(k))}">${esc(copy[k].name)}</a>`).join(', ')}</li>` : ''}
+    </ul>
+  </div>
+</section>
+${guideCta(link, c)}`;
+}
+
+// Speaking (/speaking/): talk topics, audiences, formats, process, recent sessions, speakers, and a guided email.
+export function speaking({ site, link, copy }) {
+  const c = copy.speaking;
+  const people = [...site.founders, ...(site.team || [])];
+  const nameOf = (id) => people.find((p) => p.id === id)?.name || '';
+  const to = site.contact.recipients.join(',');
+  const planHref = `mailto:${to}?subject=${encodeURIComponent(c.planEmailSubject)}&body=${encodeURIComponent(c.planEmailBody.map((l) => `${l}\n`).join('\n'))}`;
+  const actions = (variant = 'primary') => `<div class="actions"><a class="button button-${variant}" href="${esc(planHref)}">${esc(c.planButton)}</a>${ctaButton(link, { variant: variant === 'light' ? 'secondary' : 'secondary', text: c.callButton })}</div>`;
+  const topics = c.topics
+    .map((t, i) => `<article class="grow-offer speak-topic" aria-labelledby="speak-t${i}">
+      <p class="brand-tag">${esc(t.topic)}</p>
+      <h3 id="speak-t${i}">${esc(t.title)}</h3>
+      <p class="speak-by">With ${esc(t.speakers.map(nameOf).join(' and '))}</p>
+      <p>${esc(t.body)}</p>
+      <ul class="check-list">${t.takeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
+      ${t.link && link.has(t.link.key) ? `<a class="text-link" href="${esc(link.page(t.link.key))}">${esc(t.link.text)}</a>` : ''}
+      ${t.note ? `<p class="service-note">${esc(t.note)}</p>` : ''}
+    </article>`)
+    .join('\n    ');
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: actions(), seed: 101 })}
+${answerBlock(site, c)}
+<section class="section section-alt" aria-labelledby="speak-topics">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="speak-topics" class="section-title">${esc(c.topicsHeading)}</h2>
+      <p>${esc(c.topicsIntro)}</p>
+    </div>
+    <div class="speak-topics">
+    ${topics}
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="speak-aud">
+  <div class="wrap">
+    <h2 id="speak-aud" class="section-title">${esc(c.audiencesHeading)}</h2>
+    <ul class="genius-offers">${c.audiences.map((a) => `<li><h3>${esc(a.name)}</h3><p>${esc(a.body)}</p></li>`).join('')}</ul>
+    <p class="speak-formats"><strong>${esc(c.formatsHeading)}:</strong> ${esc(c.formats.join(' \u00b7 '))}</p>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="speak-gets">
+  <div class="wrap tb-two">
+    <div>
+      <h2 id="speak-gets" class="section-title">${esc(c.getsHeading)}</h2>
+      <ul class="check-list">${c.gets.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
+    </div>
+    <div>
+      <h2 class="section-title">${esc(c.stepsHeading)}</h2>
+      <ol class="speak-steps">${c.steps.map((s) => `<li><strong>${esc(s.title)}.</strong> ${esc(s.body)}</li>`).join('')}</ol>
+    </div>
+  </div>
+</section>
+${c.recent?.length ? `<section class="section" aria-labelledby="speak-recent">
+  <div class="wrap">
+    <h2 id="speak-recent" class="section-title">${esc(c.recentHeading)}</h2>
+    <ul class="speak-recent">${c.recent.map((r) => `<li><strong>${esc(r.title)}</strong><span>${esc(r.event)}, ${esc(r.place)}</span><span>${esc(r.date)} \u00b7 ${esc(r.speaker)}</span>${r.detail ? `<p>${esc(r.detail)}</p>` : ''}</li>`).join('')}</ul>
+    ${c.presented?.length ? `<h3 class="speak-presented-h">${esc(c.presentedHeading)}</h3><ul class="speak-presented">${c.presented.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
+  </div>
+</section>` : ''}
+${leadsSection({ site, link, id: 'speak-people', heading: c.speakersHeading, ids: ['josh', 'matt', 'greg'], notes: c.speakerNotes, alt: true })}
+<section class="section" aria-labelledby="speak-plan">
+  <div class="wrap">
+    <div class="grow-discovery">
+      <h2 id="speak-plan">${esc(c.planHeading)}</h2>
+      <p>${esc(c.planBody)}</p>
+      ${actions()}
+    </div>
+  </div>
+</section>
+<section class="section section-dark" aria-labelledby="speak-faq">
+  <div class="wrap faq-wrap">
+    <h2 id="speak-faq" class="section-title">Common questions</h2>
+    <div class="faq">${c.faq.map((f) => `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('')}</div>
+  </div>
+</section>
+${closing(link, c.closingHeading, c.closingBody)}`;
+}
+
+// Maple Creek Advisors and No Alumni (/no-alumni/): the counterpart to noalumni.com/maple-creek/.
+export function noAlumni({ site, link, copy }) {
+  const c = copy.noAlumni;
+  const people = [...site.founders, ...(site.team || [])];
+  const roomLink = (r) => (r.link && link.has(r.link.key) ? `<a class="text-link" href="${esc(link.page(r.link.key))}">${esc(r.link.text)}</a>` : r.href ? `<a class="text-link" href="${esc(r.href)}" rel="noopener">${esc(r.linkText)}</a>` : '');
+  const guideStart = (g) => (g.key && link.has(g.key) ? `<a href="${esc(link.page(g.key))}">${esc(g.start)}</a>` : g.href ? `<a href="${esc(g.href)}" rel="noopener">${esc(g.start)}</a>` : esc(g.start));
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<div class="actions">${ctaButton(link)}<a class="button button-secondary" href="${esc(c.naUrl)}" rel="noopener">${esc(c.visitButton)}</a></div>`, seed: 111 })}
+${answerBlock(site, c)}
+<section class="section" aria-labelledby="na-what">
+  <div class="wrap">
+    <h2 id="na-what" class="section-title">${esc(c.whatHeading)}</h2>
+    <div class="na-rooms">${c.rooms
+      .map((r) => `<article class="grow-offer na-room">
+        <p class="brand-tag">${esc(r.name)}</p>
+        <h3>${esc(r.tag)}</h3>
+        <p>${esc(r.body)}</p>
+        <ul class="check-list">${r.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+        ${roomLink(r)}
+      </article>`)
+      .join('')}</div>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="na-people">
+  <div class="wrap">
+    <h2 id="na-people" class="section-title">${esc(c.peopleHeading)}</h2>
+    <div class="na-people">${c.people
+      .map((p) => {
+        const f = people.find((x) => x.id === p.id);
+        if (!f) return '';
+        return `<article class="na-person">
+        ${portrait(f, link)}
+        <h3>${esc(f.name)}</h3>
+        <dl>${p.roles.map((r) => `<div><dt>${esc(r.org)}</dt><dd>${esc(r.title)}</dd></div>`).join('')}</dl>
+        ${link.has('about') ? `<a class="text-link" href="${esc(link.page('about', f.id))}">More about ${esc(f.name.split(' ')[0])}</a>` : ''}
+      </article>`;
+      })
+      .join('')}</div>
+  </div>
+</section>
+<section class="section" aria-labelledby="na-why">
+  <div class="wrap">
+    <h2 id="na-why" class="section-title">${esc(c.whyHeading)}</h2>
+    <ul class="departments" style="--cols:3">${c.why.map((w) => `<li><h3>${esc(w.name)}</h3><p>${esc(w.body)}</p></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="na-guide">
+  <div class="wrap">
+    <h2 id="na-guide" class="section-title">${esc(c.guideHeading)}</h2>
+    <table class="na-guide">
+      <thead><tr><th scope="col">If you want</th><th scope="col">Start with</th></tr></thead>
+      <tbody>${c.guide.map((g) => `<tr><td>${esc(g.want)}</td><td>${guideStart(g)}</td></tr>`).join('')}</tbody>
+    </table>
+  </div>
+</section>
+<section class="section section-dark" aria-labelledby="na-faq">
+  <div class="wrap faq-wrap">
+    <h2 id="na-faq" class="section-title">Common questions</h2>
+    <div class="faq">${c.faq.map((f) => `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('')}</div>
+  </div>
+</section>
+<section class="section" aria-labelledby="na-close">
+  <div class="wrap scope">
+    <h2 id="na-close">${esc(c.closingHeading)}</h2>
+    <p>${esc(c.closingBody)}</p>
+    <div class="actions">${ctaButton(link, { text: `Schedule with ${site.siteName}` })}<a class="button button-secondary" href="${esc(c.naCallUrl)}" rel="noopener">${esc(c.naCallText)}</a></div>
+  </div>
+</section>`;
+}
+
+// Owner Freedom Assessment (/owner-freedom-assessment/). Scoring and interactivity live in
+// assets/owner-assessment.js; everything stays in the browser. All copy is rendered here from
+// src/assessment-content.mjs, and the script only fills in numbers and shows or hides what is already on the page.
+export function assessment({ site, link, copy }) {
+  const c = copy.assessment;
+  const people = [...site.founders, ...(site.team || [])];
+  const leadNames = (ids) => ids.map((id) => people.find((p) => p.id === id)?.name).filter(Boolean);
+  const joinNames = (n) => (n.length <= 2 ? n.join(' and ') : `${n.slice(0, -1).join(', ')}, and ${n[n.length - 1]}`);
+  const total = c.areas.reduce((sum, a) => sum + a.statements.length, 0);
+  let q = 0;
+  const statement = (text) => {
+    q += 1;
+    return `<fieldset class="oa-q" data-q="${q}">
+          <legend><span class="oa-num">${q}.</span> ${esc(text)}</legend>
+          <div class="oa-opts">${c.scale
+            .map((label, v) => `<label class="oa-opt"><input type="radio" name="q${q}" value="${v}"><span>${esc(label)}</span></label>`)
+            .join('')}</div>
+        </fieldset>`;
+  };
+  const areaBlock = (a, i) => `<section class="oa-area" aria-labelledby="oa-area-${a.id}">
+        <p class="oa-area-step">Area ${i + 1} of ${c.areas.length}</p>
+        <h3 id="oa-area-${a.id}">${esc(a.name)}</h3>
+        <p class="oa-area-q">${esc(a.question)}</p>
+        ${a.statements.map(statement).join('\n        ')}
+      </section>`;
+  const barRow = (a) => `<div class="oa-bar-row" data-area="${a.id}">
+            <div class="oa-bar-head"><span class="oa-bar-name">${esc(a.name)}</span><span class="oa-bar-score"><strong class="oa-score-num"></strong> <span class="oa-band"></span></span></div>
+            <div class="oa-track" aria-hidden="true"><div class="oa-bar"></div></div>
+          </div>`;
+  const priority = (a) => {
+    const l = a.link;
+    return `<article class="oa-priority" data-area="${a.id}" hidden>
+            <h4>${esc(a.name)} <span class="oa-priority-score"></span></h4>
+            ${['low', 'mid', 'high'].map((b) => `<p class="oa-msg" data-band="${b}" hidden>${esc(a[b])}</p>`).join('')}
+            <p class="oa-step"><strong>This week:</strong> ${esc(a.step)}</p>
+            <p class="oa-lead">${esc(c.leadLabel)}: ${esc(joinNames(leadNames(a.lead)))}</p>
+            ${l && link.has(l.key) ? `<p><a class="text-link" href="${esc(link.page(l.key))}">${esc(l.text)}</a></p>` : ''}
+          </article>`;
+  };
+  const strings = {
+    total,
+    areas: c.areas.map((a) => ({ id: a.id, name: a.name, count: a.statements.length })),
+    bands: c.bands,
+    overall: c.overallMessages,
+    example: c.example,
+    exampleNote: c.exampleNote,
+    email: site.contact.recipients[0],
+    emailSubject: c.emailSubject,
+  };
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<p class="tb-privacy">${esc(c.privacy)}</p>`, seed: 29 })}
+<section class="section tb-section oa-section" aria-labelledby="oa-how-h">
+  <div class="wrap oa-wrap">
+    <div class="oa-intro">
+      <h2 id="oa-how-h" class="section-title">${esc(c.howHeading)}</h2>
+      <ul class="oa-how">${c.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+      <noscript><p class="tb-noscript">${esc(c.noscript)}</p></noscript>
+    </div>
+    <form class="oa-form" id="oa-form" novalidate>
+      <div class="oa-progress" id="oa-progress">
+        <div class="oa-progress-text"><span><strong id="oa-count">0</strong> of ${total} ${esc(c.progressLabel)}</span><a class="oa-jump" id="oa-jump" href="#oa-results" hidden>See your results <span aria-hidden="true">&darr;</span></a></div>
+        <div class="oa-progress-track" aria-hidden="true"><div class="oa-progress-bar" id="oa-progress-bar"></div></div>
+      </div>
+      <div class="tb-buttons">
+        <button type="button" class="button button-secondary" id="oa-example">${esc(c.exampleButton)}</button>
+        <button type="button" class="tb-clear" id="oa-reset">${esc(c.resetButton)}</button>
+      </div>
+      <p class="tb-example-note" id="oa-example-note" role="status"></p>
+      ${c.areas.map(areaBlock).join('\n      ')}
+    </form>
+  </div>
+</section>
+
+<section class="section section-alt oa-results-section" aria-labelledby="oa-results-h">
+  <div class="wrap oa-wrap">
+    <div class="oa-results tb-results" id="oa-results" tabindex="-1">
+      <h2 id="oa-results-h" class="section-title">${esc(c.resultsHeading)}</h2>
+      <p class="tb-empty" id="oa-empty">${esc(c.emptyResult)}</p>
+      <div id="oa-out" hidden>
+        <div class="oa-overall">
+          <div class="oa-dial"><span class="oa-overall-num" id="oa-overall"></span><span class="oa-overall-of">/100</span></div>
+          <div>
+            <p class="oa-overall-label">${esc(c.overallLabel)}: <strong id="oa-overall-band"></strong></p>
+            <p class="oa-overall-msg" id="oa-overall-msg"></p>
+            <p class="tb-hint">${esc(c.overallNote)}</p>
+          </div>
+        </div>
+        <h3>${esc(c.areasHeading)}</h3>
+        <div class="oa-bars">
+          ${c.areas.map(barRow).join('\n          ')}
+        </div>
+        <p class="oa-strength">${esc(c.strengthLabel)}: <strong id="oa-strength"></strong></p>
+        <h3>${esc(c.prioritiesHeading)}</h3>
+        <p>${esc(c.prioritiesIntro)}</p>
+        <div class="oa-priorities" id="oa-priorities">
+          ${c.areas.map(priority).join('\n          ')}
+        </div>
+        <p class="tb-assumption">${esc(c.disclaimer)}</p>
+      </div>
+      <p class="visually-hidden" id="oa-live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" aria-labelledby="oa-cta-h">
+  <div class="wrap tb-cta">
+    <h2 id="oa-cta-h" class="section-title">${esc(c.ctaHeading)}</h2>
+    <p>${esc(c.ctaBody)}</p>
+    <div class="actions">${ctaButton(link, { variant: 'light', text: c.ctaButton })}</div>
+    <p>${esc(c.roadmapNote)}</p>
+    <div class="tb-email">
+      <button type="button" class="tb-email-button" id="oa-email" disabled>${esc(c.emailButton)}</button>
+      <p>${esc(c.emailNote)}</p>
+    </div>
+    ${link.has('timeBack') && link.has('profit') ? `<p class="pl-other"><a class="text-link text-link-light" href="${esc(link.page('timeBack'))}">Owner Freedom Calculator</a> · <a class="text-link text-link-light" href="${esc(link.page('profit'))}">Profit Levers Calculator</a></p>` : ''}
+  </div>
+</section>
+<div class="tool-dock" data-target="oa-results" hidden><span class="tool-dock-text" aria-hidden="true"></span><a class="tool-dock-link" href="#oa-results">See results <span aria-hidden="true">&darr;</span></a></div>
+<script type="application/json" id="oa-strings">${JSON.stringify(strings).replace(/</g, '\\u003c')}</script>
+<script src="${esc(link.versioned('owner-assessment.js'))}" defer></script>`;
+}
+
+// Guides hub (/guides/): a card for each owner guide, in the order of guideSlugs.
+export function guides({ site, link, copy }) {
+  const c = copy.guides;
+  const items = guideSlugs.map((s) => `guide-${s}`).filter((k) => link.has(k));
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 131 })}
+<section class="section" aria-label="All guides">
+  <div class="wrap">
+    <ul class="tool-cards guide-cards">${items
+      .map((k) => `<li><a class="tool-card" href="${esc(link.page(k))}"><span class="tool-card-name">${esc(copy[k].eyebrow)}</span><span class="tool-card-question">${esc(copy[k].headline)}</span><span class="tool-card-body">${esc(copy[k].description)}</span><span class="tool-card-cta">${esc(c.cardCta)}</span></a></li>`)
+      .join('')}</ul>
+  </div>
+</section>
+${closing(link, c.closingHeading, c.closingBody)}`;
+}
+
+// One owner guide (/guides/<slug>/). Sections are data: paragraphs, a list (ordered or not), or a table.
+export function guideArticle({ site, link, copy, route }) {
+  const c = copy[route.key];
+  const id = (i) => `${route.key}-s${i}`;
+  const section = (s, i) => {
+    const body = [
+      s.paras ? paras(s.paras) : '',
+      s.list ? `<${s.ordered ? 'ol' : 'ul'} class="check-list">${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</${s.ordered ? 'ol' : 'ul'}>` : '',
+      s.table
+        ? `<div class="guide-table-wrap"><table class="guide-table"><thead><tr>${s.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows
+            .map((r) => `<tr>${r.map((cell, j) => (j === 0 ? `<th scope="row">${esc(cell)}</th>` : `<td data-label="${esc(s.table.head[j])}">${esc(cell)}</td>`)).join('')}</tr>`)
+            .join('')}</tbody></table></div>`
+        : '',
+      s.note ? `<p class="service-note">${esc(s.note)}</p>` : '',
+    ].join('');
+    return `<section class="section${i % 2 ? ' section-alt' : ''}" aria-labelledby="${id(i)}"><div class="wrap svc-block"><h2 id="${id(i)}" class="section-title">${esc(s.heading)}</h2>${body}</div></section>`;
+  };
+  const related = (c.related || []).filter((r) => link.has(r.key));
+  return `${breadcrumb(link, route, 'Guides')}
+${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 140 + guideSlugs.indexOf(c.slug) })}
+${answerBlock(site, c)}
+${c.sections.map(section).join('\n')}
+${guideFaq(`${route.key}-faq`, c.faq)}
+${related.length ? `<section class="section section-alt" aria-labelledby="${route.key}-more">
+  <div class="wrap svc-related">
+    <h2 id="${route.key}-more" class="section-title">Keep exploring</h2>
+    <ul>${related.map((r) => `<li><a class="text-link" href="${esc(link.page(r.key))}">${esc(r.text)}</a></li>`).join('')}${link.has('guides') ? `<li><a class="text-link" href="${esc(link.page('guides'))}">All guides</a></li>` : ''}</ul>
+  </div>
+</section>` : ''}
+${closing(link, 'Want help applying this?', 'A 20-minute conversation with Josh or Matt is a good place to start. You will leave with a practical next step, whether or not we ever work together.')}`;
+}
+
+// Physician practice owners (/physician-practices/). A visual-first page: short copy, a journey diagram, icon cards,
+// the three-lane diagram, a staircase for the path, a timeline, and folded FAQs. Every diagram is HTML or inline SVG
+// with real text, so search engines and AI assistants still read the substance.
+const ppIcons = {
+  lanes: '<path d="M4 6c6 0 8 6 12 6M4 12h12M4 18c6 0 8-6 12-6M16 12h4"/>',
+  stage: '<path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4M8 21h8"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  owner: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  people: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3.3 2.7-5 6-5s6 1.7 6 5M12 20c0-3.3 2.7-5 6-5s4 1 4 2"/>',
+  numbers: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+};
+const ppIcon = (k) => `<svg class="pp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ppIcons[k] || ''}</svg>`;
+
+export function physicianPractices({ site, link, copy }) {
+  const c = copy.physicianPractices;
+  const people = [...site.founders, ...(site.team || [])];
+  const stepHref = (h) => (h.key && link.has(h.key) ? link.page(h.key) : h.anchor ? `#${h.anchor}` : '');
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<div class="actions">${ctaButton(link, { text: c.button })}${link.has('assessment') ? `<a class="button button-secondary" href="${esc(link.page('assessment'))}">Take the Owner Freedom Assessment</a>` : ''}</div>`, seed: 151 })}
+<section class="section pp-journey-section" aria-labelledby="pp-journey">
+  <div class="wrap">
+    <h2 id="pp-journey" class="section-title">${esc(c.journeyHeading)}</h2>
+    <ol class="pp-journey">${c.journey.map((j, i) => `<li class="pp-stop${i === c.journey.length - 1 ? ' pp-stop-end' : ''}"><span class="pp-dot" aria-hidden="true"></span><strong>${esc(j.label)}</strong><span>${esc(j.line)}</span></li>`).join('')}</ol>
+  </div>
+</section>
+${answerBlock(site, c)}
+<section class="section" aria-labelledby="pp-why">
+  <div class="wrap">
+    <h2 id="pp-why" class="section-title">${esc(c.whyHeading)}</h2>
+    <ul class="pp-cards">${c.why.map((w) => `<li>${ppIcon(w.icon)}<h3>${esc(w.name)}</h3><p>${esc(w.line)}</p></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="section section-dark" aria-labelledby="pp-help">
+  <div class="wrap pp-help">
+    <div>
+      <h2 id="pp-help" class="section-title">${esc(c.helpHeading)}</h2>
+      <div class="pp-help-cols">${c.help.map((h) => `<div>${ppIcon(h.icon)}<h3>${esc(h.name)}</h3><ul>${h.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+    </div>
+    ${lanesDiagram({ owner: true })}
+  </div>
+</section>
+<section class="section" aria-labelledby="pp-how">
+  <div class="wrap">
+    <h2 id="pp-how" class="section-title">${esc(c.howHeading)}</h2>
+    <p class="pp-intro">${esc(c.howIntro)}</p>
+    <ol class="pp-stairs">${c.how
+      .map((h, i) => {
+        const href = stepHref(h);
+        return `<li style="--step:${i}"><span class="pp-step-num" aria-hidden="true">${i + 1}</span><h3>${esc(h.title)}</h3><p>${esc(h.line)}</p>${href ? `<a class="text-link" href="${esc(href)}">${esc(h.linkText || 'More')}</a>` : ''}</li>`;
+      })
+      .join('')}</ol>
+    ${c.guideLink && link.has(c.guideLink.key) ? `<p class="pp-guide"><a class="text-link" href="${esc(link.page(c.guideLink.key))}">${esc(c.guideLink.text)}</a></p>` : ''}
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="pp-forum-h" id="pp-forum">
+  <div class="wrap">
+    <div class="pp-forum">
+      <div>
+        <p class="brand-tag">${esc(c.forumTag)}</p>
+        <h2 id="pp-forum-h" class="section-title">${esc(c.forumHeading)}</h2>
+        <p>${esc(c.forumLine)}</p>
+      </div>
+      <ul class="pp-facts">${c.forumFacts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+      <div class="actions"><a class="button button-primary" href="${esc(mailtoHref(site, c.forumSubject))}">${esc(c.forumButton)}</a></div>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="pp-toward">
+  <div class="wrap">
+    <h2 id="pp-toward" class="section-title">${esc(c.towardHeading)}</h2>
+    <ol class="pp-timeline">${c.toward.map((t) => `<li><strong>${esc(t.when)}</strong><span>${esc(t.line)}</span></li>`).join('')}</ol>
+    <p class="pp-note">${esc(c.towardNote)}</p>
+    <p class="pp-proof">${esc(c.proof)} ${link.has(c.proofLink.key) ? `<a class="text-link" href="${esc(link.page(c.proofLink.key))}">${esc(c.proofLink.text)}</a>` : ''}</p>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="pp-team">
+  <div class="wrap">
+    <h2 id="pp-team" class="section-title">${esc(c.teamHeading)}</h2>
+    <ul class="pp-team">${c.team
+      .map((t) => {
+        const f = people.find((p) => p.id === t.id);
+        if (!f) return '';
+        return `<li>${portrait(f, link)}<div><h3>${esc(f.name)}</h3><p>${esc(t.line)}</p>${link.has('about') ? `<a class="text-link" href="${esc(link.page('about', f.id))}">More about ${esc(f.name.split(' ')[0])}</a>` : ''}</div></li>`;
+      })
+      .join('')}</ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="pp-faq">
+  <div class="wrap pp-faq">
+    <h2 id="pp-faq" class="section-title">${esc(c.faqHeading)}</h2>
+    ${c.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+  </div>
+</section>
+${closing(link, c.closingHeading, c.closingBody)}
+<section class="section" aria-label="Trademarks"><div class="wrap"><p class="service-note">${esc(c.credit)}</p></div></section>`;
+}
+
+// Events: is today (Eastern time, at build) on or before the event's last day? Past events drop off the home page
+// and related pages at the next build. The event pages themselves stay until they are retired by hand.
+const todayEastern = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+function isUpcoming(c) {
+  return Boolean(c) && (!c.upcomingUntil || todayEastern <= c.upcomingUntil);
+}
+
+// Callouts for upcoming events on related pages (copy.eventCallouts maps page key to event keys).
+// scripts/build.mjs places the result after the page's first section.
+export function eventCallouts({ link, copy, key }) {
+  const keys = (copy.eventCallouts?.[key] || []).filter((k) => link.has(k) && isUpcoming(copy[k]));
+  if (!keys.length) return '';
+  return keys
+    .map((k) => {
+      const e = copy[k];
+      return `<aside class="event-callout" aria-label="Upcoming event"><div class="wrap event-callout-inner"><p><strong>${esc(e.home.date)} · ${esc(e.home.name)}.</strong> ${esc(e.callout)}</p><a class="text-link" href="${esc(link.page(k))}">${esc(e.home.cta)}</a></div></aside>`;
+    })
+    .join('\n');
+}
+
+// Event pages (/working-genius-workshop/, /holiday-party/): one shared, visual-first template. Facts at a glance,
+// calendar links, a photo or festive logo, the program, the people, questions, and a registration or RSVP block.
+// Registration and RSVP embeds are inserted as-is from the content file once Matt supplies them.
+export function eventPage({ site, link, copy, route }) {
+  const c = copy[route.key];
+  const v = c.venue;
+  const people = [...site.founders, ...(site.team || [])];
+  const regId = 'register';
+  const facts = [
+    { k: 'When', v: c.when, sub: c.time },
+    { k: 'Where', v: v.name, sub: `${v.street}, ${v.town}, Ohio`, href: v.mapUrl, hrefText: 'Map' },
+    c.price ? { k: 'Cost', v: c.price, sub: c.includesLine } : { k: 'Cost', v: c.cost, sub: c.hosts },
+  ];
+  const calendarLinks = `<p class="ev-cal">Add to calendar: <a class="text-link" href="${esc(c.google)}" rel="noopener">Google</a> <span aria-hidden="true">·</span> <a class="text-link" href="${esc(link.asset(c.calendar.file))}" download>${esc(c.calendar.text)}</a></p>`;
+  const cards = (heading, items, id) => `<section class="section ev-sec section-alt" aria-labelledby="${id}">
+  <div class="wrap">
+    <h2 id="${id}" class="section-title">${esc(heading)}</h2>
+    <ul class="pp-cards">${items.map((l) => `<li>${ppIcon(l.icon)}<h3>${esc(l.name)}</h3><p>${esc(l.line)}</p></li>`).join('')}</ul>
+    ${c.forLine ? `<h3 class="ev-for-h">${esc(c.forHeading)}</h3><p>${esc(c.forLine)}</p>` : ''}
+    ${c.who ? `<h3 class="ev-for-h">${esc(c.whoHeading)}</h3><p>${esc(c.who)}</p>` : ''}
+    ${c.dress ? `<p class="ev-dress">${esc(c.dress)}</p>` : ''}
+  </div>
+</section>`;
+  const heroMedia = c.festiveLogo
+    ? `<div class="ev-hero-media ev-hero-logo">${buildHolidayLogo()}</div>`
+    : c.photo
+      ? `<figure class="ev-hero-media"><picture><source type="image/webp" srcset="${esc(link.asset(c.photo.small))} 800w, ${esc(link.asset(c.photo.webp))} 1600w" sizes="(min-width: 56rem) 34rem, 100vw"><img src="${esc(link.asset(c.photo.src))}" width="${c.photo.width}" height="${c.photo.height}" alt="${esc(c.photo.alt)}" fetchpriority="high" decoding="async"></picture><figcaption>${esc(c.photo.caption)}</figcaption></figure>`
+      : '';
+  return `<section class="page-hero ev-hero">
+  <div class="wrap ev-hero-inner">
+    <div class="ev-hero-copy">
+      <p class="eyebrow">${esc(c.eyebrow)}</p>
+      <h1>${esc(c.headline)}</h1>
+      <p class="lead">${esc(c.lead)}</p>
+      ${c.badge ? `<p class="ev-badge">${esc(c.badge)}</p>` : ''}
+      <div class="actions"><a class="button button-primary" href="${c.registerUrl ? esc(c.registerUrl) : `#${regId}`}"${c.registerUrl ? ' target="_blank" rel="noopener"' : ''}>${esc(c.registerButton || c.rsvpButton)}</a></div>
+      ${calendarLinks}
+    </div>
+    ${heroMedia}
+  </div>
+  ${contourSvg({ width: 900, height: 320, lines: 7, seed: 171, className: 'contours contours-hero' })}
+</section>
+<section class="section ev-sec" aria-label="Event details">
+  <div class="wrap">
+    <dl class="ev-facts">${facts
+      .map((f) => `<div><dt>${esc(f.k)}</dt><dd><strong>${esc(f.v)}</strong>${f.sub ? `<span>${esc(f.sub)}</span>` : ''}${f.href ? `<a class="text-link" href="${esc(f.href)}" rel="noopener">${esc(f.hrefText)}</a>` : ''}</dd></div>`)
+      .join('')}</dl>
+    <p class="ev-note"><strong>${esc(c.deadline)}.</strong> ${esc(c.dayOf)} ${esc(v.name)} is ${esc(v.note.charAt(0).toLowerCase() + v.note.slice(1))}.</p>
+    ${c.buildInvite && site.build?.url ? `<p class="ev-note ev-invite"><strong>${esc(c.buildInvite.lead)}</strong> ${esc(c.buildInvite.body)} <a class="text-link" href="${esc(site.build.url)}" rel="noopener">${esc(c.buildInvite.linkText)}</a></p>` : ''}
+  </div>
+</section>
+${c.learn ? cards(c.learnHeading, c.learn, 'ev-learn') : ''}
+${c.expect ? cards(c.expectHeading, c.expect, 'ev-expect') : ''}
+${c.agenda ? `<section class="section ev-sec" aria-labelledby="ev-agenda">
+  <div class="wrap">
+    <h2 id="ev-agenda" class="section-title">${esc(c.agendaHeading)}</h2>
+    <ol class="ev-agenda">${c.agenda.map((a) => `<li><h3>${esc(a.title)}</h3><p>${esc(a.line)}</p></li>`).join('')}</ol>
+    <p class="pp-proof">${esc(c.assessmentNote)}</p>
+  </div>
+</section>` : ''}
+${c.leads ? `<section class="section ev-sec section-alt" aria-labelledby="ev-leads">
+  <div class="wrap">
+    <h2 id="ev-leads" class="section-title">${esc(c.leadsHeading)}</h2>
+    <ul class="pp-team">${c.leads
+      .map((t) => {
+        const f = people.find((p) => p.id === t.id);
+        if (!f) return '';
+        return `<li>${portrait(f, link)}<div><h3>${esc(f.name)}</h3><p>${esc(t.line)}</p>${link.has('about') ? `<a class="text-link" href="${esc(link.page('about', f.id))}">More about ${esc(f.name.split(' ')[0])}</a>` : ''}</div></li>`;
+      })
+      .join('')}</ul>
+  </div>
+</section>` : ''}
+<section class="section ev-sec" aria-labelledby="ev-${regId}" id="${regId}">
+  <div class="wrap">
+    <div class="pp-forum ev-register">
+      <div>
+        <h2 id="ev-${regId}" class="section-title">${esc(c.registerHeading)}</h2>
+        ${c.registerUrl ? `<p>${esc(c.registerLine)}</p>` : c.embedHtml ? `<div class="ev-embed">${c.embedHtml}</div>` : `<p>${esc(c.registerFallback)}</p>`}
+      </div>
+      ${c.registerUrl ? `<div class="actions"><a class="button button-primary" href="${esc(c.registerUrl)}" target="_blank" rel="noopener">${esc(c.registerButton || c.rsvpButton)}</a></div>` : c.embedHtml ? '' : `<div class="actions"><a class="button button-primary" href="${esc(mailtoHref(site, c.registerSubject || c.rsvpSubject))}">${esc(c.registerSubject ? 'Email to hold a seat' : 'RSVP by email')}</a></div>`}
+    </div>
+  </div>
+</section>
+${c.sponsorHeading ? `<section class="section ev-sec section-alt" aria-labelledby="ev-sponsor">
+  <div class="wrap ev-sponsor">
+    <div><h2 id="ev-sponsor" class="section-title">${esc(c.sponsorHeading)}</h2><p>${esc(c.sponsorLine)}</p></div>
+    <div class="actions"><a class="button button-secondary" href="${esc(mailtoHref(site, c.sponsorSubject))}">${esc(c.sponsorButton)}</a></div>
+  </div>
+</section>` : ''}
+${c.faq ? `<section class="section ev-sec" aria-labelledby="ev-faq">
+  <div class="wrap pp-faq">
+    <h2 id="ev-faq" class="section-title">${esc(c.faqHeading)}</h2>
+    ${c.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+  </div>
+</section>` : ''}
+${c.credit ? `<section class="section ev-sec ev-credit" aria-label="Trademarks"><div class="wrap"><p class="service-note">${esc(c.credit)}</p></div></section>` : ''}
+<div class="tool-dock" data-target="${regId}" data-after=".ev-hero .actions" data-text="${esc(c.dock)}" hidden><span class="tool-dock-text" aria-hidden="true"></span><a class="tool-dock-link" href="${c.registerUrl ? esc(c.registerUrl) : `#${regId}`}"${c.registerUrl ? ' target="_blank" rel="noopener"' : ''}>${esc(c.registerButton || c.rsvpButton)}${c.registerUrl ? '' : ' <span aria-hidden="true">&darr;</span>'}</a></div>`;
+}
+
+// Booking pages (/book-with-josh/, /book-with-matt/): one card per booking type, linking to that person's booking page
+// (src/booking-content.mjs). A type with no url yet shows a disabled "Not open yet" button.
+export function bookingPage({ site, link, copy, route }) {
+  const c = copy[route.key];
+  const person = [...site.founders, ...(site.team || [])].find((f) => f.id === c.person);
+  const first = person ? person.name.split(' ')[0].toLowerCase() : 'person';
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 31 })}
+<section class="section" aria-labelledby="book-types">
+  <div class="wrap">
+    <h2 id="book-types" class="section-title">${esc(c.cardsHeading)}</h2>
+    <ul class="book-grid">${c.types
+      .map(
+        (t) => `<li class="book-card">
+        <p class="book-length">${esc(t.length)}</p>
+        <h3>${esc(t.name)}</h3>
+        <p>${esc(t.line)}</p>
+        ${t.url
+          ? `<a class="button button-primary" href="${esc(t.url)}" rel="noopener" aria-label="${esc(`${c.button}: ${t.name}`)}">${esc(c.button)}</a>`
+          : `<span class="button button-primary is-pending" aria-disabled="true">${esc(c.pendingButton || 'Not open yet')}</span>`}
+      </li>`,
+      )
+      .join('')}</ul>
+    <ul class="book-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+    <p class="book-fallback">${esc(c.fallback)} <a class="text-link" href="${esc(mailtoHref(site, c.fallbackSubject))}">${esc(c.fallbackLink)}</a></p>
+  </div>
+</section>
+${person ? `<section class="section section-alt" aria-labelledby="book-${first}">
+  <div class="wrap book-josh">
+    ${portrait(person, link)}
+    <div>
+      <h2 id="book-${first}" class="section-title">${esc(person.name)}</h2>
+      <p>${esc(c.personLine)}</p>
+      ${link.has('about') ? `<a class="text-link" href="${esc(link.page('about', person.id))}">${esc(c.aboutLink)}</a>` : ''}
+    </div>
+  </div>
+</section>` : ''}`;
 }

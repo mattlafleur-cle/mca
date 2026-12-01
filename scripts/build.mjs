@@ -9,6 +9,8 @@ import site from '../site.config.mjs';
 import makeContent from '../src/content.mjs';
 import { routes, createLinker, pageShell } from '../src/layout.mjs';
 import * as pages from '../src/pages.mjs';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mode = process.argv.includes('--mode=artifact') ? 'artifact' : 'site';
@@ -38,20 +40,49 @@ async function copyDir(from, to) {
   }
 }
 
+// Automatic page dates. A page whose copy has `dated: true` gets dateModified from src/page-dates.json,
+// which stores a fingerprint of the page's own copy and the day it last changed. When the copy changes, a local
+// build records today's date (America/New_York) and rewrites the file, so commit it with the change. Menus,
+// styling, and reviewer changes do not count as content changes. In CI the file is read, never written.
+const datesFile = path.join(root, 'src/page-dates.json');
+const notContent = new Set(['dateModified', 'reviewedBy', 'hideDate', 'dated']);
+function applyPageDates(copy) {
+  const dates = existsSync(datesFile) ? JSON.parse(readFileSync(datesFile, 'utf8')) : {};
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+  let changed = false;
+  for (const route of routes(site)) {
+    const c = copy[route.key];
+    if (!c?.dated) continue;
+    const hash = createHash('sha1').update(JSON.stringify(c, (k, v) => (notContent.has(k) ? undefined : v))).digest('hex').slice(0, 12);
+    if (dates[route.key]?.hash !== hash) {
+      if (process.env.CI) console.warn(`Page date: ${route.key} changed but src/page-dates.json was not updated. Run npm run build locally and commit it.`);
+      dates[route.key] = { hash, date: process.env.CI ? dates[route.key]?.date || today : today };
+      changed = true;
+    }
+    c.dateModified = dates[route.key].date;
+  }
+  return changed && !process.env.CI ? writeFile(datesFile, JSON.stringify(dates, null, 2) + '\n') : null;
+}
+
 async function main() {
   validateConfig();
   await rm(outDir, { recursive: true, force: true });
   const link = createLinker(site, mode);
   const copy = makeContent(site);
+  await applyPageDates(copy);
   const written = [];
 
   for (const route of routes(site)) {
     const key = route.renderAs || route.key;
-    const render = pages[key];
+    // Pages that share a template (the Working Genius guides) name it with route.template.
+    const render = pages[route.template || key];
     if (!render) throw new Error(`No renderer for page ${key}`);
     // The private preview is listed by its page title, so the entry page carries a plain name there.
     let meta = mode === 'artifact' && route.key === 'home' ? { ...copy.home, title: `${site.siteName} Preview` } : copy[key];
-    let body = render({ site, link, copy });
+    let body = render({ site, link, copy, route });
+    // Upcoming-event callouts on related pages (src/events-content.mjs), placed after the page's first section.
+    const callout = pages.eventCallouts({ site, link, copy, key });
+    if (callout) body = body.replace('</section>', `</section>\n${callout}`);
     if (route.renderAs) {
       // Style previews reuse a real page; label them so they are never mistaken for the live page.
       meta = { ...meta, title: `${route.label}: ${meta.title}`, description: `Private ${route.label.toLowerCase()}. ${meta.description}`, faq: undefined };
@@ -108,13 +139,34 @@ async function main() {
         ...svc.map((r) => `- [${copy[r.key].eyebrow}](${site.canonicalDomain}${r.path}): ${copy[r.key].description}`),
         `- [All services](${site.canonicalDomain}/services/)`,
         '',
+        ...(routes(site).some((r) => r.guide)
+          ? [
+              '## Working Genius guides',
+              ...routes(site)
+                .filter((r) => r.guide)
+                .map((r) => `- [${copy[r.key].headline}](${site.canonicalDomain}${r.path}): ${copy[r.key].description}`),
+              '',
+            ]
+          : []),
+        ...(routes(site).some((r) => r.article)
+          ? [
+              '## Guides for owners',
+              ...routes(site)
+                .filter((r) => r.article && !r.hidden)
+                .map((r) => `- [${copy[r.key].headline}](${site.canonicalDomain}${r.path}): ${copy[r.key].description}`),
+              '',
+            ]
+          : []),
+        ...(routes(site).some((r) => r.key === 'physicianPractices' && !r.hidden)
+          ? ['## For physician practice owners', `- [${copy.physicianPractices.title.split(' | ')[0]}](${site.canonicalDomain}/physician-practices/): ${copy.physicianPractices.description}`, '']
+          : []),
         '## About',
-        `- [Josh Muller and Matt LaFleur](${site.canonicalDomain}/about/)`,
+        `- [Josh Muller, Matt LaFleur, and Greg Snyder](${site.canonicalDomain}/about/)`,
         `- [How we work](${site.canonicalDomain}/how-we-work/)`,
         `- [BUILD owner community](${site.canonicalDomain}/build/)`,
         '',
         '## Areas served',
-        `${(site.location.areasServed || []).join(', ')}, and communities across ${site.location.region}.`,
+        `${(site.location.areasServed || []).join(', ')}, and communities across ${site.location.region}, with clients across the country and around the world.`,
         '',
         '## Contact',
         site.bookingUrl ? `- Schedule a conversation: ${site.bookingUrl}` : `- Contact: ${site.canonicalDomain}/contact/`,
@@ -125,7 +177,11 @@ async function main() {
       written.push('llms.txt');
       const urls = routes(site)
         .filter((r) => !r.hidden)
-        .map((r) => `  <url><loc>${site.canonicalDomain}${r.path}</loc></url>`)
+        // lastmod only where the page date is tracked (dated: true); Google ignores guessed dates, so others omit it.
+        .map((r) => {
+          const lastmod = copy[r.key]?.dateModified;
+          return `  <url><loc>${site.canonicalDomain}${r.path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
+        })
         .join('\n');
       await writeFile(
         path.join(outDir, 'sitemap.xml'),
