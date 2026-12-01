@@ -147,7 +147,7 @@ export default {
       id: 'matt',
       email: 'matt@maplecreekadvisors.com',
       name: 'Matt LaFleur',
-      role: 'Financial clarity, strategy, and operations',
+      role: 'Chief Integrator',
       knowsAbout: ['Fractional CFO services', 'Financial reporting', 'Cash flow forecasting', 'Nonprofit and church finance', 'The 6 Types of Working Genius', 'Practical AI for small organizations'],
       credentials: [
         { name: 'Certified Public Accountant (Ohio)', category: 'license', recognizedBy: { name: 'Accountancy Board of Ohio', url: 'https://acc.ohio.gov/' } },
