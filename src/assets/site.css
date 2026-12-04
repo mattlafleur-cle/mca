@@ -1423,6 +1423,7 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 .book-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.4rem 1.4rem 1.5rem; background: var(--paper-card); border: 1px solid var(--rule); border-top: 4px solid var(--maple); }
 .book-card:nth-child(2) { border-top-color: var(--brand-orange); }
 .book-card:nth-child(3) { border-top-color: var(--brand-red); }
+.book-card:nth-child(4) { border-top-color: var(--evergreen); }
 .book-card h3, .book-card p { margin: 0; }
 .book-card .button { margin-top: auto; align-self: flex-start; }
 .book-card p:not(.book-length) { color: var(--ink-muted); padding-bottom: 0.4rem; }
@@ -1441,3 +1442,6 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 .bio-email, .bio-email a, .person-role { overflow-wrap: anywhere; }
 .section-title + .book-grid { margin-top: clamp(1.25rem, 1rem + 1vw, 2rem); }
 .book-card .button.is-pending { opacity: 0.55; cursor: default; pointer-events: none; }
+/* Four booking types: 2 x 2 on tablets and small laptops, four across on wide screens (2026-12-04). */
+@media (min-width: 52.0625rem) { .book-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .book-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

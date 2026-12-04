@@ -2135,7 +2135,7 @@ export function bookingPage({ site, link, copy, route }) {
 <section class="section" aria-labelledby="book-types">
   <div class="wrap">
     <h2 id="book-types" class="section-title">${esc(c.cardsHeading)}</h2>
-    <ul class="book-grid">${c.types
+    <ul class="book-grid${c.types.length === 4 ? ' book-grid-4' : ''}">${c.types
       .map(
         (t) => `<li class="book-card">
         <p class="book-length">${esc(t.length)}</p>

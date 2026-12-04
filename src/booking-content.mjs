@@ -11,7 +11,7 @@ export default function bookingContent(site) {
     bookJosh: {
       person: 'josh',
       title: `Book Time with Josh Muller | ${name}`,
-      description: 'Book a discovery session, a coaching session, or a 30-minute call with Josh Muller, business coach and EOS Implementer at Maple Creek Advisors.',
+      description: 'Book a discovery session, a coaching session, coffee, or a 30-minute call with Josh Muller, business coach and EOS Implementer at Maple Creek Advisors.',
       eyebrow: 'Book with Josh',
       headline: 'Book time with Josh Muller.',
       lead: 'Pick the kind of time you need and choose an open time. You get a confirmation email with a calendar invite, and you can reschedule or cancel from that email.',
@@ -20,6 +20,7 @@ export default function bookingContent(site) {
       types: [
         { name: 'Discovery Session', length: '2 hours', line: 'For owners exploring coaching with Josh: where you are, where you want to go, and whether coaching is the right next step.', url: `${base}/discovery-session` },
         { name: 'Coaching Session', length: '2 hours', line: 'For current coaching clients. Book your next session.', url: `${base}/coaching-session` },
+        { name: 'Coffee with Josh', length: '1 hour', line: 'An unhurried hour over coffee to get to know each other and talk about your business.', url: `${base}/coffee` },
         { name: '30-Minute Call', length: '30 minutes', line: 'A short call for a quick question, a check-in, or a next step.', url: `${base}/30-minute-call` },
       ],
       notes: [
