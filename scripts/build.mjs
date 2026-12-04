@@ -101,10 +101,16 @@ async function main() {
   // Case aliases for printed or spoken event links. GitHub Pages paths are case-sensitive and the host
   // cannot redirect, so each alias is a tiny noindex page that forwards to the real lowercase page.
   if (mode === 'site') {
-    const aliases = [{ out: 'JTEC/index.html', to: '/jtec/' }];
+    // External short links (Matt, 2026-12-04): /cose/ forwards to the COSE session outline on results.noalumni.com.
+    const aliases = [
+      { out: 'JTEC/index.html', to: '/jtec/' },
+      { out: 'cose/index.html', to: 'https://results.noalumni.com/cose/', title: 'Working Genius for COSE Members | Maple Creek Advisors and No Alumni', description: 'A 60 to 90 minute Working Genius session outline for COSE members.' },
+    ];
     for (const a of aliases) {
-      const target = site.canonicalDomain ? `${site.canonicalDomain}${a.to}` : a.to;
-      const html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Redirecting to ${a.to}</title>\n<meta name="robots" content="noindex, nofollow">\n<meta name="mca-alias" content="${a.to}">\n<link rel="canonical" href="${target}">\n<meta http-equiv="refresh" content="0; url=${a.to}">\n</head>\n<body>\n<p><a href="${a.to}">Continue to ${a.to}</a></p>\n</body>\n</html>\n`;
+      const external = /^https?:/.test(a.to);
+      const target = external ? a.to : site.canonicalDomain ? `${site.canonicalDomain}${a.to}` : a.to;
+      const meta = a.title ? `<meta name="description" content="${a.description}">\n<meta property="og:title" content="${a.title}">\n<meta property="og:description" content="${a.description}">\n` : '';
+      const html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>${a.title || `Redirecting to ${a.to}`}</title>\n${meta}<meta name="robots" content="noindex, nofollow">\n<meta name="mca-alias" content="${a.to}">\n<link rel="canonical" href="${target}">\n<meta http-equiv="refresh" content="0; url=${a.to}">\n</head>\n<body>\n<p><a href="${a.to}">Continue to ${a.to}</a></p>\n</body>\n</html>\n`;
       const file = path.join(outDir, a.out);
       await mkdir(path.dirname(file), { recursive: true });
       await writeFile(file, html);
