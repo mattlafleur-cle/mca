@@ -20,12 +20,30 @@ export default function caseStudiesContent(site) {
       description: 'Working Genius keynotes and team workshops from Maple Creek Advisors, including the Private Physicians Alliance and Rush Enterprises, a Fortune 500 company.',
       eyebrow: 'Case studies',
       headline: 'Our work, in the room.',
-      lead: 'A look at recent keynotes and team workshops: who we worked with, what they needed, and what we did.',
+      lead: 'From a Fortune 500 headquarters to a national physician conference, here is who we worked with, what they needed, and what we did.',
+      // Figures confirmed by Matt (2026-12-06): about 250 practices at the PPA meeting; Rush Enterprises is Fortune 500;
+      // survey results from the two most recent events.
+      stats: [
+        { value: 'About 250', label: 'practices in the room at one keynote' },
+        { value: 'Fortune 500', label: 'client headquarters workshop' },
+        { value: '4.9 / 5', label: 'average usefulness rating, recent events' },
+        { value: '100%', label: 'rated their session a 4 or 5' },
+      ],
+      statsNote: 'Ratings from anonymous post-session surveys at our two most recent events.',
+      quote: { text: 'It was so insightful to see where we had overlap and gaps. It will help us in our search as we hire for fit and areas where we need different strengths.', source: 'A recent keynote attendee, anonymous post-session survey' },
+      nextHeading: 'Next up',
+      nextIntro: 'More stories are on the way, with the data behind them: survey results, changes teams made to roles and meetings, and what happened next.',
+      next: [
+        { when: 'December 2026', name: 'A leadership team retreat in Aruba', line: 'Working Genius built into a destination leadership retreat.' },
+        { when: 'December 2026', name: 'A physician practice team session', line: 'Working Genius for a practice team, from the owner to the front desk.' },
+      ],
+      nextNote: 'Want your team to be the next story?',
     },
 
     'cs-private-physicians-alliance': {
       label: 'Private Physicians Alliance',
       cardLine: 'A 90-minute Working Genius general session for about 250 practices at the 2026 Annual Meeting.',
+      cardFacts: ['November 2026', 'St. Petersburg, Florida', 'About 250 practices'],
       title: `Case Study: Private Physicians Alliance Keynote | ${name}`,
       description: 'A Working Genius general session for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida.',
       eyebrow: 'Case study · Keynote',
@@ -58,6 +76,7 @@ export default function caseStudiesContent(site) {
     'cs-rush-enterprises': {
       label: 'Rush Enterprises',
       cardLine: 'A Working Genius workshop for two high-level teams at the headquarters of a Fortune 500 company.',
+      cardFacts: ['July 2025', 'Texas headquarters', 'With No Alumni'],
       title: `Case Study: Working Genius Workshop for Rush Enterprises | ${name}`,
       description: 'A Working Genius team workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company, by Maple Creek Advisors and No Alumni.',
       eyebrow: 'Case study · Team workshop',

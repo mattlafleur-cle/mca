@@ -2243,18 +2243,37 @@ export function caseStudies({ link, copy }) {
   const c = copy.caseStudies;
   const items = Object.keys(copy).filter((k) => k.startsWith('cs-') && link.has(k));
   return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 44 })}
-<section class="section" aria-label="Case studies">
+${c.stats ? `<section class="section section-dark cs-stats-band" aria-label="By the numbers">
   <div class="wrap">
-    <ul class="book-grid">${items
-      .map((k) => `<li class="book-card">
-        <p class="book-length">${esc(copy[k].eyebrow.replace(/^Case study · /, ''))}</p>
-        <h2 class="cs-card-title">${esc(copy[k].label)}</h2>
+    <ul class="cs-stats">${c.stats.map((st) => `<li><strong>${esc(st.value)}</strong><span>${esc(st.label)}</span></li>`).join('')}</ul>
+    ${c.statsNote ? `<p class="cs-stats-note">${esc(c.statsNote)}</p>` : ''}
+  </div>
+</section>` : ''}
+<section class="section" aria-labelledby="cs-list">
+  <div class="wrap">
+    <h2 id="cs-list" class="section-title">Case studies</h2>
+    <ul class="cs-cards">${items
+      .map((k) => `<li class="cs-card">
+        <p class="cs-kind">${esc(copy[k].eyebrow.replace(/^Case study · /, ''))}</p>
+        <h3>${esc(copy[k].label)}</h3>
         <p>${esc(copy[k].cardLine)}</p>
-        <a class="button button-primary" href="${esc(link.page(k))}">Read the case study</a>
+        ${copy[k].cardFacts ? `<ul class="cs-facts">${copy[k].cardFacts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+        <a class="button button-primary" href="${esc(link.page(k))}" aria-label="${esc(`Read the case study: ${copy[k].label}`)}">Read the case study</a>
       </li>`)
       .join('')}</ul>
   </div>
 </section>
+${c.quote ? `<section class="section section-alt" aria-label="What attendees say">
+  <div class="wrap"><figure class="cs-quote"><blockquote><p>\u201c${esc(c.quote.text)}\u201d</p></blockquote><figcaption>${esc(c.quote.source)}</figcaption></figure></div>
+</section>` : ''}
+${c.next ? `<section class="section" aria-labelledby="cs-next">
+  <div class="wrap">
+    <h2 id="cs-next" class="section-title">${esc(c.nextHeading)}</h2>
+    <p class="cs-next-intro">${esc(c.nextIntro)}</p>
+    <ul class="cs-next">${c.next.map((n) => `<li><p class="cs-kind">${esc(n.when)}</p><h3>${esc(n.name)}</h3><p>${esc(n.line)}</p></li>`).join('')}</ul>
+    <div class="actions cs-next-cta"><p>${esc(c.nextNote)}</p>${ctaButton(link)}</div>
+  </div>
+</section>` : ''}
 ${closing(link, copy.home.closingHeading, copy.home.closingBody)}`;
 }
 

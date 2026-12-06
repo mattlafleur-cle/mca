@@ -1471,3 +1471,36 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 @media (max-width: 52rem) { .cs-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 32rem) { .cs-glance { grid-template-columns: 1fr; } }
 .svc-related li .text-link { display: inline-block; padding-block: 0.6rem; }
+
+/* Case studies index, richer layout (2026-12-06). */
+.cs-stats-band { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.cs-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.cs-stats li { display: grid; gap: 0.35rem; padding-left: 1rem; border-left: 4px solid var(--maple); }
+.cs-stats strong { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.9rem); line-height: 1.05; font-weight: 800; color: var(--maple); letter-spacing: -0.01em; }
+.cs-stats span { color: var(--on-dark-muted); }
+.cs-stats-note { margin: 1.25rem 0 0; font-size: var(--step--1); color: var(--on-dark-muted); }
+.cs-cards { list-style: none; margin: clamp(1rem, 0.75rem + 1vw, 1.75rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.cs-card { display: flex; flex-direction: column; gap: 0.7rem; padding: clamp(1.4rem, 1.1rem + 1vw, 2rem); background: var(--paper-card); border: 1px solid var(--rule); border-top: 6px solid var(--brand-red); }
+.cs-card:nth-child(2) { border-top-color: var(--brand-orange); }
+.cs-card:nth-child(3) { border-top-color: var(--maple); }
+.cs-card h3 { margin: 0; font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem); }
+.cs-card > p { margin: 0; color: var(--ink-muted); }
+.cs-card .button { margin-top: auto; align-self: flex-start; }
+.cs-kind { margin: 0; font-size: var(--step--1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--maple-ink); }
+.cs-facts { list-style: none; margin: 0 0 0.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cs-facts li { padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--paper-deep); border: 1px solid var(--rule); font-size: var(--step--1); font-weight: 600; }
+.cs-quote { margin: 0 auto; max-width: 52rem; text-align: center; }
+.cs-quote blockquote { margin: 0; }
+.cs-quote blockquote p { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.4; font-style: italic; margin: 0; }
+.cs-quote figcaption { margin-top: 1rem; color: var(--ink-muted); font-weight: 600; }
+.cs-next-intro { max-width: 46rem; margin: 0.5rem 0 1.25rem; }
+.cs-next { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cs-next li { padding: 1.2rem 1.3rem; border: 2px dashed var(--rule); border-radius: var(--radius); }
+.cs-next h3, .cs-next p { margin: 0; }
+.cs-next h3 { margin: 0.3rem 0; }
+.cs-next li > p:last-child { color: var(--ink-muted); }
+.cs-next-cta { margin-top: 1.5rem; align-items: center; }
+.cs-next-cta p { margin: 0 1rem 0 0; font-weight: 600; }
+@media (max-width: 64rem) { .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 44rem) { .cs-cards, .cs-next { grid-template-columns: 1fr; } }
+@media (max-width: 26rem) { .cs-stats { grid-template-columns: 1fr; } }
