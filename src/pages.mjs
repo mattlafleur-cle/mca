@@ -1073,10 +1073,17 @@ export function workingGenius({ site, link, copy }) {
   });
   return `${hero}
 ${answerBlock(site, c)}
-<section class="section" aria-labelledby="wg-what">
+${c.where ? `<section class="section" aria-labelledby="wg-where">
+  <div class="wrap svc-block">
+    <h2 id="wg-where" class="section-title">${esc(c.whereHeading)}</h2>
+    <p>${esc(c.where)}</p>
+  </div>
+</section>` : ''}
+<section class="section${c.where ? ' section-alt' : ''}" aria-labelledby="wg-what">
   <div class="wrap svc-block">
     <h2 id="wg-what" class="section-title">${esc(c.whatHeading)}</h2>
     ${paras(c.what)}
+    ${c.whatLink ? `<p><a class="text-link" href="${esc(c.whatLink.href)}" rel="noopener">${esc(c.whatLink.text)}</a></p>` : ''}
   </div>
 </section>
 <section class="section section-dark" id="six-types" aria-labelledby="wg-types">
@@ -1124,6 +1131,19 @@ ${answerBlock(site, c)}
     <div class="actions genius-actions">${ctaButton(link, { text: c.button })}</div>
   </div>
 </section>
+${c.how ? `<section class="section section-alt" aria-labelledby="wg-how">
+  <div class="wrap">
+    <h2 id="wg-how" class="section-title">${esc(c.howHeading)}</h2>
+    <ol class="genius-how">${c.how.map((h) => `<li><h3>${esc(h.name)}</h3><p>${esc(h.body)}</p></li>`).join('')}</ol>
+  </div>
+</section>` : ''}
+${c.proofLead ? `<section class="section" aria-labelledby="wg-proof">
+  <div class="wrap">
+    <h2 id="wg-proof" class="section-title">${esc(c.proofHeading)}</h2>
+    <p class="genius-proof-lead">${esc(c.proofLead)}</p>
+    <div class="quotes">${(c.quotes || []).map((q) => `<figure class="quote"><blockquote><p>\u201c${esc(q.text)}\u201d</p></blockquote><figcaption>${esc(q.source)}</figcaption></figure>`).join('')}</div>
+  </div>
+</section>` : ''}
 ${leadsSection({ site, link, id: 'wg-leads', heading: c.leadsHeading, ids: c.leads, notes: c.leadNotes, alt: true })}
 <section class="section section-dark" aria-labelledby="wg-faq">
   <div class="wrap faq-wrap">
@@ -2060,6 +2080,7 @@ export function eventPage({ site, link, copy, route }) {
       <p class="eyebrow">${esc(c.eyebrow)}</p>
       <h1>${esc(c.headline)}</h1>
       <p class="lead">${esc(c.lead)}</p>
+      ${c.hubLink && link.has(c.hubLink.key) ? `<p class="ev-hub"><a class="text-link" href="${esc(link.page(c.hubLink.key))}">${esc(c.hubLink.text)}</a></p>` : ''}
       ${c.badge ? `<p class="ev-badge">${esc(c.badge)}</p>` : ''}
       <div class="actions"><a class="button button-primary" href="${c.registerUrl ? esc(c.registerUrl) : `#${regId}`}"${c.registerUrl ? ' target="_blank" rel="noopener"' : ''}>${esc(c.registerButton || c.rsvpButton)}</a></div>
       ${calendarLinks}

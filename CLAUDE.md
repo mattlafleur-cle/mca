@@ -23,6 +23,7 @@ Standing instructions for any Claude session working on maplecreekadvisors.com (
 - No prices, except the event ticket on the workshop page (`pricesAllowed` in `scripts/check.mjs`).
 - No phone numbers. No analytics or tracking.
 - Never use the word "testimonial." Client quotes only with permission, exactly as written, first name and last initial.
+- Anonymous post-session survey comments may be quoted exactly as written, attributed only as "a recent attendee/participant, anonymous post-session survey" (Matt, 2026-12-06). Survey figures only as Matt has confirmed them from his files.
 - No promised outcomes or invented statistics. Keep client information confidential.
 - Offices: Cuyahoga Falls, Elyria, and Lakewood (`site.config.mjs`).
 - Keep private event details off the pages: workshop capacity (about 50) and the refund policy.

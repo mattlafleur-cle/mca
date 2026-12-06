@@ -164,7 +164,7 @@ export default function speakingContent(site) {
       faq: [
         {
           q: 'How much does a keynote or workshop cost?',
-          a: 'Every engagement is custom, so fees depend on the format, group size, location, and how much follow-up you want. We agree on scope and fees before anything is scheduled. Tell us about your event and we will send a clear proposal.',
+          a: 'Every engagement is custom, so fees depend on the event host, location, venue, group size, format, and how much follow-up you want. We agree on scope and fees before anything is scheduled. Tell us about your event and we will send a clear proposal.',
         },
         {
           q: 'What topics do you speak on?',

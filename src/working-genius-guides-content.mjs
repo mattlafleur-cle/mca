@@ -203,7 +203,7 @@ export default function workingGeniusGuides(site) {
     'wg-construction-and-trades': industry({
       slug: 'construction-and-trades',
       title: `Working Genius for Construction and Trades Businesses | ${name}`,
-      description: `How The 6 Types of Working Genius helps construction and trades companies in ${region} put people on the right work, from estimating to closeout.`,
+      description: 'How The 6 Types of Working Genius helps construction and trades companies put people on the right work, from estimating to closeout, in person or online.',
       headline: 'Working Genius for construction and the trades',
       lead: 'From the first estimate to the final punch list, every job moves through the same six kinds of work. The right people in each stage protect your schedule, your crews, and your margins.',
       answer: 'In a construction or trades business, The 6 Types of Working Genius maps to the life of a job: spotting opportunities and better methods (Wonder and Invention), deciding which jobs to pursue and how to run them (Discernment and Galvanizing), and supporting crews and closing out the work (Enablement and Tenacity). Putting people where they have energy reduces stalls, rework, and burnout.',
@@ -277,7 +277,7 @@ export default function workingGeniusGuides(site) {
     'wg-churches-and-ministries': industry({
       slug: 'churches-and-ministries',
       title: `Working Genius for Churches and Ministries | ${name}`,
-      description: `How The 6 Types of Working Genius helps church staff, leaders, and volunteer teams in ${region} serve with more energy and less burnout.`,
+      description: 'How The 6 Types of Working Genius helps church staff, leaders, and volunteer teams serve with more energy and less burnout, in person anywhere or live online.',
       headline: 'Working Genius for churches and ministries',
       lead: 'Church staff and volunteers often carry more than they can sustain. Working Genius helps leaders see who is energized by which work, so people can serve where they thrive.',
       answer: 'In a church or ministry, The 6 Types of Working Genius maps to how ministry work gets done: sensing needs and imagining new ministries (Wonder and Invention), discerning direction and rallying people (Discernment and Galvanizing), and serving and following through (Enablement and Tenacity). It gives staff and volunteer teams a shared language for serving well without burning out.',

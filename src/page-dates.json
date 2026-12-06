@@ -1,11 +1,11 @@
 {
   "services": {
-    "hash": "25d932095aa1",
-    "date": "2026-11-28"
+    "hash": "8a180c40c101",
+    "date": "2026-12-06"
   },
   "growTeam": {
-    "hash": "5d22b3cf8afb",
-    "date": "2026-11-10"
+    "hash": "4ee85ca7024c",
+    "date": "2026-12-06"
   },
   "growBusiness": {
     "hash": "c2c93e4f0320",
@@ -16,8 +16,8 @@
     "date": "2026-11-10"
   },
   "workingGenius": {
-    "hash": "731da9ce6191",
-    "date": "2026-11-15"
+    "hash": "2310a1f93450",
+    "date": "2026-12-06"
   },
   "wg-wonder": {
     "hash": "f9a4aba5cdf8",
@@ -44,20 +44,20 @@
     "date": "2026-11-15"
   },
   "wg-construction-and-trades": {
-    "hash": "3e1a9cb0c461",
-    "date": "2026-11-15"
+    "hash": "432c382f7af5",
+    "date": "2026-12-06"
   },
   "wg-golf-cart-dealerships": {
     "hash": "e8431a37570d",
     "date": "2026-11-15"
   },
   "wg-churches-and-ministries": {
-    "hash": "20dfd275b401",
-    "date": "2026-11-15"
+    "hash": "4e7ecb7943dc",
+    "date": "2026-12-06"
   },
   "speaking": {
-    "hash": "f72bb6e66346",
-    "date": "2026-11-28"
+    "hash": "23f0f54e9191",
+    "date": "2026-12-06"
   },
   "noAlumni": {
     "hash": "6564a4a3d2d7",
@@ -88,8 +88,8 @@
     "date": "2026-11-17"
   },
   "workshop": {
-    "hash": "0c3046bff10b",
-    "date": "2026-11-28"
+    "hash": "28e94ae7c5e9",
+    "date": "2026-12-06"
   },
   "holidayParty": {
     "hash": "87bb24cc1c54",

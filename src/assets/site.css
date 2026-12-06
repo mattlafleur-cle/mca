@@ -1445,3 +1445,14 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 /* Four booking types: 2 x 2 on tablets and small laptops, four across on wide screens (2026-12-04). */
 @media (min-width: 52.0625rem) { .book-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 80rem) { .book-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Working Genius page, national rewrite (2026-12-06): numbered "How it works" steps and the survey lead. */
+.genius-how { list-style: none; margin: clamp(1.25rem, 1rem + 1vw, 2rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; counter-reset: how; }
+.genius-how li { counter-increment: how; padding: 1.1rem 1.15rem; background: var(--paper-card); border: 1px solid var(--rule); border-top: 4px solid var(--maple); }
+.genius-how li::before { content: counter(how); display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--evergreen); color: var(--maple); font-weight: 800; margin-bottom: 0.6rem; }
+.genius-how h3 { margin: 0 0 0.35rem; }
+.genius-how p { margin: 0; color: var(--ink-muted); }
+.genius-proof-lead { max-width: 46rem; font-size: var(--step-1); margin: 0.75rem 0 1.5rem; }
+.ev-hub .text-link { display: inline-block; padding-block: 0.6rem; }
+@media (max-width: 64rem) { .genius-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .genius-how { grid-template-columns: 1fr; } }

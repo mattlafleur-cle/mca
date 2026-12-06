@@ -163,13 +163,13 @@ export default function content(site) {
     services: {
       title: `Services: Coaching, EOS, Working Genius, Fractional CFO | ${name}`,
       description:
-        'Business coaching, EOS, Working Genius, team and culture work, fractional CFO support, and help selling a business, for owner-led companies in Northeast Ohio.',
+        'Business coaching, EOS, Working Genius, team and culture work, fractional CFO support, and help selling a business, for owner-led companies, in person or online.',
       eyebrow: 'Services',
       headline: 'Start with your most pressing question.',
       lead:
         'Some owners need a coach. Some need a clearer financial picture. Many need both, with a practical way to turn insight into action.',
       // Answer-first summary under the hero (what search snippets and AI answers quote).
-      answer: `${name} helps the owners of owner-led businesses with both the people side and the numbers side of running a company: business coaching and EOS, team and culture work including The 6 Types of Working Genius, fractional CFO support and financial operations, custom retreats, and help selling a business. Josh Muller, Matt LaFleur, and Greg Snyder lead the work, on their own or together, for owners across Northeast Ohio.`,
+      answer: `${name} helps the owners of owner-led businesses with both the people side and the numbers side of running a company: business coaching and EOS, team and culture work including The 6 Types of Working Genius, fractional CFO support and financial operations, custom retreats, and help selling a business. Josh Muller, Matt LaFleur, and Greg Snyder lead the work, on their own or together, based in Northeast Ohio and serving clients in person anywhere or live online.`,
       // Dated automatically from content changes (src/page-dates.json); shown in search data only, not on the page.
       dated: true,
       hideDate: true,

@@ -1,7 +1,10 @@
 // Copy for /working-genius/, a page promoting The 6 Types of Working Genius.
 // Loosely modeled on noalumni.com/working-genius (2026-11-10). Descriptions of the six types are in our own words.
 // Working Genius is a model and trademark of The Table Group; the credit line on the page says so.
-// House style: no prices, no guaranteed outcomes, no client names, no em dashes.
+// House style: no prices, no guaranteed outcomes, no em dashes. Client names only with permission (the Private
+// Physicians Alliance, confirmed by Matt 2026-12-06). National rewrite on 2026-12-06 from Matt's "web edits, batch 1":
+// survey figures and quotes confirmed by Matt from his files; Texas work confirmed (a Fortune 500 company, July 2025).
+// The Aruba leadership retreat (December 8, 2026) is left out until it has happened.
 
 export default function workingGeniusContent(site) {
   const name = site.siteName;
@@ -9,17 +12,22 @@ export default function workingGeniusContent(site) {
 
   return {
     workingGenius: {
-      title: `The 6 Types of Working Genius for Teams in ${region} | ${name}`,
-      description: `Working Genius assessments, team maps, and workshops for owner-led businesses in ${region}: more productive, more profitable teams, in any industry.`,
-      serviceType: 'Working Genius assessments and team workshops',
+      title: `Working Genius Workshops, Keynotes, and Coaching | ${name}`,
+      description: 'Working Genius workshops, keynotes, retreats, and coaching led by a Certified Working Genius Facilitator. In person anywhere, or live online.',
+      serviceType: 'Working Genius workshops, keynotes, retreats, and coaching',
+      // Structured data: served across the United States and worldwide, in person or live online.
+      areaServedWide: true,
       eyebrow: 'The 6 Types of Working Genius',
-      answer: 'The 6 Types of Working Genius is a productivity model from Patrick Lencioni and The Table Group. It names the six kinds of work every project needs (Wonder, Invention, Discernment, Galvanizing, Enablement, and Tenacity) and shows which two give each person energy. Maple Creek Advisors helps owner-led teams in any industry use it to put people on the right work, so the team gets more productive and more profitable.',
-      credential: 'Maple Creek Advisors is Working Genius certified, and Greg Snyder is a Certified Working Genius Facilitator.',
+      answer: 'The 6 Types of Working Genius is a productivity model from Patrick Lencioni and The Table Group. It names the six kinds of work every project needs (Wonder, Invention, Discernment, Galvanizing, Enablement, and Tenacity) and shows which two give each person energy. We lead keynotes, team workshops, leadership retreats, and one-to-one coaching debriefs, in person or live online, so teams put people on the right work.',
+      credential: 'Maple Creek Advisors is Working Genius certified. Sessions are led by Greg Snyder, a Certified Working Genius Facilitator, with Matt LaFleur and Josh Muller.',
       // Dated automatically from content changes (src/page-dates.json).
       dated: true,
       reviewedBy: ['matt'],
-      headline: 'Put your people on the work that gives them energy.',
-      lead: 'Turnover and disengagement are expensive. Working Genius shows each person the kind of work they are wired for, so your team does more of it, with less friction and burnout. In any industry, that adds up to a more productive and more profitable team.',
+      headline: 'Working Genius workshops, keynotes, and coaching, wherever your team is.',
+      lead: 'Maple Creek Advisors brings The 6 Types of Working Genius to teams in person anywhere in the United States and internationally, or live online. Your team leaves knowing who should do what, and why.',
+
+      whereHeading: 'Where we work',
+      where: 'We are based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; team workshops in Ohio and Texas, including one for a Fortune 500 company; and live virtual sessions.',
       button: 'Bring Working Genius to your team',
       typesLink: 'See the six types',
 
@@ -28,6 +36,7 @@ export default function workingGeniusContent(site) {
         'The 6 Types of Working Genius is a model created by Patrick Lencioni and The Table Group. It shows that all work moves through six stages, and that each person is naturally energized by some of them and drained by others.',
         'A short assessment shows each person their two working geniuses (the work that gives them energy and joy), their two working competencies, and their two working frustrations. It is not a personality test. It is about how work gets done, and where each person fits.',
       ],
+      whatLink: { href: 'https://www.workinggenius.com/', text: 'Learn more from the creators at workinggenius.com' },
 
       typesHeading: 'The six types',
       typesIntro: 'Every project moves through three stages. Each stage needs two kinds of genius.',
@@ -77,25 +86,58 @@ export default function workingGeniusContent(site) {
 
       offerHeading: 'What we offer',
       offers: [
-        { name: 'Assessments and debriefs', body: 'Working Genius assessments for each person, with a one-to-one walk through of their results.' },
-        { name: 'Team maps', body: 'A map of your whole team that shows where work stalls, which geniuses you have plenty of, and which are missing.' },
-        { name: 'Team workshops', body: 'A working session that turns the map into real changes in roles, meetings, and handoffs.' },
-        { name: 'Keynotes and workshops', body: 'Working Genius sessions for conferences, associations, peer groups, and whole companies.', link: { key: 'speaking', text: 'Speaking and workshops' } },
-        { name: 'Leadership team sessions', body: 'Help for owners and leadership teams to lead with their own geniuses and staff around their frustrations.' },
+        { name: 'Team workshops', body: 'A hands-on session for an intact team. Everyone takes the assessment beforehand. Together we read your team map, find where work stalls, and agree on specific changes to roles, meetings, and handoffs. In person or live online.' },
+        { name: 'Keynotes and conference sessions', body: 'An interactive Working Genius keynote for associations, annual meetings, and company events, with pre-event assessments and a private results page for attendees. Fees depend on the event host, location, venue, and group size.', link: { key: 'speaking', text: 'Speaking and workshops' } },
+        { name: 'Leadership retreats and offsites', body: 'A Working Genius session built into your leadership retreat, at your venue or destination, ending with a plan your team carries home. In person anywhere, or live online.' },
+        { name: 'One-to-one coaching and leader debriefs', body: 'A private walk-through of your results, then coaching on how to lead from your geniuses and staff around your frustrations. Fully virtual in any time zone, or in person when we are already with your team.' },
+        { name: 'We come to you, anywhere', body: 'Travel is quoted at cost, up front. We work with your office, hotel, resort, or retreat venue, in the United States or internationally. If your team is remote or hybrid, we run the same session live online.' },
+        { name: 'Free lunch-and-learns', body: 'A short, no-cost introduction to Working Genius for chambers of commerce, BNI chapters, business associations, and peer groups. A first look at the model, not a full workshop. Tell us about your group and we will suggest a format.' },
+        { name: 'Public workshops', body: 'Open-enrollment mornings for owners and leaders who want to experience the model first, with your own assessment and report.', link: { key: 'workshop', text: 'December 15 workshop in Cuyahoga Falls' } },
         { name: 'Hiring and role design', body: 'Working Genius and the Ideal Team Player model, used together to design roles and hire the right people.', link: { key: 'growTeam', text: 'More on growing your team' } },
       ],
 
+      howHeading: 'How it works',
+      how: [
+        { name: 'A short call', body: 'Who, what, where, when, and what a win looks like.' },
+        { name: 'We design it', body: 'Format, length, and examples built for your group.' },
+        { name: 'Assessments', body: 'Attendees take the Working Genius assessment beforehand. We handle the logistics.' },
+        { name: 'The session', body: 'In person at your location, or live online.' },
+        { name: 'Follow-through', body: 'Results, a team map for workshops, and options to go deeper with coaching or a follow-up session.' },
+      ],
+
+      // Survey figures and quotes confirmed by Matt from his files (2026-12-06). Anonymous post-session survey comments,
+      // quoted exactly, without names.
+      proofHeading: 'What teams tell us',
+      proofLead: 'At our two most recent events, nearly 90% of participants rated their session 5 out of 5 for usefulness (4.9 out of 5 average; 100% rated it a 4 or 5), from anonymous post-session surveys.',
+      quotes: [
+        { text: 'It was so insightful to see where we had overlap and gaps. It will help us in our search as we hire for fit and areas where we need different strengths.', source: 'A recent keynote attendee, anonymous post-session survey' },
+        { text: 'Think about people\u2019s geniuses when deciding who to include in a specific meeting.', source: 'A recent workshop participant, anonymous post-session survey' },
+      ],
+
       leadsHeading: 'Who leads this work',
-      leads: ['greg', 'matt'],
+      leads: ['greg', 'matt', 'josh'],
       // Page-specific lines for the leads, in place of their usual short bio.
       leadNotes: {
         matt: 'Matt, a CPA and fractional CFO who has completed the Working Genius certification course, connects Working Genius to the numbers: where time and payroll go, and how a better-fit team shows up in productivity and profit.',
+        josh: 'Josh built and sold his own construction company and coaches owners and leadership teams. He is an EOS Implementer and brings Working Genius into the conversations owners have about seats, trust, and follow-through.',
       },
 
       faq: [
         {
+          q: 'Do you deliver Working Genius sessions outside Ohio?',
+          a: 'Yes. We are based in Northeast Ohio and lead sessions in person across the United States and internationally, including a keynote for the Private Physicians Alliance in St. Petersburg, Florida, and team workshops in Texas, and live online for teams anywhere.',
+        },
+        {
+          q: 'Can a Working Genius workshop be done virtually?',
+          a: 'Yes. We run live, interactive virtual workshops and debriefs for remote and hybrid teams in any time zone. Everyone takes the assessment beforehand, and we work through the team map together on screen.',
+        },
+        {
+          q: 'Who leads your Working Genius sessions?',
+          a: 'Sessions are led by Greg Snyder, a Certified Working Genius Facilitator, with Matt LaFleur, a CPA and fractional CFO, and business coach Josh Muller.',
+        },
+        {
           q: 'What is the Working Genius assessment?',
-          a: 'A short online assessment from The Table Group that identifies each person’s two working geniuses, two working competencies, and two working frustrations. We set it up for your team and walk everyone through the results.',
+          a: 'A short online assessment from The Table Group that identifies each person\u2019s two working geniuses, two working competencies, and two working frustrations. We set it up for your team and walk everyone through the results.',
         },
         {
           q: 'Is Working Genius a personality test?',
@@ -103,11 +145,11 @@ export default function workingGeniusContent(site) {
         },
         {
           q: 'Who is it for?',
-          a: 'Owners, leadership teams, and whole teams in owner-led businesses of any industry, typically 5 to 50 people. It works for a single leader, a leadership team, or the whole company.',
+          a: 'Owners, leadership teams, and whole teams of any size, in any industry. We work with a single leader, a leadership team, a department, or a whole company, in person or live online.',
         },
         {
           q: 'Who created The 6 Types of Working Genius?',
-          a: 'Patrick Lencioni and The Table Group created the model. Maple Creek Advisors is Working Genius certified, and Greg Snyder is a Certified Working Genius Facilitator, so we use it with owner-led teams and connect it to how the business actually runs.',
+          a: 'Patrick Lencioni and The Table Group created the model. Working Genius is a trademark of The Table Group. Maple Creek Advisors is Working Genius certified, and our sessions are led by Greg Snyder, a Certified Working Genius Facilitator, with Matt LaFleur and Josh Muller.',
         },
         {
           q: 'What is the difference between a working genius, a competency, and a frustration?',
@@ -116,6 +158,18 @@ export default function workingGeniusContent(site) {
         {
           q: 'How do I take the Working Genius assessment?',
           a: 'The assessment is available online from The Table Group at workinggenius.com. If you want to use it with your team, start with a short conversation with us: we set up assessments for everyone, build a team map, and walk through the results together.',
+        },
+        {
+          q: 'How much does a Working Genius keynote or workshop cost?',
+          a: 'Fees depend on the event host, location, venue, group size, format, and follow-up. We agree on scope and fees before anything is scheduled. Tell us about your event and we will send a clear proposal.',
+        },
+        {
+          q: 'Can you lead Working Genius at our leadership retreat or offsite?',
+          a: 'Yes. We build a Working Genius session into your retreat or offsite at your venue, wherever it is, and end with a plan your team carries home.',
+        },
+        {
+          q: 'Do you offer a free introduction to Working Genius?',
+          a: 'Yes. We offer free Working Genius lunch-and-learns for chambers of commerce, BNI chapters, business associations, and peer groups, as a first look at the model. Tell us about your group and we will suggest a format.',
         },
         {
           q: 'How does Working Genius help reduce turnover?',
@@ -129,10 +183,14 @@ export default function workingGeniusContent(site) {
           q: 'How does it fit with the rest of your work?',
           a: 'Working Genius often starts the conversation. From there it connects naturally to coaching, to clear ownership of every seat, and to hiring with the Ideal Team Player model.',
         },
+        {
+          q: 'How do we get started?',
+          a: 'Book a 20-minute call or email hello@maplecreekadvisors.com. We will ask about your team, your goals, and your dates, then recommend where to start.',
+        },
       ],
 
       closingHeading: 'Find the work your team was made for.',
-      closingBody: 'Start with a short conversation about your team and your numbers. We will recommend where to begin.',
+      closingBody: 'Tell us about your team and where you are. We work in person anywhere, or live online, and we will recommend where to begin.',
       credit: 'The 6 Types of Working Genius is a model created by Patrick Lencioni and The Table Group. Working Genius is a trademark of The Table Group.',
     },
   };

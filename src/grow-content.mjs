@@ -34,7 +34,7 @@ export default function growContent(site) {
     growTeam: {
       step: 1,
       title: `Grow Your Team: Working Genius and Ideal Team Players | ${name}`,
-      description: `The 6 Types of Working Genius and Ideal Team Player hiring for owner-led businesses in ${region}: the right people, on the right work.`,
+      description: 'The 6 Types of Working Genius and Ideal Team Player hiring for owner-led teams anywhere, in person or live online: the right people, on the right work.',
       serviceType: 'Team development and recruiting',
       eyebrow: 'Grow your team',
       // Answer-first definition near the top of the page (what AI answers and search snippets quote).

@@ -40,6 +40,8 @@ export default function eventsContent(site) {
       eyebrow: 'Workshop · Tuesday, December 15',
       headline: 'Discover your Working Genius, and your team’s.',
       lead: 'A hands-on morning for small business owners and leaders in the Greater Akron and Canton area. Find your two geniuses, learn the six types of work, and leave knowing how to put your people on the work that gives them energy.',
+      // Link up to the main Working Genius page (Matt's batch 1 edits, 2026-12-06).
+      hubLink: { key: 'workingGenius', text: 'See all Working Genius workshops, keynotes, and coaching' },
       badge: 'Limited seats · Register by December 11',
       dated: true,
       hideDate: true,

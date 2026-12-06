@@ -332,7 +332,10 @@ export function structuredData(site, route, meta) {
       serviceType: meta.serviceType,
       description: meta.description,
       provider: { '@id': orgId },
-      areaServed: meta.areaServed ? areaList(meta.areaServed) : areas,
+      areaServed: meta.areaServedWide
+        ? [{ '@type': 'Country', name: 'United States' }, { '@type': 'Place', name: 'Worldwide' }]
+        : meta.areaServed ? areaList(meta.areaServed) : areas,
+      ...(meta.areaServedWide ? { availableChannel: [{ '@type': 'ServiceChannel', name: 'In person at the client\u2019s location, anywhere' }, { '@type': 'ServiceChannel', name: 'Live online' }] } : {}),
       url: `${base}${route.path}`,
     });
   }
