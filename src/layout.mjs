@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import workingGeniusGuides, { typeSlugs, industrySlugs } from './working-genius-guides-content.mjs';
 import wgServicesContent, { wgServiceSlugs } from './wg-services-content.mjs';
+import caseStudiesContent, { caseStudySlugs } from './case-studies-content.mjs';
 import guidesContent, { guideSlugs } from './guides-content.mjs';
 
 export const esc = (value) =>
@@ -62,6 +63,24 @@ function wgServiceRoutes(site) {
   }));
 }
 
+// Case studies (/case-studies/ and one page per engagement).
+function caseStudyRoutes(site) {
+  const pages = caseStudiesContent(site);
+  return [
+    { key: 'caseStudies', label: 'Case studies', path: '/case-studies/', file: 'case-studies.html', out: 'case-studies/index.html', standalone: true, footer: true },
+    ...caseStudySlugs.map((slug) => ({
+      key: `cs-${slug}`,
+      label: pages[`cs-${slug}`].label,
+      path: `/case-studies/${slug}/`,
+      file: `case-studies-${slug}.html`,
+      out: `case-studies/${slug}/index.html`,
+      standalone: true,
+      template: 'caseStudy',
+      parent: 'caseStudies',
+    })),
+  ];
+}
+
 export function routes(site) {
   const list = [
     { key: 'home', label: 'Home', path: '/', file: 'index.html', out: 'index.html' },
@@ -108,6 +127,7 @@ export function routes(site) {
     // Hidden and unindexed until Matt's booking links replace the placeholders in src/booking-content.mjs.
     { key: 'bookMatt', label: 'Book with Matt', path: '/book-with-matt/', file: 'book-with-matt.html', out: 'book-with-matt/index.html', hidden: true, noindex: true, template: 'bookingPage' },
     { key: 'guides', label: 'Guides', path: '/guides/', file: 'guides.html', out: 'guides/index.html', standalone: true, footer: true },
+    ...caseStudyRoutes(site),
     ...wgServiceRoutes(site),
     ...ownerGuideRoutes(site),
     { key: 'notFound', label: 'Page not found', path: '/404.html', file: '404.html', out: '404.html', hidden: true },

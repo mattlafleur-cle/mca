@@ -16,7 +16,7 @@
     "date": "2026-11-10"
   },
   "workingGenius": {
-    "hash": "34271c4a5390",
+    "hash": "c1a63bf70d3a",
     "date": "2026-12-06"
   },
   "wg-wonder": {
@@ -96,11 +96,11 @@
     "date": "2026-11-28"
   },
   "wgs-keynote-speaker": {
-    "hash": "0d2272dbb16b",
+    "hash": "0d6c82d675de",
     "date": "2026-12-06"
   },
   "wgs-leadership-retreats": {
-    "hash": "091103f48cb8",
+    "hash": "c62b7c53dac4",
     "date": "2026-12-06"
   },
   "wgs-virtual-workshops": {
@@ -108,7 +108,15 @@
     "date": "2026-12-06"
   },
   "wgs-physician-practices": {
-    "hash": "bc10de7b0641",
+    "hash": "f1468acb5ce0",
+    "date": "2026-12-06"
+  },
+  "cs-private-physicians-alliance": {
+    "hash": "f63e0d2254de",
+    "date": "2026-12-06"
+  },
+  "cs-rush-enterprises": {
+    "hash": "ac46e16e9d67",
     "date": "2026-12-06"
   }
 }

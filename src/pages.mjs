@@ -2237,3 +2237,54 @@ ${guideFaq(`${id}-faq`, c.faq)}
   <p class="service-note">${esc(c.credit)}</p>
 </div></section>`;
 }
+
+// Case studies index (/case-studies/) and one page per engagement (src/case-studies-content.mjs).
+export function caseStudies({ link, copy }) {
+  const c = copy.caseStudies;
+  const items = Object.keys(copy).filter((k) => k.startsWith('cs-') && link.has(k));
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 44 })}
+<section class="section" aria-label="Case studies">
+  <div class="wrap">
+    <ul class="book-grid">${items
+      .map((k) => `<li class="book-card">
+        <p class="book-length">${esc(copy[k].eyebrow.replace(/^Case study · /, ''))}</p>
+        <h2 class="cs-card-title">${esc(copy[k].label)}</h2>
+        <p>${esc(copy[k].cardLine)}</p>
+        <a class="button button-primary" href="${esc(link.page(k))}">Read the case study</a>
+      </li>`)
+      .join('')}</ul>
+  </div>
+</section>
+${closing(link, copy.home.closingHeading, copy.home.closingBody)}`;
+}
+
+export function caseStudy({ site, link, copy, route }) {
+  const c = copy[route.key];
+  const related = (c.related || []).filter((r) => link.has(r.key));
+  return `${breadcrumb(link, route, 'Case studies')}
+${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 45 })}
+${answerBlock(site, c)}
+<section class="section" aria-labelledby="${route.key}-glance">
+  <div class="wrap">
+    <h2 id="${route.key}-glance" class="section-title">At a glance</h2>
+    <dl class="cs-glance">${c.glance.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  </div>
+</section>
+${c.sections
+  .map((s, i) => `<section class="section${i % 2 ? '' : ' section-alt'}" aria-labelledby="${route.key}-s${i}">
+  <div class="wrap svc-block">
+    <h2 id="${route.key}-s${i}" class="section-title">${esc(s.heading)}</h2>
+    ${paras(s.paras)}
+    ${s.link ? `<p><a class="text-link" href="${esc(s.link.href)}" rel="noopener">${esc(s.link.text)}</a></p>` : ''}
+  </div>
+</section>`)
+  .join('\n')}
+<section class="section" aria-labelledby="${route.key}-related">
+  <div class="wrap svc-related">
+    <h2 id="${route.key}-related" class="section-title">Related</h2>
+    <ul>${related.map((r) => `<li><a class="text-link" href="${esc(link.page(r.key))}">${esc(r.text)}</a></li>`).join('')}${link.has('caseStudies') ? `<li><a class="text-link" href="${esc(link.page('caseStudies'))}">All case studies</a></li>` : ''}</ul>
+    <p class="service-note">${esc(c.credit)}</p>
+  </div>
+</section>
+${closing(link, copy.home.closingHeading, copy.home.closingBody)}`;
+}

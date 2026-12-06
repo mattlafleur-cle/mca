@@ -24,6 +24,7 @@ import physicianContent from './physician-content.mjs';
 import eventsContent from './events-content.mjs';
 import bookingContent from './booking-content.mjs';
 import wgServicesContent from './wg-services-content.mjs';
+import caseStudiesContent from './case-studies-content.mjs';
 
 export default function content(site) {
   const name = site.siteName;
@@ -43,6 +44,7 @@ export default function content(site) {
     ...eventsContent(site),
     ...bookingContent(site),
     ...wgServicesContent(site),
+    ...caseStudiesContent(site),
     church: churchContent(site),
     carts: cartsContent(site),
     sell: sellContent(site),

@@ -27,8 +27,8 @@ export default function workingGeniusContent(site) {
       lead: 'Maple Creek Advisors brings The 6 Types of Working Genius to teams in person anywhere in the United States and internationally, or live online. Your team leaves knowing who should do what, and why.',
 
       whereHeading: 'Where we work',
-      whereLink: { key: 'wgs-physician-practices', text: 'Working Genius for physician practices' },
-      where: 'We are based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; team workshops in Ohio and Texas, including one for a Fortune 500 company; and live virtual sessions.',
+      whereLink: { key: 'caseStudies', text: 'Read our case studies' },
+      where: 'We are based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; a workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company, with No Alumni; team workshops in Ohio; and live virtual sessions.',
       button: 'Bring Working Genius to your team',
       typesLink: 'See the six types',
 
@@ -126,7 +126,7 @@ export default function workingGeniusContent(site) {
       faq: [
         {
           q: 'Do you deliver Working Genius sessions outside Ohio?',
-          a: 'Yes. We are based in Northeast Ohio and lead sessions in person across the United States and internationally, including a keynote for the Private Physicians Alliance in St. Petersburg, Florida, and team workshops in Texas, and live online for teams anywhere.',
+          a: 'Yes. We are based in Northeast Ohio and lead sessions in person across the United States and internationally, including a keynote for the Private Physicians Alliance in St. Petersburg, Florida, and a workshop at the Texas headquarters of Rush Enterprises, and live online for teams anywhere.',
         },
         {
           q: 'Can a Working Genius workshop be done virtually?',

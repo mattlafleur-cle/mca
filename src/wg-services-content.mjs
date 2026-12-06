@@ -17,7 +17,7 @@ export default function wgServicesContent(site) {
   };
   const keynoteQuote = { text: 'It was so insightful to see where we had overlap and gaps. It will help us in our search as we hire for fit and areas where we need different strengths.', source: 'A recent keynote attendee, anonymous post-session survey' };
   const workshopQuote = { text: 'Think about people’s geniuses when deciding who to include in a specific meeting.', source: 'A recent workshop participant, anonymous post-session survey' };
-  const ppa = 'A 90-minute general session, Unlocking Team Performance Through the Six Types of Working Genius, for physician-owners and practice leaders at the Private Physicians Alliance 2026 Annual Meeting at The Vinoy in St. Petersburg, Florida, led by Matt LaFleur and Greg Snyder.';
+  const ppa = 'A 90-minute general session, Unlocking Team Performance Through the Six Types of Working Genius, for about 250 practices, their physicians and office operators, at the Private Physicians Alliance 2026 Annual Meeting at The Vinoy in St. Petersburg, Florida, led by Matt LaFleur and Greg Snyder.';
 
   return {
     'wgs-keynote-speaker': {
@@ -63,7 +63,7 @@ export default function wgServicesContent(site) {
           ],
         },
       ],
-      featured: { heading: 'A recent keynote', body: ppa, link: { key: 'speaking', text: 'More about our speaking' } },
+      featured: { heading: 'A recent keynote', body: ppa, link: { key: 'cs-private-physicians-alliance', text: 'Read the case study' } },
       proof: { ...proof, quotes: [keynoteQuote] },
       leads: ['greg', 'matt', 'josh'],
       faq: [
@@ -114,6 +114,7 @@ export default function wgServicesContent(site) {
           paras: ['At your office, a hotel, a resort, or your retreat venue, in the United States or internationally. Travel is quoted at cost, up front. For remote or hybrid leadership teams, we run the same session live online.'],
         },
       ],
+      featured: { heading: 'Recent work with senior teams', body: 'In July 2025, Maple Creek Advisors and No Alumni led a Working Genius workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company. The teams told us it was the best training workshop they had ever had.', link: { key: 'cs-rush-enterprises', text: 'Read the case study' } },
       proof: { ...proof, quotes: [workshopQuote] },
       leads: ['greg', 'josh', 'matt'],
       faq: [
@@ -205,7 +206,7 @@ export default function wgServicesContent(site) {
           ],
         },
       ],
-      featured: { heading: 'A recent session for physician-owners', body: ppa, link: { key: 'physicianPractices', text: 'Business coaching for physician practice owners' } },
+      featured: { heading: 'A recent session for physician-owners', body: ppa, link: { key: 'cs-private-physicians-alliance', text: 'Read the case study' } },
       proof: { ...proof, quotes: [keynoteQuote] },
       leads: ['greg', 'matt'],
       faq: [
