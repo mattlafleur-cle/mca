@@ -1456,3 +1456,9 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 .ev-hub .text-link { display: inline-block; padding-block: 0.6rem; }
 @media (max-width: 64rem) { .genius-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .genius-how { grid-template-columns: 1fr; } }
+/* Working Genius service pages: four-step process (2026-12-06). */
+@media (min-width: 64.0625rem) { .genius-how-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Bigger tap targets for breadcrumb and standalone text links (2026-12-06). */
+.breadcrumb a { display: inline-block; padding-block: 0.8rem; }
+.svc-block p > .text-link:only-child, .guide-cta .genius-more .text-link { display: inline-block; padding-block: 0.7rem; }
+.guide-cta .genius-more { color: var(--ink-muted); }

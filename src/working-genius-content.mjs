@@ -27,6 +27,7 @@ export default function workingGeniusContent(site) {
       lead: 'Maple Creek Advisors brings The 6 Types of Working Genius to teams in person anywhere in the United States and internationally, or live online. Your team leaves knowing who should do what, and why.',
 
       whereHeading: 'Where we work',
+      whereLink: { key: 'wgs-physician-practices', text: 'Working Genius for physician practices' },
       where: 'We are based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; team workshops in Ohio and Texas, including one for a Fortune 500 company; and live virtual sessions.',
       button: 'Bring Working Genius to your team',
       typesLink: 'See the six types',
@@ -86,9 +87,9 @@ export default function workingGeniusContent(site) {
 
       offerHeading: 'What we offer',
       offers: [
-        { name: 'Team workshops', body: 'A hands-on session for an intact team. Everyone takes the assessment beforehand. Together we read your team map, find where work stalls, and agree on specific changes to roles, meetings, and handoffs. In person or live online.' },
-        { name: 'Keynotes and conference sessions', body: 'An interactive Working Genius keynote for associations, annual meetings, and company events, with pre-event assessments and a private results page for attendees. Fees depend on the event host, location, venue, and group size.', link: { key: 'speaking', text: 'Speaking and workshops' } },
-        { name: 'Leadership retreats and offsites', body: 'A Working Genius session built into your leadership retreat, at your venue or destination, ending with a plan your team carries home. In person anywhere, or live online.' },
+        { name: 'Team workshops', body: 'A hands-on session for an intact team. Everyone takes the assessment beforehand. Together we read your team map, find where work stalls, and agree on specific changes to roles, meetings, and handoffs. In person or live online.', link: { key: 'wgs-virtual-workshops', text: 'Virtual Working Genius workshops' } },
+        { name: 'Keynotes and conference sessions', body: 'An interactive Working Genius keynote for associations, annual meetings, and company events, with pre-event assessments and a private results page for attendees. Fees depend on the event host, location, venue, and group size.', link: { key: 'wgs-keynote-speaker', text: 'Working Genius keynotes' } },
+        { name: 'Leadership retreats and offsites', body: 'A Working Genius session built into your leadership retreat, at your venue or destination, ending with a plan your team carries home. In person anywhere, or live online.', link: { key: 'wgs-leadership-retreats', text: 'Working Genius for leadership retreats' } },
         { name: 'One-to-one coaching and leader debriefs', body: 'A private walk-through of your results, then coaching on how to lead from your geniuses and staff around your frustrations. Fully virtual in any time zone, or in person when we are already with your team.' },
         { name: 'We come to you, anywhere', body: 'Travel is quoted at cost, up front. We work with your office, hotel, resort, or retreat venue, in the United States or internationally. If your team is remote or hybrid, we run the same session live online.' },
         { name: 'Free lunch-and-learns', body: 'A short, no-cost introduction to Working Genius for chambers of commerce, BNI chapters, business associations, and peer groups. A first look at the model, not a full workshop. Tell us about your group and we will suggest a format.' },

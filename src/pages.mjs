@@ -1077,6 +1077,7 @@ ${c.where ? `<section class="section" aria-labelledby="wg-where">
   <div class="wrap svc-block">
     <h2 id="wg-where" class="section-title">${esc(c.whereHeading)}</h2>
     <p>${esc(c.where)}</p>
+    ${c.whereLink && link.has(c.whereLink.key) ? `<p><a class="text-link" href="${esc(link.page(c.whereLink.key))}">${esc(c.whereLink.text)}</a></p>` : ''}
   </div>
 </section>` : ''}
 <section class="section${c.where ? ' section-alt' : ''}" aria-labelledby="wg-what">
@@ -2182,4 +2183,57 @@ ${person ? `<section class="section section-alt" aria-labelledby="book-${first}"
     </div>
   </div>
 </section>` : ''}`;
+}
+
+// Working Genius service pages (/working-genius/keynote-speaker/ and the rest, src/wg-services-content.mjs).
+export function wgService({ site, link, copy, route }) {
+  const c = copy[route.key];
+  const id = route.key;
+  const section = (s, i) => {
+    const sid = `${id}-s${i}`;
+    let body = '';
+    if (s.paras) body += paras(s.paras);
+    if (s.list) body += `<ul class="check-list">${s.list.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>`;
+    if (s.cards) body += `<ul class="departments" style="--cols:${s.cards.length}">${s.cards.map((x) => `<li><h3>${esc(x.name)}</h3><p>${esc(x.body)}</p></li>`).join('')}</ul>`;
+    if (s.steps) body += `<ol class="genius-how genius-how-${s.steps.length}">${s.steps.map((x) => `<li><h3>${esc(x.name)}</h3><p>${esc(x.body)}</p></li>`).join('')}</ol>`;
+    const wide = s.cards || s.steps;
+    return `<section class="section${i % 2 ? ' section-alt' : ''}" aria-labelledby="${sid}">
+  <div class="wrap${wide ? '' : ' svc-block'}">
+    <h2 id="${sid}" class="section-title">${esc(s.heading)}</h2>
+    ${body}
+  </div>
+</section>`;
+  };
+  const featured = c.featured
+    ? `<section class="section" aria-labelledby="${id}-featured">
+  <div class="wrap svc-block">
+    <h2 id="${id}-featured" class="section-title">${esc(c.featured.heading)}</h2>
+    <p>${esc(c.featured.body)}</p>
+    ${c.featured.link && link.has(c.featured.link.key) ? `<p><a class="text-link" href="${esc(link.page(c.featured.link.key))}">${esc(c.featured.link.text)}</a></p>` : ''}
+  </div>
+</section>`
+    : '';
+  const proof = c.proof
+    ? `<section class="section section-alt" aria-labelledby="${id}-proof">
+  <div class="wrap">
+    <h2 id="${id}-proof" class="section-title">${esc(c.proof.heading)}</h2>
+    <p class="genius-proof-lead">${esc(c.proof.lead)}</p>
+    <div class="quotes">${(c.proof.quotes || []).map((q) => `<figure class="quote"><blockquote><p>“${esc(q.text)}”</p></blockquote><figcaption>${esc(q.source)}</figcaption></figure>`).join('')}</div>
+  </div>
+</section>`
+    : '';
+  const others = Object.keys(copy).filter((k) => k.startsWith('wgs-') && k !== id && link.has(k));
+  return `${breadcrumb(link, route, 'Working Genius')}
+${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<div class="actions">${ctaButton(link, { text: c.button })}${link.has('workingGenius') ? `<a class="button button-secondary" href="${esc(link.page('workingGenius'))}">All Working Genius services</a>` : ''}</div>`, seed: 70 + id.length })}
+${answerBlock(site, c)}
+${c.sections.map(section).join('\n')}
+${featured}
+${proof}
+${leadsSection({ site, link, id: `${id}-leads`, heading: 'Who leads this work', ids: c.leads })}
+${guideFaq(`${id}-faq`, c.faq)}
+<section class="section" aria-label="Next steps"><div class="wrap guide-cta">
+  <div class="actions">${ctaButton(link, { text: c.button })}</div>
+  ${others.length ? `<p class="genius-more">Also: ${others.map((k) => `<a class="text-link" href="${esc(link.page(k))}">${esc(copy[k].label)}</a>`).join(', ')}.</p>` : ''}
+  <p class="service-note">${esc(c.credit)}</p>
+</div></section>`;
 }

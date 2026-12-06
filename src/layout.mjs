@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import workingGeniusGuides, { typeSlugs, industrySlugs } from './working-genius-guides-content.mjs';
+import wgServicesContent, { wgServiceSlugs } from './wg-services-content.mjs';
 import guidesContent, { guideSlugs } from './guides-content.mjs';
 
 export const esc = (value) =>
@@ -44,6 +45,21 @@ function guideRoutes(site) {
       parent: 'workingGenius',
     };
   });
+}
+
+// Working Genius service pages (keynote speaker, retreats, virtual, physician practices), under /working-genius/.
+function wgServiceRoutes(site) {
+  const pages = wgServicesContent(site);
+  return wgServiceSlugs.map((slug) => ({
+    key: `wgs-${slug}`,
+    label: pages[`wgs-${slug}`].label,
+    path: `/working-genius/${slug}/`,
+    file: `working-genius-${slug}.html`,
+    out: `working-genius/${slug}/index.html`,
+    standalone: true,
+    template: 'wgService',
+    parent: 'workingGenius',
+  }));
 }
 
 export function routes(site) {
@@ -92,6 +108,7 @@ export function routes(site) {
     // Hidden and unindexed until Matt's booking links replace the placeholders in src/booking-content.mjs.
     { key: 'bookMatt', label: 'Book with Matt', path: '/book-with-matt/', file: 'book-with-matt.html', out: 'book-with-matt/index.html', hidden: true, noindex: true, template: 'bookingPage' },
     { key: 'guides', label: 'Guides', path: '/guides/', file: 'guides.html', out: 'guides/index.html', standalone: true, footer: true },
+    ...wgServiceRoutes(site),
     ...ownerGuideRoutes(site),
     { key: 'notFound', label: 'Page not found', path: '/404.html', file: '404.html', out: '404.html', hidden: true },
   ];

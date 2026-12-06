@@ -16,7 +16,7 @@
     "date": "2026-11-10"
   },
   "workingGenius": {
-    "hash": "2310a1f93450",
+    "hash": "34271c4a5390",
     "date": "2026-12-06"
   },
   "wg-wonder": {
@@ -94,5 +94,21 @@
   "holidayParty": {
     "hash": "87bb24cc1c54",
     "date": "2026-11-28"
+  },
+  "wgs-keynote-speaker": {
+    "hash": "0d2272dbb16b",
+    "date": "2026-12-06"
+  },
+  "wgs-leadership-retreats": {
+    "hash": "091103f48cb8",
+    "date": "2026-12-06"
+  },
+  "wgs-virtual-workshops": {
+    "hash": "6f3d83d663e7",
+    "date": "2026-12-06"
+  },
+  "wgs-physician-practices": {
+    "hash": "bc10de7b0641",
+    "date": "2026-12-06"
   }
 }
