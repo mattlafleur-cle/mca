@@ -7,9 +7,8 @@
 
 // team-workshop, coach, and cost added 2026-12-07 from Matt's "content batch 1" (BizDev draft), kept to confirmed facts:
 // unconfirmed items in that draft (formats, durations, deliverable timing, coaching packages, discounts) are left out.
-// Prices on the cost page: the December 15 public workshop ($99, includes the assessment), the official assessment as
-// listed by The Table Group (checked 2026-12-07: $25 per person, $30 starting January 1, 2027), and free
-// lunch-and-learns. Keynote and other fees stay "quoted up front" per Matt (2026-12-06).
+// Prices on the cost page: the December 15 public workshop ($99, includes the assessment) and free lunch-and-learns.
+// Matt does not want The Table Group's assessment price quoted (2026-12-07). Keynote and other fees stay "quoted up front" per Matt (2026-12-06).
 export const wgServiceSlugs = ['team-workshop', 'keynote-speaker', 'leadership-retreats', 'virtual-workshops', 'coach', 'cost', 'physician-practices'];
 
 export default function wgServicesContent(site) {
@@ -315,7 +314,7 @@ export default function wgServicesContent(site) {
       eyebrow: 'Working Genius pricing',
       headline: 'How much does a Working Genius workshop cost?',
       lead: 'What each format costs, what drives the price, and how travel works. We confirm everything in writing before you book.',
-      answer: 'The official Working Genius assessment is listed by The Table Group at $25 per person ($30 starting January 1, 2027). Our December 15, 2026 public workshop is $99 per person, including the assessment. Team workshops, keynotes, retreats, and coaching are quoted up front based on group size, length, format, and travel. Free lunch-and-learns are available for chambers and peer groups.',
+      answer: 'Our December 15, 2026 public workshop is $99 per person, including the Working Genius assessment and report. Team workshops, keynotes, retreats, and coaching are quoted up front based on group size, length, format, and travel. Free lunch-and-learns are available for chambers and peer groups.',
       credential,
       dated: true,
       reviewedBy: ['matt'],
@@ -325,7 +324,7 @@ export default function wgServicesContent(site) {
           table: {
             columns: ['Format', 'Who it is for', 'Price', 'Included'],
             rows: [
-              ['Working Genius assessment (official, from The Table Group)', 'Anyone', '$25 per person, as listed by The Table Group ($30 starting January 1, 2027)', 'Your personal report'],
+              ['Working Genius assessment (official, from The Table Group)', 'Everyone who attends', 'Included in our public workshop; quoted with team sessions', 'Your personal report'],
               ['Public workshop', 'Owners and leaders, open enrollment', '$99 per person (December 15, 2026)', 'Your assessment and report, the session, breakfast and refreshments'],
               ['Lunch-and-learn', 'Chambers, BNI chapters, associations, peer groups', 'Free', 'A first look at the model, not a full workshop'],
               ['Keynote or conference session', 'Associations, annual meetings, company events', 'Quoted up front, plus travel at cost', 'An interactive session, with attendee assessments available'],
@@ -334,7 +333,6 @@ export default function wgServicesContent(site) {
               ['One-to-one coaching and debriefs', 'Individual leaders', 'Quoted up front', 'A private debrief and coaching on your results'],
             ],
           },
-          linkTo: { href: 'https://workinggenius.tablegroup.com/store#working-genius', text: 'The Table Group’s assessment pricing' },
         },
         {
           heading: 'What drives the cost',
@@ -359,7 +357,7 @@ export default function wgServicesContent(site) {
       featured: { heading: 'How travel works', body: 'We are based in Northeast Ohio and we come to you. Recent work includes a 90-minute general session for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida, and a workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company. Travel and lodging are billed at cost and shown in the quote before you book.', link: { key: 'caseStudies', text: 'Read our case studies' } },
       leads: ['greg', 'matt', 'josh'],
       faq: [
-        { q: 'How much is the Working Genius assessment?', a: 'The Table Group lists the official Working Genius assessment at $25 per person, rising to $30 on January 1, 2027. It is included in our public workshop and quoted with team sessions.' },
+        { q: 'Is the Working Genius assessment included?', a: 'Yes. The official assessment is included in our public workshop, and we include it in the quote for team sessions.' },
         { q: 'How much does a Working Genius keynote cost?', a: 'Keynote fees depend on the event host, location, venue, group size, format, and follow-up. Travel is quoted at cost. We agree on scope and fees before anything is scheduled.' },
         { q: 'How much does a Working Genius team workshop cost?', a: 'It depends on group size, length, format, and travel. We quote a fixed price up front, after a 20-minute call.' },
         { q: 'Is travel included?', a: 'Travel and lodging are billed at cost and shown in the quote before you book.' },
