@@ -99,6 +99,7 @@ export default function caseStudiesContent(site) {
         { heading: 'A joint engagement', paras: ['This work was delivered with No Alumni, our partner firm. The same people lead Working Genius work for both companies.'], link: { href: 'https://www.noalumni.com/', text: 'Visit No Alumni' } },
       ],
       related: [
+        { key: 'wgs-team-workshop', text: 'Working Genius team workshops' },
         { key: 'workingGenius', text: 'Working Genius workshops, keynotes, and coaching' },
         { key: 'wgs-leadership-retreats', text: 'Working Genius for leadership retreats' },
         { key: 'noAlumni', text: 'Maple Creek Advisors and No Alumni' },

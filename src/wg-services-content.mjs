@@ -5,7 +5,12 @@
 // travel quoted at cost, free lunch-and-learns, fees that depend on host, location, venue, and group size.
 // The Aruba retreat (December 8, 2026) is left out until it has happened. No prices, no promised outcomes.
 
-export const wgServiceSlugs = ['keynote-speaker', 'leadership-retreats', 'virtual-workshops', 'physician-practices'];
+// team-workshop, coach, and cost added 2026-12-07 from Matt's "content batch 1" (BizDev draft), kept to confirmed facts:
+// unconfirmed items in that draft (formats, durations, deliverable timing, coaching packages, discounts) are left out.
+// Prices on the cost page: the December 15 public workshop ($99, includes the assessment), the official assessment as
+// listed by The Table Group (checked 2026-12-07: $25 per person, $30 starting January 1, 2027), and free
+// lunch-and-learns. Keynote and other fees stay "quoted up front" per Matt (2026-12-06).
+export const wgServiceSlugs = ['team-workshop', 'keynote-speaker', 'leadership-retreats', 'virtual-workshops', 'coach', 'cost', 'physician-practices'];
 
 export default function wgServicesContent(site) {
   const name = site.siteName;
@@ -171,6 +176,196 @@ export default function wgServicesContent(site) {
         { q: 'Do you also work in person?', a: 'Yes. We lead sessions in person across the United States and internationally, with travel quoted at cost.' },
       ],
       button: 'Plan a virtual workshop',
+      credit,
+    },
+
+    'wgs-team-workshop': {
+      label: 'Working Genius team workshops',
+      title: `Working Genius Team Workshop and Training | ${name}`,
+      description: 'A hands-on Working Genius workshop for your team: assessments, a team map, and specific changes to roles, meetings, and handoffs. In person anywhere or online.',
+      serviceType: 'Working Genius team workshops and training',
+      areaServedWide: true,
+      eyebrow: 'Working Genius team workshops',
+      headline: 'Working Genius team workshops and training.',
+      lead: 'A hands-on workshop for your team. Everyone takes the assessment beforehand; together we build your team map, find where work stalls, and agree on specific changes to roles, meetings, and handoffs.',
+      answer: 'In a Working Genius team workshop, everyone takes the assessment beforehand. Together we build your team map, find where work stalls between ideas, decisions, and follow-through, and agree on specific changes to roles, meetings, and handoffs. Maple Creek Advisors is Working Genius certified, and we lead workshops in person anywhere or live online.',
+      credential,
+      dated: true,
+      reviewedBy: ['matt'],
+      sections: [
+        {
+          heading: 'Who it is for',
+          cards: [
+            { name: 'Intact teams', body: 'Teams that work together every day and feel work stall between people.' },
+            { name: 'Leadership teams', body: 'Teams that keep re-debating decisions or dropping follow-through.' },
+            { name: 'Departments and whole companies', body: 'Office and field teams, and HR and L&D leaders who want a shared language managers will use.' },
+          ],
+        },
+        {
+          heading: 'What happens, step by step',
+          steps: [
+            { name: 'Planning call', body: 'Your goals, team size, the friction you see, and whether in person or virtual fits best.' },
+            { name: 'Assessments', body: 'Everyone takes the official Working Genius assessment beforehand.' },
+            { name: 'The model', body: 'The six types of work and the three stages every project moves through.' },
+            { name: 'Your team map', body: 'Where the team is strong, where it has gaps, and where work stalls.' },
+            { name: 'Commitments', body: 'Specific changes to who does what, written down before you leave.' },
+          ],
+        },
+        {
+          heading: 'What your team leaves with',
+          list: [
+            'Each person’s assessment report',
+            'A team map of your team’s geniuses, competencies, and frustrations',
+            'A shared language for how work moves from idea to done',
+            'A short list of specific changes to roles, meetings, and handoffs, each with an owner',
+          ],
+        },
+        {
+          heading: 'Bring it to your industry',
+          links: [
+            { key: 'wgs-physician-practices', text: 'Physician practices' },
+            { key: 'wg-churches-and-ministries', text: 'Churches and ministries' },
+            { key: 'wg-construction-and-trades', text: 'Construction and the trades' },
+            { key: 'wg-golf-cart-dealerships', text: 'Golf cart dealerships' },
+          ],
+        },
+      ],
+      featured: { heading: 'Recent team workshops', body: 'Rush Enterprises, a Fortune 500 company: a Working Genius workshop for two high-level teams at its Texas headquarters, delivered with No Alumni in July 2025. The teams told us it was the best training workshop they had ever had.', link: { key: 'cs-rush-enterprises', text: 'Read the Rush Enterprises case study' } },
+      proof: { ...proof, quotes: [workshopQuote] },
+      leads: ['greg', 'matt', 'josh'],
+      faq: [
+        { q: 'How long is a Working Genius team workshop?', a: 'We design the length around your goals, from a short introduction to a full-day session for a leadership team, in person or live online. We agree on the format on a short planning call.' },
+        { q: 'How many people can attend?', a: 'Workshops work for small teams and larger groups. Tell us your headcount and we will recommend a format. For very large audiences, a keynote may fit better.' },
+        { q: 'Does everyone need to take the assessment first?', a: 'Yes. Each person takes the official assessment beforehand, so the session is spent on your team’s real results.' },
+        { q: 'What if our team is in different locations?', a: 'We run the same workshop live online, or a hybrid session with some people in the room.' },
+        { q: 'How much does it cost?', a: 'It depends on group size, length, format, and travel. We quote a fixed price up front after a 20-minute call.' },
+      ],
+      button: 'Plan your team’s workshop',
+      credit,
+    },
+
+    'wgs-coach': {
+      label: 'Working Genius coaching',
+      title: `Working Genius Coach: One-to-One Coaching and Debriefs | ${name}`,
+      description: 'A private Working Genius debrief and coaching for leaders: see your geniuses and frustrations, then lead and delegate around them. Virtual, any time zone.',
+      serviceType: 'Working Genius coaching and leader debriefs',
+      areaServedWide: true,
+      eyebrow: 'Working Genius coaching',
+      headline: 'Working Genius coaching and leader debriefs.',
+      lead: 'Turn your assessment results into changes in how you lead. A private session on your geniuses, competencies, and frustrations, then your real calendar: what to keep, what to hand off, and how to staff around the work that drains you.',
+      answer: 'A Working Genius coach helps you turn your assessment results into changes in how you lead. In a private session, we walk through your two geniuses, two competencies, and two frustrations. Then we work on your real calendar: what to keep, what to hand off, and how to staff around the work that drains you. Sessions are by video in any time zone.',
+      credential,
+      dated: true,
+      reviewedBy: ['matt'],
+      sections: [
+        {
+          heading: 'Who it is for',
+          cards: [
+            { name: 'Owners and executives', body: 'Busy all day, drained by evening, and the important work still waiting.' },
+            { name: 'New leaders', body: 'Promoted for doing the work, and now leading others who do it.' },
+            { name: 'Leaders heading toward burnout', body: 'Strong performers whose strengths are being spent on their frustrations.' },
+          ],
+        },
+        {
+          heading: 'What happens in a session',
+          steps: [
+            { name: 'Before', body: 'You take the official Working Genius assessment online. We can set it up for you.' },
+            { name: 'The debrief', body: 'What your geniuses, competencies, and frustrations mean in practice, and where your time goes.' },
+            { name: 'Your calendar', body: 'We look at a real week and mark what to keep, delegate, redesign, or drop.' },
+            { name: 'Next steps', body: 'A few specific changes, who could own the work you hand off, and optional follow-up sessions.' },
+          ],
+        },
+        {
+          heading: 'Why work with us',
+          cards: [
+            { name: 'A certified firm', body: 'Maple Creek Advisors is Working Genius certified, with Greg Snyder, a Certified Working Genius Facilitator.' },
+            { name: 'Coaching, not just a report', body: 'Josh Muller built and sold his own company and coaches owners. Matt LaFleur, a CPA and fractional CFO, ties changes to your numbers.' },
+            { name: 'Virtual, any time zone', body: 'Sessions by video wherever you are, or in person when we are already with your team.' },
+          ],
+        },
+        {
+          heading: 'Ready to bring it to your team?',
+          paras: ['After a debrief, many leaders bring the whole team in, with a team workshop, a leadership retreat session, or a virtual workshop.'],
+          links: [
+            { key: 'wgs-team-workshop', text: 'Team workshops' },
+            { key: 'wgs-leadership-retreats', text: 'Leadership retreats' },
+            { key: 'wgs-virtual-workshops', text: 'Virtual workshops' },
+          ],
+        },
+      ],
+      proof: { ...proof, quotes: [workshopQuote] },
+      leads: ['greg', 'josh', 'matt'],
+      faq: [
+        { q: 'What is a Working Genius coach?', a: 'A Working Genius coach helps you apply your assessment results to your real work: what to keep, what to hand off, and how to lead around your frustrations. Maple Creek Advisors is Working Genius certified, and our team includes a Certified Working Genius Facilitator.' },
+        { q: 'Do I need to take the assessment first?', a: 'Yes. Take the official assessment before your session so we can work from your actual results. It takes a few minutes online.' },
+        { q: 'Is coaching virtual?', a: 'Yes. Sessions run by video in any time zone, or in person when we are already with your team.' },
+        { q: 'How is coaching different from a team workshop?', a: 'Coaching is private and focused on one leader’s role and calendar. A team workshop maps the whole team and changes how work moves between people.' },
+        { q: 'Can my team join later?', a: 'Yes. Many leaders start with a debrief and then bring Working Genius to their team in a workshop or retreat session.' },
+      ],
+      button: 'Book a 20-minute intro call',
+      credit,
+    },
+
+    'wgs-cost': {
+      label: 'Working Genius pricing',
+      title: `How Much Does a Working Genius Workshop Cost? | ${name}`,
+      description: 'Working Genius pricing in plain terms: the assessment, public workshops, team workshops, keynotes, and retreats, plus what drives the cost and how travel works.',
+      serviceType: 'Working Genius workshops, keynotes, retreats, and coaching',
+      areaServedWide: true,
+      eyebrow: 'Working Genius pricing',
+      headline: 'How much does a Working Genius workshop cost?',
+      lead: 'What each format costs, what drives the price, and how travel works. We confirm everything in writing before you book.',
+      answer: 'The official Working Genius assessment is listed by The Table Group at $25 per person ($30 starting January 1, 2027). Our December 15, 2026 public workshop is $99 per person, including the assessment. Team workshops, keynotes, retreats, and coaching are quoted up front based on group size, length, format, and travel. Free lunch-and-learns are available for chambers and peer groups.',
+      credential,
+      dated: true,
+      reviewedBy: ['matt'],
+      sections: [
+        {
+          heading: 'Working Genius pricing at a glance',
+          table: {
+            columns: ['Format', 'Who it is for', 'Price', 'Included'],
+            rows: [
+              ['Working Genius assessment (official, from The Table Group)', 'Anyone', '$25 per person, as listed by The Table Group ($30 starting January 1, 2027)', 'Your personal report'],
+              ['Public workshop', 'Owners and leaders, open enrollment', '$99 per person (December 15, 2026)', 'Your assessment and report, the session, breakfast and refreshments'],
+              ['Lunch-and-learn', 'Chambers, BNI chapters, associations, peer groups', 'Free', 'A first look at the model, not a full workshop'],
+              ['Keynote or conference session', 'Associations, annual meetings, company events', 'Quoted up front, plus travel at cost', 'An interactive session, with attendee assessments available'],
+              ['Team workshop', 'Intact teams, departments, leadership teams', 'Quoted up front', 'Assessments, team map, working session, commitments'],
+              ['Leadership retreat session', 'Executive and leadership teams', 'Quoted up front, plus travel at cost', 'Pre-work, team map, retreat facilitation, a plan to carry home'],
+              ['One-to-one coaching and debriefs', 'Individual leaders', 'Quoted up front', 'A private debrief and coaching on your results'],
+            ],
+          },
+          linkTo: { href: 'https://workinggenius.tablegroup.com/store#working-genius', text: 'The Table Group’s assessment pricing' },
+        },
+        {
+          heading: 'What drives the cost',
+          list: [
+            'Group size: assessments are per person, and bigger groups need more facilitation time.',
+            'Length and format: a keynote, a half-day workshop, and a series of sessions are different amounts of work.',
+            'Depth of preparation: interviews, a custom team map, and role-by-role application take more time.',
+            'In person or live online: virtual sessions have no travel.',
+            'Travel: we come to you anywhere, and travel is quoted at cost, up front.',
+            'Follow-up: an optional follow-up session or coaching after the workshop.',
+          ],
+        },
+        {
+          heading: 'Ways to keep the cost down',
+          list: [
+            'Combine sessions on one trip, such as a keynote and a leadership team session.',
+            'Go virtual for distributed teams.',
+            'Start with a public workshop for one or two leaders before bringing it to the whole team.',
+          ],
+        },
+      ],
+      featured: { heading: 'How travel works', body: 'We are based in Northeast Ohio and we come to you. Recent work includes a 90-minute general session for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida, and a workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company. Travel and lodging are billed at cost and shown in the quote before you book.', link: { key: 'caseStudies', text: 'Read our case studies' } },
+      leads: ['greg', 'matt', 'josh'],
+      faq: [
+        { q: 'How much is the Working Genius assessment?', a: 'The Table Group lists the official Working Genius assessment at $25 per person, rising to $30 on January 1, 2027. It is included in our public workshop and quoted with team sessions.' },
+        { q: 'How much does a Working Genius keynote cost?', a: 'Keynote fees depend on the event host, location, venue, group size, format, and follow-up. Travel is quoted at cost. We agree on scope and fees before anything is scheduled.' },
+        { q: 'How much does a Working Genius team workshop cost?', a: 'It depends on group size, length, format, and travel. We quote a fixed price up front, after a 20-minute call.' },
+        { q: 'Is travel included?', a: 'Travel and lodging are billed at cost and shown in the quote before you book.' },
+        { q: 'Do you offer free sessions?', a: 'Yes. We offer free lunch-and-learns for chambers of commerce, BNI chapters, business associations, and peer groups: a short first look at the model, not a full workshop.' },
+      ],
+      button: 'Get a quote in one call',
       credit,
     },
 

@@ -16,8 +16,8 @@
     "date": "2026-11-10"
   },
   "workingGenius": {
-    "hash": "c1a63bf70d3a",
-    "date": "2026-12-06"
+    "hash": "da4861175aa9",
+    "date": "2026-12-07"
   },
   "wg-wonder": {
     "hash": "f9a4aba5cdf8",
@@ -116,7 +116,19 @@
     "date": "2026-12-06"
   },
   "cs-rush-enterprises": {
-    "hash": "a1a55f7f14b2",
-    "date": "2026-12-06"
+    "hash": "5d65a59723ce",
+    "date": "2026-12-07"
+  },
+  "wgs-team-workshop": {
+    "hash": "7fd7ac877fbb",
+    "date": "2026-12-07"
+  },
+  "wgs-coach": {
+    "hash": "7c39dc3ca74a",
+    "date": "2026-12-07"
+  },
+  "wgs-cost": {
+    "hash": "5e43c5332d20",
+    "date": "2026-12-07"
   }
 }

@@ -124,7 +124,8 @@ for (const file of files) {
   // The Profit Levers Calculator shows dollar amounts as calculator examples and limits, not prices for
   // our services, so the price rule does not apply to that one page. Every other rule still does.
   // The Working Genius workshop page shows its ticket price (an event fee, not a service price).
-  const pricesAllowed = rel === 'profit-levers-calculator/index.html' || rel === 'working-genius-workshop/index.html';
+  // The Working Genius pricing page shows the public workshop ticket and The Table Group's assessment list price (2026-12-07).
+  const pricesAllowed = rel === 'profit-levers-calculator/index.html' || rel === 'working-genius-workshop/index.html' || rel === 'working-genius/cost/index.html';
   for (const [re, name] of banned) {
     if (pricesAllowed && name === 'a price') continue;
     if (re.test(text)) errors.push(`${rel}: contains ${name}: "${text.match(re)[0]}"`);

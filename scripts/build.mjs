@@ -145,6 +145,19 @@ async function main() {
         ...svc.map((r) => `- [${copy[r.key].eyebrow}](${site.canonicalDomain}${r.path}): ${copy[r.key].description}`),
         `- [All services](${site.canonicalDomain}/services/)`,
         '',
+        ...(routes(site).some((r) => r.template === 'wgService')
+          ? [
+              '## Working Genius offerings',
+              `- [${copy.workingGenius.title.split(' | ')[0]}](${site.canonicalDomain}/working-genius/): ${copy.workingGenius.description}`,
+              ...routes(site)
+                .filter((r) => r.template === 'wgService' && !r.hidden)
+                .map((r) => `- [${copy[r.key].title.split(' | ')[0]}](${site.canonicalDomain}${r.path}): ${copy[r.key].description}`),
+              ...routes(site)
+                .filter((r) => r.template === 'caseStudy' && !r.hidden)
+                .map((r) => `- [${copy[r.key].title.split(' | ')[0]}](${site.canonicalDomain}${r.path}): ${copy[r.key].description}`),
+              '',
+            ]
+          : []),
         ...(routes(site).some((r) => r.guide)
           ? [
               '## Working Genius guides',

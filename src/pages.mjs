@@ -1551,6 +1551,7 @@ function guideFaq(id, faq) {
 function guideCta(link, c) {
   return `<section class="section" aria-label="Next steps"><div class="wrap guide-cta">
     <div class="actions">${ctaButton(link, { text: 'Bring Working Genius to your team' })}${link.has('workingGenius') ? `<a class="button button-secondary" href="${esc(link.page('workingGenius'))}">All about Working Genius</a>` : ''}</div>
+    ${link.has('wgs-coach') ? `<p class="genius-more">Want help applying your results? <a class="text-link" href="${esc(link.page('wgs-coach'))}">Working Genius coaching</a></p>` : ''}
     <p class="service-note">${esc(c.credit)}</p>
   </div></section>`;
 }
@@ -2196,7 +2197,10 @@ export function wgService({ site, link, copy, route }) {
     if (s.list) body += `<ul class="check-list">${s.list.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>`;
     if (s.cards) body += `<ul class="departments" style="--cols:${s.cards.length}">${s.cards.map((x) => `<li><h3>${esc(x.name)}</h3><p>${esc(x.body)}</p></li>`).join('')}</ul>`;
     if (s.steps) body += `<ol class="genius-how genius-how-${s.steps.length}">${s.steps.map((x) => `<li><h3>${esc(x.name)}</h3><p>${esc(x.body)}</p></li>`).join('')}</ol>`;
-    const wide = s.cards || s.steps;
+    if (s.table) body += `<div class="table-scroll" role="region" aria-label="${esc(s.heading)}" tabindex="0"><table class="guide-table wg-price-table"><thead><tr>${s.table.columns.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((v, j) => (j === 0 ? `<th scope="row">${esc(v)}</th>` : `<td data-label="${esc(s.table.columns[j])}">${esc(v)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (s.linkTo) body += `<p><a class="text-link" href="${esc(s.linkTo.href)}" rel="noopener">${esc(s.linkTo.text)}</a></p>`;
+    if (s.links) { const ls = s.links.filter((l) => link.has(l.key)); if (ls.length) body += `<ul class="wg-links">${ls.map((l) => `<li><a class="text-link" href="${esc(link.page(l.key))}">${esc(l.text)}</a></li>`).join('')}</ul>`; }
+    const wide = s.cards || s.steps || s.table;
     return `<section class="section${i % 2 ? ' section-alt' : ''}" aria-labelledby="${sid}">
   <div class="wrap${wide ? '' : ' svc-block'}">
     <h2 id="${sid}" class="section-title">${esc(s.heading)}</h2>

@@ -1504,3 +1504,8 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 @media (max-width: 64rem) { .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 44rem) { .cs-cards, .cs-next { grid-template-columns: 1fr; } }
 @media (max-width: 26rem) { .cs-stats { grid-template-columns: 1fr; } }
+/* Working Genius pricing table and link lists (2026-12-07). */
+.table-scroll { overflow-x: auto; margin-top: clamp(1rem, 0.75rem + 1vw, 1.5rem); }
+.wg-price-table th[scope="row"] { text-align: left; font-weight: 700; }
+.wg-links { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.wg-links .text-link, .guide-cta .genius-more .text-link { display: inline-block; padding-block: 0.7rem; }
