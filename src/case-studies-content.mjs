@@ -7,7 +7,7 @@
 // - Rush Enterprises: named with permission. A Fortune 500 company. Two high-level teams, at company headquarters in
 //   Texas, July 2025. Listed as a Maple Creek Advisors and No Alumni collaboration (No Alumni did the work; same people).
 //   The teams told us it was the best training workshop they had ever had (reported by Matt; not a quote).
-// Next, after they happen: Aruba leadership retreat (December 8, 2026) and Third Rock MD (December 14, 2026).
+// Next: Aruba leadership retreat (December 8, 2026, happened; full story when photos arrive) and Third Rock MD (December 14, 2026).
 
 export const caseStudySlugs = ['private-physicians-alliance', 'rush-enterprises'];
 
@@ -34,7 +34,7 @@ export default function caseStudiesContent(site) {
       nextHeading: 'Next up',
       nextIntro: 'More stories are on the way, with the data behind them: survey results, changes teams made to roles and meetings, and what happened next.',
       next: [
-        { when: 'December 2026', name: 'A leadership team retreat in Aruba', line: 'Working Genius built into a destination leadership retreat.' },
+        { when: 'December 2026', name: 'A leadership team retreat in Aruba', line: 'Working Genius at a destination leadership retreat for a growth-stage concierge medical care company, and the first draft of their core values.' },
         { when: 'December 2026', name: 'A physician practice team session', line: 'Working Genius for a practice team, from the owner to the front desk.' },
       ],
       nextNote: 'Want your team to be the next story?',

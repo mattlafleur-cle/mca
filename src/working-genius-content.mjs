@@ -4,7 +4,7 @@
 // House style: no prices, no guaranteed outcomes, no em dashes. Client names only with permission (the Private
 // Physicians Alliance, confirmed by Matt 2026-12-06). National rewrite on 2026-12-06 from Matt's "web edits, batch 1":
 // survey figures and quotes confirmed by Matt from his files; Texas work confirmed (a Fortune 500 company, July 2025).
-// The Aruba leadership retreat (December 8, 2026) is left out until it has happened.
+// Aruba leadership retreat (December 8, 2026) confirmed by Matt 2026-12-09. Client unnamed: "concierge medical care."
 
 export default function workingGeniusContent(site) {
   const name = site.siteName;
@@ -28,7 +28,7 @@ export default function workingGeniusContent(site) {
 
       whereHeading: 'Where we work',
       whereLink: { key: 'caseStudies', text: 'Read our case studies' },
-      where: 'We are based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; a workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company, with No Alumni; team workshops in Ohio; and live virtual sessions.',
+      where: 'We are based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; a workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company, with No Alumni; a leadership team retreat in Aruba for a growth-stage concierge medical care company; team workshops in Ohio; and live virtual sessions.',
       button: 'Bring Working Genius to your team',
       typesLink: 'See the six types',
 
@@ -89,7 +89,7 @@ export default function workingGeniusContent(site) {
       offers: [
         { name: 'Team workshops', body: 'A hands-on session for an intact team. Everyone takes the assessment beforehand. Together we read your team map, find where work stalls, and agree on specific changes to roles, meetings, and handoffs. In person or live online.', link: { key: 'wgs-team-workshop', text: 'Working Genius team workshops' } },
         { name: 'Keynotes and conference sessions', body: 'An interactive Working Genius keynote for associations, annual meetings, and company events, with pre-event assessments and a private results page for attendees. Fees depend on the event host, location, venue, and group size.', link: { key: 'wgs-keynote-speaker', text: 'Working Genius keynotes' } },
-        { name: 'Leadership retreats and offsites', body: 'A Working Genius session built into your leadership retreat, at your venue or destination, ending with a plan your team carries home. In person anywhere, or live online.', link: { key: 'wgs-leadership-retreats', text: 'Working Genius for leadership retreats' } },
+        { name: 'Leadership retreats and offsites', body: 'A Working Genius session built into your leadership retreat, at your venue or destination, ending with a plan your team carries home. Most recently, a leadership team retreat in Aruba. In person anywhere, or live online.', link: { key: 'wgs-leadership-retreats', text: 'Working Genius for leadership retreats' } },
         { name: 'One-to-one coaching and leader debriefs', body: 'A private walk-through of your results, then coaching on how to lead from your geniuses and staff around your frustrations. Fully virtual in any time zone, or in person when we are already with your team.', link: { key: 'wgs-coach', text: 'Working Genius coaching' } },
         { name: 'We come to you, anywhere', body: 'Travel is quoted at cost, up front. We work with your office, hotel, resort, or retreat venue, in the United States or internationally. If your team is remote or hybrid, we run the same session live online.', link: { key: 'wgs-virtual-workshops', text: 'Virtual Working Genius workshops' } },
         { name: 'Free lunch-and-learns', body: 'A short, no-cost introduction to Working Genius for chambers of commerce, BNI chapters, business associations, and peer groups. A first look at the model, not a full workshop. Tell us about your group and we will suggest a format.', link: { key: 'wgs-cost', text: 'See Working Genius pricing' } },
@@ -126,7 +126,7 @@ export default function workingGeniusContent(site) {
       faq: [
         {
           q: 'Do you deliver Working Genius sessions outside Ohio?',
-          a: 'Yes. We are based in Northeast Ohio and lead sessions in person across the United States and internationally, including a keynote for the Private Physicians Alliance in St. Petersburg, Florida, and a workshop at the Texas headquarters of Rush Enterprises, and live online for teams anywhere.',
+          a: 'Yes. We are based in Northeast Ohio and lead sessions in person across the United States and internationally, including a keynote for the Private Physicians Alliance in St. Petersburg, Florida, a workshop at the Texas headquarters of Rush Enterprises, and a leadership team retreat in Aruba, and live online for teams anywhere.',
         },
         {
           q: 'Can a Working Genius workshop be done virtually?',
@@ -166,7 +166,7 @@ export default function workingGeniusContent(site) {
         },
         {
           q: 'Can you lead Working Genius at our leadership retreat or offsite?',
-          a: 'Yes. We build a Working Genius session into your retreat or offsite at your venue, wherever it is, and end with a plan your team carries home.',
+          a: 'Yes. We build a Working Genius session into your retreat or offsite at your venue, wherever it is, and end with a plan your team carries home. In December 2026 we led a session at a leadership team retreat in Aruba for a growth-stage concierge medical care company. The team left knowing their Working Genius types, more aligned, and with a first draft of their company core values.',
         },
         {
           q: 'Do you offer a free introduction to Working Genius?',

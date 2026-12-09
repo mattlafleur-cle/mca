@@ -3,7 +3,7 @@
 // Facts only from what Matt has confirmed: the Private Physicians Alliance keynote (named with permission), team
 // workshops in Ohio and Texas including a Fortune 500 company (July 2025), the survey figures and anonymous quotes,
 // travel quoted at cost, free lunch-and-learns, fees that depend on host, location, venue, and group size.
-// The Aruba retreat (December 8, 2026) is left out until it has happened. No prices, no promised outcomes.
+// Aruba retreat (December 8, 2026) confirmed by Matt 2026-12-09; client unnamed. No prices, no promised outcomes.
 
 // team-workshop, coach, and cost added 2026-12-07 from Matt's "content batch 1" (BizDev draft), kept to confirmed facts:
 // unconfirmed items in that draft (formats, durations, deliverable timing, coaching packages, discounts) are left out.
@@ -104,6 +104,10 @@ export default function wgServicesContent(site) {
             { name: 'Before you leave', body: 'Specific changes to roles, meetings, and handoffs, written into a plan your team carries home.' },
             { name: 'After', body: 'Options for follow-up sessions, one-to-one coaching debriefs, or ongoing coaching.' },
           ],
+        },
+        {
+          heading: 'A recent retreat: Aruba',
+          paras: ['In December 2026 we led a Working Genius session at a leadership team retreat in Aruba for a growth-stage concierge medical care company. The leaders left knowing their six types of Working Genius, more aligned as a team, and with a first draft of the core values for their company.'],
         },
         {
           heading: 'Why leadership teams choose us',
