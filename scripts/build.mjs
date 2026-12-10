@@ -143,6 +143,7 @@ async function main() {
         '',
         '## Services',
         ...svc.map((r) => `- [${copy[r.key].eyebrow}](${site.canonicalDomain}${r.path}): ${copy[r.key].description}`),
+        ...(copy.coreValues ? [`- [${copy.coreValues.eyebrow}](${site.canonicalDomain}/core-values/): ${copy.coreValues.description}`] : []),
         `- [All services](${site.canonicalDomain}/services/)`,
         '',
         ...(routes(site).some((r) => r.template === 'wgService')
@@ -150,7 +151,7 @@ async function main() {
               '## Working Genius offerings',
               `- [${copy.workingGenius.title.split(' | ')[0]}](${site.canonicalDomain}/working-genius/): ${copy.workingGenius.description}`,
               ...routes(site)
-                .filter((r) => r.template === 'wgService' && !r.hidden)
+                .filter((r) => r.template === 'wgService' && r.key.startsWith('wgs-') && !r.hidden)
                 .map((r) => `- [${copy[r.key].title.split(' | ')[0]}](${site.canonicalDomain}${r.path}): ${copy[r.key].description}`),
               ...routes(site)
                 .filter((r) => r.template === 'caseStudy' && !r.hidden)

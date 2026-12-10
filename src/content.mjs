@@ -3,6 +3,7 @@
 // House style: plain English, no em dashes, no guaranteed outcomes, no claims that the
 // practice has formally combined, no prices.
 
+import coreValuesContent from './core-values-content.mjs';
 import servicePages from './service-pages.mjs';
 import churchContent from './church-content.mjs';
 import cartsContent from './carts-content.mjs';
@@ -45,6 +46,7 @@ export default function content(site) {
     ...bookingContent(site),
     ...wgServicesContent(site),
     ...caseStudiesContent(site),
+    ...coreValuesContent(site),
     church: churchContent(site),
     carts: cartsContent(site),
     sell: sellContent(site),

@@ -16,7 +16,7 @@
     "date": "2026-11-10"
   },
   "workingGenius": {
-    "hash": "116518847ffe",
+    "hash": "6bdb6299ee3f",
     "date": "2026-12-09"
   },
   "wg-wonder": {
@@ -100,7 +100,7 @@
     "date": "2026-12-09"
   },
   "wgs-leadership-retreats": {
-    "hash": "5b4ac73ade5f",
+    "hash": "81dfa7c9d7c3",
     "date": "2026-12-09"
   },
   "wgs-virtual-workshops": {
@@ -130,5 +130,9 @@
   "wgs-cost": {
     "hash": "d6898b588133",
     "date": "2026-12-07"
+  },
+  "coreValues": {
+    "hash": "af00153c9d7d",
+    "date": "2026-12-09"
   }
 }

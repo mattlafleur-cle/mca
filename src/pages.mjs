@@ -2226,9 +2226,9 @@ export function wgService({ site, link, copy, route }) {
   </div>
 </section>`
     : '';
-  const others = Object.keys(copy).filter((k) => k.startsWith('wgs-') && k !== id && link.has(k));
+  const others = (c.also || Object.keys(copy).filter((k) => k.startsWith('wgs-') && k !== id).map((k) => ({ key: k, text: copy[k].label }))).filter((o) => link.has(o.key));
   return `${breadcrumb(link, route, 'Working Genius')}
-${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<div class="actions">${ctaButton(link, { text: c.button })}${link.has('workingGenius') ? `<a class="button button-secondary" href="${esc(link.page('workingGenius'))}">All Working Genius services</a>` : ''}</div>`, seed: 70 + id.length })}
+${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: `<div class="actions">${ctaButton(link, { text: c.button })}${c.secondary ? (link.has(c.secondary.key) ? `<a class="button button-secondary" href="${esc(link.page(c.secondary.key))}">${esc(c.secondary.text)}</a>` : '') : link.has('workingGenius') ? `<a class="button button-secondary" href="${esc(link.page('workingGenius'))}">All Working Genius services</a>` : ''}</div>`, seed: 70 + id.length })}
 ${answerBlock(site, c)}
 ${c.sections.map(section).join('\n')}
 ${featured}
@@ -2237,8 +2237,8 @@ ${leadsSection({ site, link, id: `${id}-leads`, heading: 'Who leads this work', 
 ${guideFaq(`${id}-faq`, c.faq)}
 <section class="section" aria-label="Next steps"><div class="wrap guide-cta">
   <div class="actions">${ctaButton(link, { text: c.button })}</div>
-  ${others.length ? `<p class="genius-more">Also: ${others.map((k) => `<a class="text-link" href="${esc(link.page(k))}">${esc(copy[k].label)}</a>`).join(', ')}.</p>` : ''}
-  <p class="service-note">${esc(c.credit)}</p>
+  ${others.length ? `<p class="genius-more">Also: ${others.map((o) => `<a class="text-link" href="${esc(link.page(o.key))}">${esc(o.text)}</a>`).join(', ')}.</p>` : ''}
+  ${c.credit ? `<p class="service-note">${esc(c.credit)}</p>` : ''}
 </div></section>`;
 }
 

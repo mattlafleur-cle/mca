@@ -128,6 +128,8 @@ export function routes(site) {
     { key: 'bookMatt', label: 'Book with Matt', path: '/book-with-matt/', file: 'book-with-matt.html', out: 'book-with-matt/index.html', hidden: true, noindex: true, template: 'bookingPage' },
     { key: 'guides', label: 'Guides', path: '/guides/', file: 'guides.html', out: 'guides/index.html', standalone: true, footer: true },
     ...caseStudyRoutes(site),
+    // Core values, mission, and vision (drafted 2026-12-10). Shares the wgService renderer.
+    { key: 'coreValues', label: 'Core values, mission, and vision', path: '/core-values/', file: 'core-values.html', out: 'core-values/index.html', standalone: true, footer: true, template: 'wgService' },
     ...wgServiceRoutes(site),
     ...ownerGuideRoutes(site),
     { key: 'notFound', label: 'Page not found', path: '/404.html', file: '404.html', out: '404.html', hidden: true },

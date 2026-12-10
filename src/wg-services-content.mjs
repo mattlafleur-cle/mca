@@ -121,6 +121,7 @@ export default function wgServicesContent(site) {
             { name: 'After', body: 'A written recap and a follow-up with the leader to keep the changes moving.' },
           ],
           paras: ['On site anywhere in the world, or split with live online pieces. Shorter formats work too: a single Working Genius session fits into any retreat agenda.'],
+          links: [{ key: 'coreValues', text: 'More about core values, mission, and vision' }],
         },
         {
           heading: 'A recent retreat: Aruba',
