@@ -22,7 +22,7 @@ export default function coreValuesContent(site) {
         {
           heading: 'Why it matters',
           paras: [
-            'Most teams have values on a wall. Fewer can say what those values look like in a hard decision, a hire, or a meeting that goes sideways. Values that are not tied to behavior do not guide anyone.',
+            'Most teams have values on a wall. Fewer can say what those values look like in a hard decision, a hire, or a meeting that goes sideways. Values that aren’t tied to behavior don’t guide anyone.',
             'When the leadership team writes them together, the values become the team’s own. They become a tool for hiring, feedback, and decisions, not a poster.',
           ],
         },
@@ -39,7 +39,7 @@ export default function coreValuesContent(site) {
           heading: 'What your team leaves with',
           list: [
             'A first draft of your core values, in your team’s words',
-            'The behaviors that show each value, and the ones that do not',
+            'The behaviors that show each value, and the ones that don’t',
             'A clear line between the values you live and the ones you aspire to',
             'A mission and vision draft, where wanted',
             'A written recap and a follow-up with the leader',

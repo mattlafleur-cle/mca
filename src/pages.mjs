@@ -43,9 +43,10 @@ function portrait(f, link, { eager = false } = {}) {
 
 export function home({ site, link, copy }) {
   const c = copy.home;
-  const founders = site.founders
+  const founders = [...site.founders, ...(site.team || [])]
     .map(
       (f) => `<article class="person">
+      ${portrait(f, link)}
       <div class="person-text">
         <p class="person-role">${esc(f.role)}</p>
         <h3>${esc(founderName(f))}</h3>
@@ -88,11 +89,20 @@ ${(() => {
 </section>`
     : '';
 })()}
+${c.proof ? `<section class="section section-dark cs-stats-band home-proof" aria-labelledby="proof-heading">
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <h2 id="proof-heading" class="section-title">${esc(c.proofHeading)}</h2>
+      ${link.has('caseStudies') ? `<a class="text-link text-link-light" href="${esc(link.page('caseStudies'))}">${esc(c.proofLink)}</a>` : ''}
+    </div>
+    <ul class="cs-stats">${c.proof.map((st) => `<li><strong>${esc(st.value)}</strong><span>${esc(st.label)}</span></li>`).join('')}</ul>
+    ${c.proofQuote ? `<figure class="home-proof-quote"><blockquote><p>\u201c${esc(c.proofQuote.text)}\u201d</p></blockquote><figcaption>${esc(c.proofQuote.source)}</figcaption></figure>` : ''}
+  </div>
+</section>` : ''}
 
 <section class="section" aria-labelledby="situations-heading">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">${esc(c.chooserEyebrow)}</p>
       <h2 id="situations-heading" class="section-title">${esc(c.situationsHeading)}</h2>
       <p>${esc(c.chooserIntro)}</p>
     </div>
@@ -137,7 +147,6 @@ ${(() => {
 <section class="section" aria-labelledby="stages-heading">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">${esc(c.stagesEyebrow)}</p>
       <h2 id="stages-heading" class="section-title">${esc(c.stagesHeading)}</h2>
       <p>${esc(c.stagesIntro)}</p>
     </div>
@@ -174,7 +183,6 @@ ${c.tools?.some((t) => link.has(t.key))
   ? `<section class="section section-alt" aria-labelledby="tools-heading">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">${esc(c.toolsEyebrow)}</p>
       <h2 id="tools-heading" class="section-title">${esc(c.toolsHeading)}</h2>
       <p>${esc(c.toolsIntro)}</p>
     </div>

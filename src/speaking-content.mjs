@@ -33,7 +33,7 @@ export default function speakingContent(site) {
           takeaways: [
             'What a good team actually looks like',
             'Matching people to the work they do best',
-            'Handing off work so it does not come back',
+            'Handing off work so it doesn’t come back',
           ],
           link: { key: 'workingGenius', text: 'About The 6 Types of Working Genius' },
         },
@@ -41,7 +41,7 @@ export default function speakingContent(site) {
           title: 'Getting Your Time Back',
           speakers: ['josh'],
           topic: 'Owner freedom and time',
-          body: 'For owners whose business is taking more of their life than they want to give. How to step out of the middle of every decision and build a business that does not depend on you for everything.',
+          body: 'For owners whose business is taking more of their life than they want to give. How to step out of the middle of every decision and build a business that doesn’t depend on you for everything.',
           takeaways: [
             'Where an owner’s time really goes',
             'Delegating decisions, not just tasks',
@@ -53,7 +53,7 @@ export default function speakingContent(site) {
           title: 'What Really Drives Your Profit',
           speakers: ['matt'],
           topic: 'Profit and financial clarity',
-          body: 'A plain-language look at the numbers that matter most to an owner-led business, from a CPA and fractional CFO. How pricing, direct costs, and overhead work together, and why profit is not the same as cash.',
+          body: 'A plain-language look at the numbers that matter most to an owner-led business, from a CPA and fractional CFO. How pricing, direct costs, and overhead work together, and why profit isn’t the same as cash.',
           takeaways: [
             'Reading your numbers without an accounting degree',
             'The small changes that move profit most',
@@ -121,7 +121,7 @@ export default function speakingContent(site) {
           isoDate: '2026-11-11T10:00:00-05:00',
           venue: 'J-TEC',
           speaker: 'Josh Muller',
-          detail: 'A morning business training session for owners and leaders in the trades on handing off work: what a good team looks like, the right people in the right seats, and giving work away so it does not come back. The day\u2019s featured conversation, Built to Last, was with David Kohler, Chair and CEO of Kohler Co., and Marc and Brian Blaushild of Famous Supply.',
+          detail: 'A morning business training session for owners and leaders in the trades on handing off work: what a good team looks like, the right people in the right seats, and giving work away so it doesn’t come back. The day\u2019s featured conversation, Built to Last, was with David Kohler, Chair and CEO of Kohler Co., and Marc and Brian Blaushild of Famous Supply.',
         },
         {
           title: 'Unlocking Team Performance Through the Six Types of Working Genius',
@@ -149,7 +149,7 @@ export default function speakingContent(site) {
       },
 
       planHeading: 'Tell us about your group.',
-      planBody: 'Send a few details and we will follow up with ideas and a clear proposal. The button below opens an email with the questions filled in, so you only have to answer them. Prefer to talk? Schedule a call.',
+      planBody: 'Send a few details and we’ll follow up with ideas and a clear proposal. The button below opens an email with the questions filled in, so you only have to answer them. Prefer to talk? Schedule a call.',
       planEmailSubject: 'Speaking inquiry',
       planEmailBody: [
         'Organization:',
@@ -164,7 +164,7 @@ export default function speakingContent(site) {
       faq: [
         {
           q: 'How much does a keynote or workshop cost?',
-          a: 'Every engagement is custom, so fees depend on the event host, location, venue, group size, format, and how much follow-up you want. We agree on scope and fees before anything is scheduled. Tell us about your event and we will send a clear proposal.',
+          a: 'Every engagement is custom, so fees depend on the event host, location, venue, group size, format, and how much follow-up you want. We agree on scope and fees before anything is scheduled. Tell us about your event and we’ll send a clear proposal.',
         },
         {
           q: 'What topics do you speak on?',
@@ -180,11 +180,11 @@ export default function speakingContent(site) {
         },
         {
           q: 'Where are you based, and do you travel?',
-          a: 'We are based in Northeast Ohio and speak to groups across the United States and around the world, in person or virtually.',
+          a: 'We’re based in Northeast Ohio and speak to groups across the United States and around the world, in person or virtually.',
         },
       ],
       closingHeading: 'Bring a practical session to your group.',
-      closingBody: 'Start with a short call or an email about your event. We will recommend a topic and format that fit.',
+      closingBody: 'Start with a short call or an email about your event. We’ll recommend a topic and format that fit.',
     },
   };
 }

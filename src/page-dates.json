@@ -1,47 +1,47 @@
 {
   "services": {
-    "hash": "8a180c40c101",
-    "date": "2026-12-06"
+    "hash": "738748a3a1de",
+    "date": "2026-12-10"
   },
   "growTeam": {
     "hash": "4ee85ca7024c",
     "date": "2026-12-06"
   },
   "growBusiness": {
-    "hash": "c2c93e4f0320",
-    "date": "2026-11-28"
+    "hash": "3ce1d91cd026",
+    "date": "2026-12-10"
   },
   "growFinance": {
     "hash": "8444bf9ea063",
     "date": "2026-11-10"
   },
   "workingGenius": {
-    "hash": "6bdb6299ee3f",
-    "date": "2026-12-09"
+    "hash": "46eea915ee17",
+    "date": "2026-12-10"
   },
   "wg-wonder": {
-    "hash": "f9a4aba5cdf8",
-    "date": "2026-11-15"
+    "hash": "52c1af4d22c5",
+    "date": "2026-12-10"
   },
   "wg-invention": {
-    "hash": "3c3490a0c74b",
-    "date": "2026-11-15"
+    "hash": "96f9f9e24809",
+    "date": "2026-12-10"
   },
   "wg-discernment": {
-    "hash": "5ae10c2da1a5",
-    "date": "2026-11-15"
+    "hash": "7dabcb39c3d5",
+    "date": "2026-12-10"
   },
   "wg-galvanizing": {
-    "hash": "f2620dff2ab8",
-    "date": "2026-11-15"
+    "hash": "4496810904ec",
+    "date": "2026-12-10"
   },
   "wg-enablement": {
-    "hash": "f676567d6210",
-    "date": "2026-11-15"
+    "hash": "000c6fc78d14",
+    "date": "2026-12-10"
   },
   "wg-tenacity": {
-    "hash": "4a57d6d4be72",
-    "date": "2026-11-15"
+    "hash": "1339ba860a05",
+    "date": "2026-12-10"
   },
   "wg-construction-and-trades": {
     "hash": "432c382f7af5",
@@ -56,48 +56,48 @@
     "date": "2026-12-06"
   },
   "speaking": {
-    "hash": "23f0f54e9191",
-    "date": "2026-12-06"
+    "hash": "4d07011932a1",
+    "date": "2026-12-10"
   },
   "noAlumni": {
-    "hash": "6564a4a3d2d7",
-    "date": "2026-11-27"
+    "hash": "7c1713be51e3",
+    "date": "2026-12-10"
   },
   "assessment": {
-    "hash": "33223f1d4c1c",
-    "date": "2026-11-17"
+    "hash": "30c100af0fda",
+    "date": "2026-12-10"
   },
   "physicianPractices": {
-    "hash": "50ff22dc5780",
-    "date": "2026-11-28"
+    "hash": "58997de4b598",
+    "date": "2026-12-10"
   },
   "guides": {
     "hash": "675d1e72dcdb",
     "date": "2026-11-17"
   },
   "guide-coach-eos-implementer-or-fractional-cfo": {
-    "hash": "4f7b5b4ec782",
-    "date": "2026-11-28"
+    "hash": "97a3c2fe6c3e",
+    "date": "2026-12-10"
   },
   "guide-stop-being-the-bottleneck": {
-    "hash": "b3e430720596",
-    "date": "2026-11-17"
+    "hash": "efc139b70d39",
+    "date": "2026-12-10"
   },
   "guide-membership-practice-numbers": {
     "hash": "8b126565eb31",
     "date": "2026-11-17"
   },
   "workshop": {
-    "hash": "28e94ae7c5e9",
-    "date": "2026-12-06"
+    "hash": "fed3f5ee1399",
+    "date": "2026-12-10"
   },
   "holidayParty": {
-    "hash": "87bb24cc1c54",
-    "date": "2026-11-28"
+    "hash": "87974b2b76af",
+    "date": "2026-12-10"
   },
   "wgs-keynote-speaker": {
-    "hash": "2aaba7931a40",
-    "date": "2026-12-09"
+    "hash": "3bfff07aaec5",
+    "date": "2026-12-10"
   },
   "wgs-leadership-retreats": {
     "hash": "fa09b5415706",
@@ -120,20 +120,20 @@
     "date": "2026-12-07"
   },
   "wgs-team-workshop": {
-    "hash": "7fd7ac877fbb",
-    "date": "2026-12-07"
+    "hash": "7b8cf404aadc",
+    "date": "2026-12-10"
   },
   "wgs-coach": {
-    "hash": "7c39dc3ca74a",
-    "date": "2026-12-07"
+    "hash": "6b027ad8a7a1",
+    "date": "2026-12-10"
   },
   "wgs-cost": {
     "hash": "d6898b588133",
     "date": "2026-12-07"
   },
   "coreValues": {
-    "hash": "f38e7e656992",
-    "date": "2026-12-09"
+    "hash": "6a0e4062b13c",
+    "date": "2026-12-10"
   },
   "cs-aruba-leadership-retreat": {
     "hash": "0ccd7a3d3bfe",

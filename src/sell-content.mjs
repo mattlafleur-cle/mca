@@ -57,7 +57,7 @@ export default function sellContent(site) {
         items: [
           'A realistic view of what the business may be worth today and what drives that number',
           'Clean, consistent financial statements and adjusted earnings a buyer can verify',
-          'Reducing owner dependence: managers, roles, and decisions that do not run through you',
+          'Reducing owner dependence: managers, roles, and decisions that don’t run through you',
           'Customer concentration, recurring revenue, and margin improvements',
           'Documented processes, contracts, and systems that transfer with the business',
           'Your personal goals: timing, proceeds, and what you want to do next',
@@ -88,7 +88,7 @@ export default function sellContent(site) {
           'Managing due diligence and coordinating attorneys, lenders, and tax advisers through closing',
           'Planning the transition so employees, customers, and vendors hear the news the right way',
         ],
-        note: 'Deal structure and tax treatment are decided with your attorney and tax adviser. We do not prepare tax returns or provide legal advice.',
+        note: 'Deal structure and tax treatment are decided with your attorney and tax adviser. We don’t prepare tax returns or provide legal advice.',
       },
     ],
 
@@ -108,7 +108,7 @@ export default function sellContent(site) {
       { title: 'We have been on your side of the table', body: 'Josh built and sold a company. We know what it feels like to hand over something you spent years building.' },
       { title: 'The numbers come first', body: 'A CPA prepares the financial story before a buyer sees it, so diligence confirms what you said instead of reopening the price.' },
       { title: 'Value is built before it is sold', body: 'Because we also coach owners and leadership teams, we can help raise what the business is worth, not just find a buyer for it today.' },
-      { title: 'Straight talk on value', body: 'We tell you what we think buyers will pay and why, even when it is not the number you hoped for, and what it would take to change it.' },
+      { title: 'Straight talk on value', body: 'We tell you what we think buyers will pay and why, even when it isn’t the number you hoped for, and what it would take to change it.' },
     ],
 
     stepsHeading: 'How a sale comes together',
@@ -144,7 +144,7 @@ export default function sellContent(site) {
       },
       {
         q: 'Can I sell my business confidentially?',
-        a: 'Yes. Buyers sign a confidentiality agreement before they learn which business is for sale, early materials do not name the company, and we decide together when to tell employees, customers, and vendors.',
+        a: 'Yes. Buyers sign a confidentiality agreement before they learn which business is for sale, early materials don’t name the company, and we decide together when to tell employees, customers, and vendors.',
       },
       {
         q: 'Do you act as a business broker?',
@@ -152,7 +152,7 @@ export default function sellContent(site) {
       },
       {
         q: 'Do I still need an attorney and a tax adviser?',
-        a: `Yes. Deal structure, legal documents, and tax planning should involve your own attorney and tax adviser. We coordinate with them throughout. ${name} is not a registered CPA firm and does not prepare tax returns, provide legal advice, or provide attest services.`,
+        a: `Yes. Deal structure, legal documents, and tax planning should involve your own attorney and tax adviser. We coordinate with them throughout. ${name} isn’t a registered CPA firm and doesn’t prepare tax returns, provide legal advice, or provide attest services.`,
       },
       {
         q: 'What if I am not ready to sell yet?',
@@ -166,6 +166,6 @@ export default function sellContent(site) {
 
     closingHeading: 'Thinking about selling? Start with a confidential conversation.',
     closingBody:
-      'Tell us about the business, your timing, and what you want next. We will tell you honestly where you stand and what we would do first.',
+      'Tell us about the business, your timing, and what you want next. We’ll tell you honestly where you stand and what we would do first.',
   };
 }

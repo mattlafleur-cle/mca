@@ -29,7 +29,7 @@ export default function cartsContent(site) {
       'What share of your technicians\u2019 paid hours did you actually bill?',
       'How much cash do you need on hand in January to carry you through the spring rush?',
       'How much accessory revenue comes with the average new cart you deliver?',
-      'Who makes the call when you are away for two weeks in July?',
+      'Who makes the call when you’re away for two weeks in July?',
       'If you sold the business in five years, what would make it worth more than it is today?',
     ],
     situationsNote: 'The full dealer scorecard on Build My Dealership takes about five minutes, needs no signup, and keeps your answers in your browser.',
@@ -60,7 +60,7 @@ export default function cartsContent(site) {
       { name: 'Sales', body: 'Turn showroom traffic into deliveries, and deliveries into repeat customers.', link: { href: `${CARTS_URL}curriculum/#sales`, label: 'Explore the sales track' } },
       { name: 'Service', body: 'Make the service bay a profit center, not just a busy one.', link: { href: `${CARTS_URL}curriculum/#service`, label: 'Explore the service track' } },
       { name: 'Business operations', body: 'See every department clearly, and run the business on real numbers.', link: { href: `${CARTS_URL}curriculum/#operations`, label: 'Explore the operations track' } },
-      { name: 'Leadership', body: 'Build a team that runs the business when you are not in the building.', link: { href: `${CARTS_URL}curriculum/#leadership`, label: 'Explore the leadership track' } },
+      { name: 'Leadership', body: 'Build a team that runs the business when you aren’t in the building.', link: { href: `${CARTS_URL}curriculum/#leadership`, label: 'Explore the leadership track' } },
     ],
 
     servicesHeading: 'Hands-on help for golf cart businesses',
@@ -83,7 +83,7 @@ export default function cartsContent(site) {
       {
         lane: 'Led by Matt',
         title: 'Fractional CFO for golf cart businesses',
-        body: 'Experienced financial leadership for businesses that have outgrown basic bookkeeping but do not need a full-time CFO.',
+        body: 'Experienced financial leadership for businesses that have outgrown basic bookkeeping but don’t need a full-time CFO.',
         items: [
           'Department financial statements: new, used, service, parts, and accessories',
           'Floor plan cost and inventory aging',
@@ -104,7 +104,7 @@ export default function cartsContent(site) {
           'Service labor rates, scheduling, and workflow',
           'Quality, comebacks, warranty, and parts availability',
         ],
-        note: 'Tax preparation and attest services (audits, reviews, and compilations) are not part of these services.',
+        note: 'Tax preparation and attest services (audits, reviews, and compilations) aren’t part of these services.',
       },
       {
         lane: 'Josh and Matt together',
@@ -135,7 +135,7 @@ export default function cartsContent(site) {
       until: '2027-01-30',
       eyebrow: 'Orlando, January 2027',
       heading: 'Meet us at the shows',
-      intro: 'Josh and Matt will be in Orlando for both. If you are going too, set a time to sit down with us during the week.',
+      intro: 'Josh and Matt will be in Orlando for both. If you’re going too, set a time to sit down with us during the week.',
       items: [
         { name: 'Golf Business Conference', meta: 'January 25 to 27, 2027', body: 'Rosen Centre, Orlando, Florida', link: { href: 'https://golfbusinessconference.com/', label: 'Golf Business Conference website' } },
         { name: 'PGA Show', meta: 'January 26 to 29, 2027', body: 'Orange County Convention Center, Orlando, Florida', link: { href: 'https://www.pgashow.com/', label: 'PGA Show website' } },
@@ -171,7 +171,7 @@ export default function cartsContent(site) {
       },
       {
         q: 'Do you prepare taxes or perform audits?',
-        a: `No. ${name} is not a registered CPA firm and does not provide tax preparation or attest services such as audits, reviews, or compilations.`,
+        a: `No. ${name} isn’t a registered CPA firm and doesn’t provide tax preparation or attest services such as audits, reviews, or compilations.`,
       },
       {
         q: 'Do you work outside Northeast Ohio?',
@@ -181,6 +181,6 @@ export default function cartsContent(site) {
 
     closingHeading: 'Let\u2019s talk about where your business is headed.',
     closingBody:
-      'Tell us where the business is today and where you want it to be. We will recommend where to start, here or on Build My Dealership.',
+      'Tell us where the business is today and where you want it to be. We’ll recommend where to start, here or on Build My Dealership.',
   };
 }

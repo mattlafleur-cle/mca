@@ -85,8 +85,8 @@ export default function physicianContent(site) {
       faq: [
         { q: 'Who do you work with?', a: 'Physician-owners and practice managers of concierge, direct primary care, and hybrid membership practices, from solo physicians to small groups.' },
         { q: 'Do you help with billing, coding, or compliance?', a: 'No. Those belong with healthcare attorneys and the billing and compliance specialists you already use. We focus on the business: the numbers, the team, and the owner’s leadership.' },
-        { q: 'We are part of a physician network or alliance. Does this overlap?', a: 'It is meant to complement it. Networks and alliances provide brand, purchasing power, benchmarking, and peer connection. We work inside your practice on your numbers, your team, and you as its leader.' },
-        { q: 'Do you work with practices outside Ohio?', a: 'Yes. We are based in Northeast Ohio and work with practices anywhere, mostly by video, with in-person sessions and retreats when they help.' },
+        { q: 'We’re part of a physician network or alliance. Does this overlap?', a: 'It is meant to complement it. Networks and alliances provide brand, purchasing power, benchmarking, and peer connection. We work inside your practice on your numbers, your team, and you as its leader.' },
+        { q: 'Do you work with practices outside Ohio?', a: 'Yes. We’re based in Northeast Ohio and work with practices anywhere, mostly by video, with in-person sessions and retreats when they help.' },
         { q: 'What does it cost?', a: 'Every engagement is scoped to the practice, from a single Practice Plan to a full year of work and a forum seat. We share clear fees after a first conversation, before anything begins.' },
         { q: 'How do we get started?', a: 'Take the free Owner Freedom Assessment, or start with a 20-minute conversation with Matt or Josh about where the business side costs you the most time.' },
       ],

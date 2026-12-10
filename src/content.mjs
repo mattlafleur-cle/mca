@@ -68,39 +68,37 @@ export default function content(site) {
       description:
         'Business coaching, advisory, and fractional CFO services for owners and entrepreneurs in Akron, Cleveland, Cuyahoga Falls, Elyria, and Northeast Ohio.',
       eyebrow: 'Business coaching, advisory, and absolute financial clarity in Northeast Ohio',
-      headline: 'Build a stronger business with better decisions and financial clarity.',
+      headline: 'A coach who’s built and sold a company. A CPA who reads the numbers with you.',
       lead:
-        'Together, we help owners and entrepreneurs see where the business stands and build a plan to get where they want to go.',
+        'We’re Josh Muller and Matt LaFleur, with Greg Snyder. We sit down with owners, figure out what’s actually stuck, and build a plan you’ll use.',
       audience:
-        'For business owners and entrepreneurs who feel stuck and want a clear next step, whatever the industry.',
-      situationsHeading: 'When the business needs more than another report or another opinion.',
-      chooserEyebrow: 'Where are you stuck?',
-      chooserIntro: 'Pick the one that sounds most like your week. Each one points to a sensible place to start.',
+        'For owners who feel stuck and want a clear next step, in any industry.',
+      situationsHeading: 'Where does it hurt right now?',
+      chooserIntro: 'Pick the one that sounds like your week. Each one points to where we’d start.',
       // Each situation links to the Services section where that work usually starts.
       situations: [
         { text: 'Your team is growing, but decisions still come back to you.', page: 'coaching', start: 'Business coaching' },
         { text: 'You have financial reports, but not a clear view of what to do next.', page: 'fractionalCfo', start: 'Fractional CFO support' },
-        { text: 'You are deciding what to change, what to protect, and who should own the next step.', anchor: 'financial-operations', start: 'Operating support' },
+        { text: 'You’re deciding what to change, what to protect, and who should own the next step.', anchor: 'financial-operations', start: 'Operating support' },
         { text: 'You want an experienced thinking partner who understands both the people and the numbers.', page: 'advisory', start: 'Business advisory' },
         { text: 'Good people are in the wrong seats, or work keeps stalling between them.', page: 'workingGenius', start: 'The 6 Types of Working Genius' },
         { text: 'The business is growing, and so is the chaos.', page: 'growBusiness', start: 'EOS and an operating rhythm' },
       ],
       chooserStartLabel: 'Start with',
-      chooserUnsure: 'Not sure which one fits? That is what the first conversation is for.',
-      toolsEyebrow: 'Tools for owners',
+      chooserUnsure: 'Not sure which one fits? That’s what the first call is for.',
       eventsHeading: 'Upcoming events',
       // Route keys; each card uses that event's `home` copy and disappears after its date (src/events-content.mjs).
       events: ['workshop', 'holidayParty'],
       eventsPlace: 'Both at The Business Commons of Cuyahoga Falls',
-      toolsHeading: 'Three quick ways to look at your business differently.',
-      toolsIntro: 'Each takes a few minutes and runs entirely in your browser. We never see your answers.',
+      toolsHeading: 'Three free tools. A few minutes each.',
+      toolsIntro: 'They run in your browser, and we never see your answers.',
       tools: [
         { key: 'assessment', name: 'Owner Freedom Assessment', question: 'Does your business give you the life you want?', body: 'Rate 25 statements in about ten minutes and see where you stand on six areas, with a first step for the two that need it most.', cta: 'Take the Owner Freedom Assessment' },
         { key: 'timeBack', name: 'Owner Freedom Calculator', question: 'How much of your life is your business consuming?', body: 'Compare the hours you work with the hours you would choose, and see what the gap adds up to over a year.', cta: 'Try the Owner Freedom Calculator' },
         { key: 'profit', name: 'Profit Levers Calculator', question: 'What could a small improvement do for your bottom line?', body: 'Explore how changes in pricing, direct costs, or overhead could affect your estimated operating profit.', cta: 'Try the Profit Levers Calculator' },
       ],
-      pillarsHeading: 'Multiple perspectives. One practical path forward.',
-      pillarsIntro: 'Start with the part of the business that needs attention first. You do not need all three.',
+      pillarsHeading: 'Three kinds of help. Start with one.',
+      pillarsIntro: 'Most owners start with whatever’s keeping them up at night. You don’t need all three.',
       pillars: [
         {
           title: 'Coaching and leadership',
@@ -121,10 +119,9 @@ export default function content(site) {
           linkText: 'More about operating support',
         },
       ],
-      stagesEyebrow: 'Wherever the business is right now',
-      stagesHeading: 'Every stage asks new questions of the owner.',
+      stagesHeading: 'The questions change as the business grows.',
       stagesIntro:
-        'Owner-led businesses tend to move through four stages. At each one, the hard questions show up on both the people side and the numbers side.',
+        'Most owner-led businesses move through four stages. At each one, the hard questions show up on the people side and the numbers side.',
       stagesPeopleLabel: 'People side',
       stagesNumbersLabel: 'Numbers side',
       // Stage names follow the business stages Josh uses in his BUILD work.
@@ -145,7 +142,7 @@ export default function content(site) {
           name: 'Scale up',
           summary: 'Increase impact, revenue, and reach.',
           people: 'Can your leaders carry the next level without you in every room?',
-          numbers: 'Can cash and capacity support the growth you are planning?',
+          numbers: 'Can cash and capacity support the growth you’re planning?',
         },
         {
           name: 'Hand off',
@@ -154,16 +151,26 @@ export default function content(site) {
           numbers: 'Would the financials hold up for a buyer, a successor, or a lender?',
         },
       ],
-      integratedHeading: 'The owner, the people, and the numbers belong in the same conversation.',
+      integratedHeading: 'People problems and money problems usually turn out to be the same problem.',
       integratedBody: [
-        'Most owners who feel stuck are carrying the business on their own shoulders. We start there: helping you step out of the middle of every decision, putting the right people on the right work, and making the numbers clear enough to guide what comes next.',
-        'Josh, Greg, and Matt can work on all three together, or start where the business needs attention first.',
+        'Most owners who feel stuck are carrying the business on their own shoulders. We start there: getting you out of the middle of every decision, putting the right people on the right work, and making the numbers clear enough to steer by.',
+        'Josh, Matt, and Greg work on all three together, or start wherever it hurts most.',
       ],
       integratedLink: 'See how an engagement comes together',
-      peopleHeading: 'The people you would partner with',
-      peopleLink: 'Read about Josh and Matt',
-      closingHeading: 'You do not have to solve the next chapter alone.',
-      closingBody: 'Tell us what you are building and where you are getting stuck. We will start with a conversation.',
+      peopleHeading: 'Who you’d actually work with',
+      peopleLink: 'Meet Josh, Matt, and Greg',
+      closingHeading: 'You don’t have to figure out the next chapter alone.',
+      closingBody: 'Tell us what you’re building and where you’re stuck. We’ll start with a 20-minute conversation.',
+      // Proof strip (figures confirmed by Matt; same as /case-studies/).
+      proofHeading: 'Recent work',
+      proof: [
+        { value: 'About 250', label: 'practices at our Private Physicians Alliance keynote', key: 'cs-private-physicians-alliance' },
+        { value: 'Fortune 500', label: 'Rush Enterprises: a team workshop at its Texas headquarters', key: 'cs-rush-enterprises' },
+        { value: 'Two days', label: 'in Aruba with a concierge medical care leadership team', key: 'cs-aruba-leadership-retreat' },
+        { value: '4.9 / 5', label: 'average usefulness rating at our two most recent events', key: 'caseStudies' },
+      ],
+      proofQuote: { text: 'It was so insightful to see where we had overlap and gaps. It will help us in our search as we hire for fit and areas where we need different strengths.', source: 'A recent keynote attendee, anonymous post-session survey' },
+      proofLink: 'Read the case studies',
     },
 
     services: {
@@ -339,7 +346,7 @@ export default function content(site) {
           listHeading: 'Work can include',
           items: [
             'Reading and explaining financial performance',
-            'Budgets and forecasts, where they are useful',
+            'Budgets and forecasts, where they’re useful',
             'Assessing cash and capacity',
             'Connecting financial information to specific decisions',
           ],
@@ -362,7 +369,7 @@ export default function content(site) {
             'Month-end close and review routines',
             'The information flow behind decisions',
           ],
-          note: 'Tax preparation and attest services (audits, reviews, and compilations) are not part of this service menu.',
+          note: 'Tax preparation and attest services (audits, reviews, and compilations) aren’t part of this service menu.',
         },
         {
           id: 'integrated',
@@ -408,12 +415,12 @@ export default function content(site) {
       emailPrompt: 'Prefer to write? Email us',
       scopeHeading: 'Scope comes first',
       scope:
-        'The right starting point depends on your business. We will agree on the people, questions, and work involved before an engagement begins.',
+        'The right starting point depends on your business. We’ll agree on the people, questions, and work involved before an engagement begins.',
       faqHeading: 'Common questions',
       faq: [
         {
           q: 'Which service is right for my business?',
-          a: 'Start with the question in front of you: a leadership decision, a team problem, unclear numbers, or the next chapter of the business. A 20-minute conversation with Josh or Matt is usually enough to recommend a sensible starting point, and you do not need every service to get value from one.',
+          a: 'Start with the question in front of you: a leadership decision, a team problem, unclear numbers, or the next chapter of the business. A 20-minute conversation with Josh or Matt is usually enough to recommend a sensible starting point, and you don’t need every service to get value from one.',
         },
         {
           q: 'How is the work scoped and priced?',
@@ -433,7 +440,7 @@ export default function content(site) {
         },
         {
           q: 'Do you prepare taxes or perform audits?',
-          a: `No. ${name} is not a registered CPA firm and does not provide tax preparation or attest services such as audits, reviews, or compilations.`,
+          a: `No. ${name} isn’t a registered CPA firm and doesn’t provide tax preparation or attest services such as audits, reviews, or compilations.`,
         },
         {
           q: 'Is there a way to start before talking with you?',
@@ -449,7 +456,7 @@ export default function content(site) {
       eyebrow: 'How we work',
       headline: 'Start with a real conversation.',
       lead:
-        'We will ask what is happening in your business, what matters most, and what you need to decide.',
+        'We’ll ask what is happening in your business, what matters most, and what you need to decide.',
       stepsHeading: 'What to expect',
       steps: [
         {
@@ -478,11 +485,11 @@ export default function content(site) {
         },
         {
           q: 'What size of company is a good fit?',
-          a: 'We focus on owner-led businesses of roughly 5 to 50 people, where the owner is still close to the big decisions. That is a focus, not a rule. If you are outside that range, reach out anyway.',
+          a: 'We focus on owner-led businesses of roughly 5 to 50 people, where the owner is still close to the big decisions. That is a focus, not a rule. If you’re outside that range, reach out anyway.',
         },
         {
           q: 'What happens on the first call?',
-          a: 'It is a conversation about what you need and whether we are a good fit. We will ask questions and share how we might help. It is not a free assessment or a sales pitch.',
+          a: 'It is a conversation about what you need and whether we’re a good fit. We’ll ask questions and share how we might help. It isn’t a free assessment or a sales pitch.',
         },
         {
           q: 'Do you work with businesses in my industry?',
@@ -570,7 +577,7 @@ export default function content(site) {
       relationHeading: 'How BUILD and Maple Creek Advisors fit together',
       relation: [
         'BUILD and Maple Creek Advisors share the same people and the same practical approach. In BUILD, owners work through it together, with peers in the room. In an advisory engagement, Josh and Matt work through it with one owner or one leadership team, on that business’s own decisions and numbers.',
-        'Either can come first. You do not need to take part in BUILD before working with us, and you do not need to be a client to take part in BUILD.',
+        'Either can come first. You don’t need to take part in BUILD before working with us, and you don’t need to be a client to take part in BUILD.',
       ],
       linkIntro: 'The current schedule and more are on the BUILD website.',
     },
@@ -579,12 +586,12 @@ export default function content(site) {
       description:
         'Schedule an intro conversation or email Josh Muller and Matt LaFleur at Maple Creek Advisors about leadership, the numbers, or the way your business runs.',
       eyebrow: 'Contact',
-      headline: 'Tell us what you are working through.',
+      headline: 'Tell us what you’re working through.',
       lead:
         'Whether the first question is about leadership, the numbers, or the way the business runs, we can start with a conversation.',
       bookHeading: 'Pick a time to talk',
       book: (length) =>
-        `Choose a time for a ${length} intro conversation about your business and whether we are a good fit. You will get a calendar invitation right away.`,
+        `Choose a time for a ${length} intro conversation about your business and whether we’re a good fit. You’ll get a calendar invitation right away.`,
       writeHeading: 'Prefer to write?',
       howHeading: 'Send us a note',
       how: 'A few sentences about your business and what prompted you to reach out are enough.',
@@ -599,7 +606,7 @@ export default function content(site) {
         'The best way and time to reach you',
       ],
       privacyNote:
-        'Please do not send account numbers, tax documents, or other sensitive files by email. We will agree on a secure way to share anything like that if we work together.',
+        'Please don’t send account numbers, tax documents, or other sensitive files by email. We’ll agree on a secure way to share anything like that if we work together.',
     },
 
     notFound: {

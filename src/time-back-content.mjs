@@ -12,7 +12,7 @@ export default function timeBackContent(site) {
       eyebrow: 'The Owner Freedom Calculator',
       headline: 'How much of your life is your business consuming?',
       lead: 'Owning a business can be one of the most rewarding things you do, and one of the most consuming. You can be proud of what you have built and tired at the same time. Take about a minute to compare the hours you work with the hours you would choose, and see what the difference adds up to.',
-      privacy: 'Your answers stay in this browser tab. We do not save, send, or track them.',
+      privacy: 'Your answers stay in this browser tab. We don’t save, send, or track them.',
 
       formHeading: 'Your week, as it is and as you would like it',
       formIntro: 'Use your best estimate of a normal week. Count all the time the business takes: on site, at home, and on your phone.',
@@ -49,7 +49,7 @@ export default function timeBackContent(site) {
       statWeeks: 'forty-hour workweeks',
       dotsCaption: 'Each square is one eight-hour workday of time beyond your preferred schedule, rounded to the nearest whole day.',
       equalMessage: 'Your current hours match the schedule you would choose. That is worth protecting. The questions below can still help you make sure those hours go to the work that matters most to you.',
-      underMessage: 'You are working fewer hours than your preferred schedule, so there is no time beyond it to count. If you would like to give the business more, the useful question may be where those hours would do the most good.',
+      underMessage: 'You’re working fewer hours than your preferred schedule, so there is no time beyond it to count. If you would like to give the business more, the useful question may be where those hours would do the most good.',
       assumption: 'This is an estimate based only on your answers. It assumes the same average gap in every working week. Workday and workweek figures are equivalents (your yearly gap divided by 8 and by 40), not extra days on the calendar.',
 
       goalHeading: 'Try a first goal',
@@ -89,11 +89,11 @@ export default function timeBackContent(site) {
         ],
         delegable: [
           'Track a normal week and mark anything someone else could do at about 80 percent of your standard.',
-          'Hand off one of those tasks this week with a clear example of what done looks like, and agree on when you will check in.',
+          'Hand off one of those tasks this week with a clear example of what done looks like, and agree on when you’ll check in.',
         ],
         customers: [
           'For one week, note which customer requests truly need you and which just need a fast, clear answer from anyone.',
-          'Pick the most common request that does not need you and write the standard answer, so others can give it with confidence.',
+          'Pick the most common request that doesn’t need you and write the standard answer, so others can give it with confidence.',
         ],
         admin: [
           'Gather your administrative work into one or two set blocks a week instead of letting it spread across every day.',
@@ -112,7 +112,7 @@ export default function timeBackContent(site) {
       },
 
       ctaHeading: 'You built your business for a reason.',
-      ctaBody: 'If it is taking more of your time than you want to give, you do not have to work out the next step alone. A 20-minute conversation with Josh or Matt is a good place to start: what is pulling on your time, and where more freedom could start.',
+      ctaBody: 'If it is taking more of your time than you want to give, you don’t have to work out the next step alone. A 20-minute conversation with Josh or Matt is a good place to start: what is pulling on your time, and where more freedom could start.',
       ctaButton: 'Talk about getting your time back',
       ctaFramework: 'Our Time-Rich Company framework is built around this question.',
       emailButton: 'Email us with my result',

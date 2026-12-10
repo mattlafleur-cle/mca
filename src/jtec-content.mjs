@@ -21,14 +21,14 @@ export default function jtecContent(site) {
     recap: [
       { name: 'What a good team actually looks like', body: 'Not more people. The right people, clear on what they own, trusted to finish it.' },
       { name: 'The right people in the right seats', body: 'Each role has a job to do, and each person does their best work in a few kinds of work. Match them.' },
-      { name: 'Give work away for good', body: 'Hand off the whole job, with a clear owner and a clear finish line, so it does not come back to you.' },
+      { name: 'Give work away for good', body: 'Hand off the whole job, with a clear owner and a clear finish line, so it doesn’t come back to you.' },
       { name: 'Move one obstacle', body: 'Name what is standing between your team in the field and the work, then take one step to start moving it.' },
     ],
     stepHeading: 'Your one step this week',
     step: [
-      'Write down one task you are still doing that someone on your team should own.',
+      'Write down one task you’re still doing that someone on your team should own.',
       'Name who should own it, and what done looks like.',
-      'Hand it off, all of it, and agree on when you will check in.',
+      'Hand it off, all of it, and agree on when you’ll check in.',
     ],
 
     typesEyebrow: 'The tool behind the right seats',
@@ -64,7 +64,7 @@ export default function jtecContent(site) {
     bannerLink: 'Email Josh to claim it',
     offerEyebrow: 'J-TEC attendee offer',
     offerHeading: 'Take the assessment at a discount.',
-    offerBody: 'Want to know your own two working geniuses, or your whole team\u2019s? Contact us directly and mention J-TEC to take The 6 Types of Working Genius assessment at a discounted fee. We will set it up and walk you through your results.',
+    offerBody: 'Want to know your own two working geniuses, or your whole team\u2019s? Contact us directly and mention J-TEC to take The 6 Types of Working Genius assessment at a discounted fee. We’ll set it up and walk you through your results.',
     offerButton: 'Email Josh for the discount',
     stepHelp: 'Not sure which task to hand off first? Josh can help you pick it.',
     whyCta: 'See where your team stands',
@@ -79,7 +79,7 @@ export default function jtecContent(site) {
 
     closingHeading: 'Bring this back to your team.',
     closingEmail: 'Email Josh',
-    closingBody: 'Book a short conversation about your team, your roles, and where the work gets stuck. You will leave with a practical next step.',
+    closingBody: 'Book a short conversation about your team, your roles, and where the work gets stuck. You’ll leave with a practical next step.',
     trademark: 'The 6 Types of Working Genius is a model created by Patrick Lencioni and The Table Group. Working Genius is a trademark of The Table Group. EOS is a registered trademark of EOS Worldwide.',
   };
 }

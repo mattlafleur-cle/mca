@@ -1509,3 +1509,18 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 .wg-price-table th[scope="row"] { text-align: left; font-weight: 700; }
 .wg-links { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .wg-links .text-link, .guide-cta .genius-more .text-link { display: inline-block; padding-block: 0.7rem; }
+
+/* Home: proof strip and three people with photos (2026-12-10). */
+.home-proof .section-head { margin-bottom: clamp(1rem, 0.75rem + 1vw, 1.5rem); }
+.home-proof-quote { margin: clamp(1.5rem, 1rem + 1.5vw, 2.25rem) 0 0; max-width: 48rem; }
+.home-proof-quote blockquote { margin: 0; }
+.home-proof-quote p { font-style: italic; font-size: var(--step-1); line-height: 1.5; color: var(--on-dark); }
+.home-proof-quote figcaption { margin-top: 0.6rem; color: var(--on-dark-muted); font-size: var(--step--1); }
+.people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.people .person .portrait { width: 6rem; height: 6rem; }
+@media (max-width: 60rem) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 44rem) { .people { grid-template-columns: minmax(0, 1fr); } }
+.section-head-row > .text-link, .pillar > .text-link, .integrated-copy > .text-link, .event-callout > .text-link { display: inline-flex; align-items: center; min-height: 44px; align-self: start; justify-self: start; }
+.home-proof .cs-stats li { align-content: start; }
+.home-proof .cs-stats strong { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem); white-space: nowrap; }
+.people .person { align-content: start; }

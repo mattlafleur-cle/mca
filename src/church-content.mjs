@@ -25,9 +25,9 @@ export default function churchContent(site) {
     situationsIntro: 'If any of these sound familiar, a conversation is a good place to start.',
     situations: [
       'The pastor is carrying the vision, the staff, and the finances with too little support.',
-      'Giving is changing, and you are not sure what it means for next year’s budget.',
+      'Giving is changing, and you aren’t sure what it means for next year’s budget.',
       'Your board, elders, or finance team want reports they can understand and trust.',
-      'You are weighing a building project, a new staff hire, a new campus, or a capital campaign.',
+      'You’re weighing a building project, a new staff hire, a new campus, or a capital campaign.',
       'A pastoral transition or succession is on the horizon.',
       'Staff culture or team health needs attention before it affects the ministry.',
     ],
@@ -73,7 +73,7 @@ export default function churchContent(site) {
           'Reserve, debt, and spending policies the whole board understands',
           'Preparing the board for major decisions and difficult seasons',
         ],
-        note: 'Tax preparation and attest services (audits, reviews, and compilations) are not part of these services.',
+        note: 'Tax preparation and attest services (audits, reviews, and compilations) aren’t part of these services.',
       },
       {
         lane: 'Josh and Matt together',
@@ -94,7 +94,7 @@ export default function churchContent(site) {
       { title: 'Ministry first', body: 'The numbers serve the mission, never the other way around.' },
       { title: 'Faithful stewardship', body: 'Every dollar given to your church is an act of worship. We help you handle it with care and transparency.' },
       { title: 'Honest counsel', body: 'We tell you what we see, with grace, and help you decide what to do about it.' },
-      { title: 'Shared faith', body: 'We are believers ourselves. We respect your theology, your polity, and the way your church makes decisions.' },
+      { title: 'Shared faith', body: 'We’re believers ourselves. We respect your theology, your polity, and the way your church makes decisions.' },
     ],
     stewardshipVerse: {
       text: 'Moreover, it is required of stewards that they be found faithful.',
@@ -118,7 +118,7 @@ export default function churchContent(site) {
     faq: [
       {
         q: 'Do you work with churches of every denomination?',
-        a: 'We are glad to serve Christian churches and ministries across traditions. We respect your theology, your polity, and your governance structure, and we work within them.',
+        a: 'We’re glad to serve Christian churches and ministries across traditions. We respect your theology, your polity, and your governance structure, and we work within them.',
       },
       {
         q: 'What size of church is a good fit?',
@@ -126,7 +126,7 @@ export default function churchContent(site) {
       },
       {
         q: 'Do you prepare taxes or perform audits?',
-        a: `No. ${name} is not a registered CPA firm and does not provide tax preparation or attest services such as audits, reviews, or compilations. We can help you prepare for an audit and work alongside your audit firm.`,
+        a: `No. ${name} isn’t a registered CPA firm and doesn’t provide tax preparation or attest services such as audits, reviews, or compilations. We can help you prepare for an audit and work alongside your audit firm.`,
       },
       {
         q: 'Will you keep our church’s matters confidential?',
@@ -138,9 +138,9 @@ export default function churchContent(site) {
       },
     ],
 
-    closingHeading: 'You do not have to carry it alone.',
+    closingHeading: 'You don’t have to carry it alone.',
     closingBody:
-      'Tell us about your church and what is weighing on you. We will start with a conversation, with no obligation.',
+      'Tell us about your church and what is weighing on you. We’ll start with a conversation, with no obligation.',
     closingVerse: {
       text: 'Bear one another’s burdens, and so fulfill the law of Christ.',
       ref: 'Galatians 6:2',

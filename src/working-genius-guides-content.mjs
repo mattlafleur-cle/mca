@@ -49,14 +49,14 @@ export default function workingGeniusGuides(site) {
       ],
       missing: [
         'The business keeps doing what it has always done, even after it stops working',
-        'Problems are discovered late, when they are already expensive',
+        'Problems are discovered late, when they’re already expensive',
         'The owner becomes the only person who steps back and questions the direction',
       ],
-      frustration: 'For someone whose frustration is Wonder, open-ended speculation can feel like wasted time. They want to know the question and get moving. That is not a flaw; it simply means wondering time should be focused, with a clear end, when they are in the room.',
+      frustration: 'For someone whose frustration is Wonder, open-ended speculation can feel like wasted time. They want to know the question and get moving. That isn’t a flaw; it simply means wondering time should be focused, with a clear end, when they’re in the room.',
       owners: [
         'Protect a little unhurried time each month for you and your leaders to ask what could be better.',
         'If your team has no one with Wonder, make it a habit: open planning meetings with one question about what is changing for your customers.',
-        'Value the person who asks the inconvenient question. They are often doing the work the business needs first.',
+        'Value the person who asks the inconvenient question. They’re often doing the work the business needs first.',
       ],
       faq: [
         { q: 'Is Wonder just daydreaming?', a: 'No. Wonder is the productive work of noticing and questioning. Without it, a team solves the problems in front of it but misses the ones that matter most.' },
@@ -81,13 +81,13 @@ export default function workingGeniusGuides(site) {
       ],
       frustration: 'For someone whose frustration is Invention, being asked for brand-new ideas on demand can be draining. They do better reacting to an idea than producing one, and that is valuable too, especially for refining what others create.',
       owners: [
-        'Notice whether you are the only source of new ideas in the business. If you are, that is a dependency worth addressing.',
+        'Notice whether you’re the only source of new ideas in the business. If you are, that is a dependency worth addressing.',
         'Give inventive people a clear problem and room to explore, then bring in judgment before anything moves forward.',
-        'Separate idea time from decision time, so new ideas are not judged before they are fully formed.',
+        'Separate idea time from decision time, so new ideas aren’t judged before they’re fully formed.',
       ],
       faq: [
         { q: 'Is Invention the same as being creative?', a: 'Close, but more specific. Invention is the energy for producing original solutions to a defined problem. Plenty of creative people get their energy elsewhere, such as from refining or supporting ideas.' },
-        { q: 'Should every team have someone with Invention?', a: 'A team does not need every genius in one person, but it needs access to each one. If no one has Invention, the team can borrow it through planning sessions, outside help, or deliberate brainstorming habits.' },
+        { q: 'Should every team have someone with Invention?', a: 'A team doesn’t need every genius in one person, but it needs access to each one. If no one has Invention, the team can borrow it through planning sessions, outside help, or deliberate brainstorming habits.' },
       ],
     }),
     'wg-discernment': type({
@@ -108,7 +108,7 @@ export default function workingGeniusGuides(site) {
       ],
       frustration: 'For someone whose frustration is Discernment, being asked to judge ideas without data or a clear standard can feel uncomfortable. They often prefer clear criteria, and they help a team most when those criteria exist.',
       owners: [
-        'If every decision comes back to you, ask whether you are the only person with Discernment, or the only one trusted to use it.',
+        'If every decision comes back to you, ask whether you’re the only person with Discernment, or the only one trusted to use it.',
         'Name the people on your team with good judgment and bring them into decisions earlier.',
         'Pair Discernment with numbers: an instinct about a job, product, or customer is worth checking against margins and cash.',
       ],
@@ -135,9 +135,9 @@ export default function workingGeniusGuides(site) {
       ],
       frustration: 'For someone whose frustration is Galvanizing, being expected to rally and persuade others can be exhausting. They often prefer to contribute once a direction is set, which is exactly when a team needs them.',
       owners: [
-        'If you are the only one who can get people moving, identify who else has Galvanizing and give them the launch of the next initiative.',
+        'If you’re the only one who can get people moving, identify who else has Galvanizing and give them the launch of the next initiative.',
         'Pair galvanizers with tenacious finishers, so energy at the start carries through to the end.',
-        'Do not mistake Galvanizing for follow-through. A great start still needs people who finish.',
+        'Don’t mistake Galvanizing for follow-through. A great start still needs people who finish.',
       ],
       faq: [
         { q: 'Is Galvanizing the same as being a good leader?', a: 'Not exactly. Many good leaders galvanize, but leaders also need judgment, support, and follow-through. Galvanizing is specifically the energy for getting people moving.' },
@@ -157,7 +157,7 @@ export default function workingGeniusGuides(site) {
       ],
       missing: [
         'Initiatives launch, then stall for lack of hands and support',
-        'People feel they are carrying the work alone',
+        'People feel they’re carrying the work alone',
         'Customers and teammates wait longer than they should for help',
       ],
       frustration: 'For someone whose frustration is Enablement, being constantly on call to help others can wear them down. They usually do their best work with clear ownership of a defined piece, not open-ended support.',
@@ -177,7 +177,7 @@ export default function workingGeniusGuides(site) {
       lead: 'Tenacity finishes the job: pushing work to completion and making sure it meets the standard it should.',
       answer: 'Tenacity is one of The 6 Types of Working Genius. People with the Tenacity genius are energized by pushing projects and tasks through to completion and seeing the impact of finished work. It sits at the end of the Implementation stage, where the last details decide whether the work actually pays off.',
       looksLike: [
-        'Tracking loose ends until they are closed',
+        'Tracking loose ends until they’re closed',
         'Holding a high standard for finished work',
         'Getting satisfaction from checking things off',
         'Being the person who makes sure the plan actually happens',

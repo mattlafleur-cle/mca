@@ -55,16 +55,16 @@ export default function guidesContent(site) {
         {
           heading: 'Signs you need a business coach',
           list: [
-            'Most decisions still come back to you, and you are the bottleneck',
-            'You are not sure what the next stage of the business should look like',
-            'You have a leadership team on paper, but they do not yet lead',
+            'Most decisions still come back to you, and you’re the bottleneck',
+            'You aren’t sure what the next stage of the business should look like',
+            'You have a leadership team on paper, but they don’t yet lead',
             'You want a sounding board who has owned and run a business',
           ],
         },
         {
           heading: 'Signs EOS may fit',
           list: [
-            'Your leaders do not agree on where the business is going',
+            'Your leaders don’t agree on where the business is going',
             'Priorities change every week, and big projects stall',
             'Meetings feel like updates rather than places where problems get solved',
             'You want a complete, proven operating system rather than building your own',
@@ -75,23 +75,23 @@ export default function guidesContent(site) {
           heading: 'Signs you need a fractional CFO',
           list: [
             'You get financial statements late, or not at all',
-            'You are profitable on paper but often short on cash',
-            'You are not sure which customers, services, or jobs make money',
-            'A bank, buyer, or partner is asking for numbers you cannot produce quickly',
+            'You’re profitable on paper but often short on cash',
+            'You aren’t sure which customers, services, or jobs make money',
+            'A bank, buyer, or partner is asking for numbers you can’t produce quickly',
           ],
         },
         {
           heading: 'When you need more than one',
           paras: [
-            'Most growing businesses eventually need all three, but rarely at once. A useful rule: fix the thing that makes every other decision harder. Unreliable numbers make every decision harder, so they often come first. A team that is not aligned makes good numbers useless, so EOS or coaching often comes next.',
+            'Most growing businesses eventually need all three, but rarely at once. A useful rule: fix the thing that makes every other decision harder. Unreliable numbers make every decision harder, so they often come first. A team that isn’t aligned makes good numbers useless, so EOS or coaching often comes next.',
             `At ${name}, the three sit in one place: Josh coaches owners and implements EOS, and Matt, a CPA, serves as a fractional CFO. That means one conversation can point you to the right first step instead of three separate sales calls.`,
           ],
         },
       ],
       faq: [
         { q: 'Is a business coach the same as an EOS Implementer?', a: 'No. A business coach can use many approaches and focuses on the owner and leaders. An EOS Implementer teaches one specific system, the Entrepreneurial Operating System, to a leadership team. Some people, like Josh Muller, do both.' },
-        { q: 'What does a fractional CFO do that a bookkeeper does not?', a: 'A bookkeeper records transactions and keeps the books current. A fractional CFO uses those books to answer business questions: where profit comes from, how much cash you will need, what to charge, and whether a hire or investment makes sense.' },
-        { q: 'Which should I hire first?', a: 'Start with whatever makes every other decision harder. For many owners, that is unreliable numbers. For others, it is a leadership team that is not on the same page. A short conversation usually makes the answer clear.' },
+        { q: 'What does a fractional CFO do that a bookkeeper doesn’t?', a: 'A bookkeeper records transactions and keeps the books current. A fractional CFO uses those books to answer business questions: where profit comes from, how much cash you’ll need, what to charge, and whether a hire or investment makes sense.' },
+        { q: 'Which should I hire first?', a: 'Start with whatever makes every other decision harder. For many owners, that is unreliable numbers. For others, it is a leadership team that isn’t on the same page. A short conversation usually makes the answer clear.' },
       ],
       related: [
         { key: 'coaching', text: 'Business coaching' },
@@ -105,7 +105,7 @@ export default function guidesContent(site) {
       title: `How to Stop Being the Bottleneck in Your Business | ${name}`,
       description: 'Why owners become the bottleneck, how to tell which decisions and tasks to hand off first, and a simple four-week plan to get out of the middle of everything.',
       headline: 'How to stop being the bottleneck in your business',
-      lead: 'If the business slows down whenever you step away, you are the bottleneck. It is common, it is not a character flaw, and it can change.',
+      lead: 'If the business slows down whenever you step away, you’re the bottleneck. It is common, it isn’t a character flaw, and it can change.',
       answer: 'Owners become the bottleneck when decisions, relationships, and know-how live with them instead of with the team. To stop, find out where your time actually goes, hand off decisions and not just tasks, give each handoff a clear owner and clear limits, and write down the know-how that only lives in your head. Most owners can see real change within a few months if they work on it every week.',
       reviewedBy: ['josh'],
       sections: [
@@ -117,11 +117,11 @@ export default function guidesContent(site) {
           ],
         },
         {
-          heading: 'Four signs you are the bottleneck',
+          heading: 'Four signs you’re the bottleneck',
           list: [
             'Work waits for your answer, your signature, or your review',
             'Your team brings you problems instead of recommendations',
-            'You cannot take a real week off without the business pulling you back',
+            'You can’t take a real week off without the business pulling you back',
             'You spend most of your day on work someone else could do',
           ],
         },
@@ -145,7 +145,7 @@ export default function guidesContent(site) {
       ],
       faq: [
         { q: 'How do I know which tasks to delegate first?', a: 'Start with work that comes up often, follows a pattern, and that someone else could do at about 80 percent of your standard. Save the rare, high-stakes decisions for later.' },
-        { q: 'What if my team is not ready to take on more?', a: 'Often the team is more ready than the owner thinks; they have simply never been given clear ownership. Where there are real gaps, the answer may be training, a better fit between people and roles, or a new hire.' },
+        { q: 'What if my team isn’t ready to take on more?', a: 'Often the team is more ready than the owner thinks; they have simply never been given clear ownership. Where there are real gaps, the answer may be training, a better fit between people and roles, or a new hire.' },
         { q: 'How long does it take to stop being the bottleneck?', a: 'Most owners see a difference within a few months of steady work. Getting fully out of the middle of the business usually takes longer, because roles, systems, and habits all have to change.' },
       ],
       related: [

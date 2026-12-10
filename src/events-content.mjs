@@ -57,7 +57,7 @@ export default function eventsContent(site) {
       dock: 'Dec 15 · $99',
       photo: { src: 'photos/events/commons-session.jpg', webp: 'photos/events/commons-session.webp', small: 'photos/events/commons-session-small.webp', width: 1600, height: 1200, alt: 'Josh Muller presenting to a room of business owners and leaders at The Business Commons of Cuyahoga Falls', caption: 'Josh Muller presenting at The Business Commons of Cuyahoga Falls, where the workshop will be held.' },
 
-      learnHeading: 'What you will take away',
+      learnHeading: 'What you’ll take away',
       learn: [
         { icon: 'compass', name: 'Your two geniuses', line: 'The kinds of work that give you energy, and the ones that drain you.' },
         { icon: 'people', name: 'A language for your team', line: 'Six simple words for how work moves from idea to done.' },
@@ -73,7 +73,7 @@ export default function eventsContent(site) {
         { title: 'Interactive learning', line: 'The 6 Types of Working Genius, hands on.' },
         { title: 'Your results and your team', line: 'What your results mean, and how to apply them with your people.' },
       ],
-      assessmentNote: 'Your assessment is included. We encourage you to take it before the session and bring your results, though it is not required.',
+      assessmentNote: 'Your assessment is included. We encourage you to take it before the session and bring your results, though it isn’t required.',
 
       leadsHeading: 'Your facilitators',
       leads: [
@@ -96,7 +96,7 @@ export default function eventsContent(site) {
       registerUrl: 'https://buildowners.regfox.com/working-genius-event',
       registerLine: 'Seats are limited, and registration closes December 11. Registration opens in a new tab.',
       embedHtml: '',
-      registerFallback: 'Online registration will appear here shortly. Seats are limited, so to hold yours now, email us and we will confirm it.',
+      registerFallback: 'Online registration will appear here shortly. Seats are limited, so to hold yours now, email us and we’ll confirm it.',
       registerSubject: 'Working Genius Workshop, December 15',
       calendar: { file: 'events/working-genius-workshop-2026-12-15.ics', text: 'Apple or Outlook' },
       google: gcal({ text: 'Working Genius Workshop (Maple Creek Advisors)', start: '20261215T090000', end: '20261215T120000', details: 'The 6 Types of Working Genius workshop. Details: https://maplecreekadvisors.com/working-genius-workshop/' }),
@@ -130,7 +130,7 @@ export default function eventsContent(site) {
       festiveLogo: true,
       // Invitation to BUILD under the event facts (Matt, 2026-11-28: use the party to invite new owners in).
       buildInvite: {
-        lead: 'New to BUILD? You are invited.',
+        lead: 'New to BUILD? You’re invited.',
         body: 'BUILD is where business owners come so they never build alone, with breakfasts, lunches, happy hours, and workshops across Northeast Ohio. This party is the easiest way to meet the community, so bring a fellow owner with you.',
         linkText: 'Find a BUILD gathering near you',
       },
@@ -155,7 +155,7 @@ export default function eventsContent(site) {
       who: `Our clients, partners, and the people and companies we work with. Friends of ${name} and BUILD are welcome too.`,
 
       sponsorHeading: 'Featured sponsors',
-      sponsorLine: 'We are inviting one or two businesses to be featured sponsors of the evening. Interested? Let us know.',
+      sponsorLine: 'We’re inviting one or two businesses to be featured sponsors of the evening. Interested? Let us know.',
       sponsorButton: 'Ask about sponsoring',
       sponsorSubject: 'Holiday Party sponsorship',
 

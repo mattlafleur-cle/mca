@@ -13,7 +13,7 @@ export default function assessmentContent(site) {
   return {
     assessment: {
       title: `Owner Freedom Assessment: A 10-Minute Check | ${name}`,
-      description: 'Rate 25 statements about your business and your life, and see where you stand on six areas that decide how free you are as an owner.',
+      description: 'Rate 25 statements about your business and your life, and see where you stand on six areas that decide how free you’re as an owner.',
       serviceType: 'Owner Freedom Assessment for business owners',
       // Dated automatically from content changes (src/page-dates.json); shown in search data only.
       dated: true,
@@ -21,7 +21,7 @@ export default function assessmentContent(site) {
       eyebrow: 'The Owner Freedom Assessment',
       headline: 'Does your business give you the life you want?',
       lead: 'Twenty-five statements, about ten minutes. Rate how true each one is today, and see where you stand on the six areas that decide how much freedom a business gives its owner: you, your team, your rhythm, your numbers, your value, and your life.',
-      privacy: 'Your answers stay in this browser tab. We do not save, send, or track them.',
+      privacy: 'Your answers stay in this browser tab. We don’t save, send, or track them.',
 
       howHeading: 'How it works',
       how: [
@@ -49,7 +49,7 @@ export default function assessmentContent(site) {
           statements: [
             'I could take two weeks fully off, phone included, and the business would run normally.',
             'Most day-to-day decisions get made without coming to me.',
-            'Our most important customer relationships do not depend on me personally.',
+            'Our most important customer relationships don’t depend on me personally.',
             'Most of my week goes to work that only I can do.',
           ],
           low: 'Much of the business still runs through you. That limits your time, and it limits what the business is worth to anyone else.',
@@ -87,7 +87,7 @@ export default function assessmentContent(site) {
             'Each leader watches a few numbers every week that show whether things are on track.',
           ],
           low: 'Without a shared plan and a steady meeting rhythm, decisions drift back to the owner and the same problems keep coming back.',
-          mid: 'You have parts of a rhythm in place, but the plan, the priorities, or the meetings are not yet working together.',
+          mid: 'You have parts of a rhythm in place, but the plan, the priorities, or the meetings aren’t yet working together.',
           high: 'Your team shares a direction and a steady rhythm. That is what lets a business grow without more chaos.',
           step: 'Ask each leader to write down the three most important things for the business this quarter, without comparing notes. Then compare the lists together.',
           link: { key: 'growBusiness', text: 'Read about running on a clear operating system' },
@@ -100,7 +100,7 @@ export default function assessmentContent(site) {
           statements: [
             'I get accurate financial statements within a few weeks of each month’s end.',
             'I know which products, services, or customers make us the most profit.',
-            'I can see what cash we will need at least three months ahead.',
+            'I can see what cash we’ll need at least three months ahead.',
             'I pay myself a fair salary, and the business still earns a healthy profit.',
           ],
           low: 'Without timely, trusted numbers, every decision is harder and cash surprises are more likely. This is often the quickest area to fix.',
@@ -164,10 +164,10 @@ export default function assessmentContent(site) {
       prioritiesIntro: 'Your two lowest-scoring areas, with one step you can take this week.',
       strengthLabel: 'Your strongest area',
       leadLabel: 'Who leads this work at Maple Creek',
-      disclaimer: 'This is a self-assessment based only on your answers. It is not a valuation, a financial review, or a diagnosis, and it does not predict results.',
+      disclaimer: 'This is a self-assessment based only on your answers. It isn’t a valuation, a financial review, or a diagnosis, and it doesn’t predict results.',
 
       ctaHeading: 'Want to talk through your results?',
-      ctaBody: 'A 20-minute conversation with Josh or Matt is a good place to start. Bring your two lowest areas, and we will help you see what to do first, whether or not we ever work together.',
+      ctaBody: 'A 20-minute conversation with Josh or Matt is a good place to start. Bring your two lowest areas, and we’ll help you see what to do first, whether or not we ever work together.',
       ctaButton: 'Talk through my results',
       roadmapNote: 'For owners who want to go deeper, ask us about a full plan: your goals, your team, and three years of your numbers, turned into a one-page plan for the next 12 months.',
       emailButton: 'Email us my results',

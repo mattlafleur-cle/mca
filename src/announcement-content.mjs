@@ -38,7 +38,7 @@ export default function announcementContent(site) {
     clients: [
       'You keep working with the same people.',
       'You can reach us the same way you do today.',
-      'If anything about billing, contact details, or how we work together changes, we will tell you directly before it happens.',
+      'If anything about billing, contact details, or how we work together changes, we’ll tell you directly before it happens.',
     ],
     clientsLinkText: 'See what is new for clients in 2027',
 
@@ -49,7 +49,7 @@ export default function announcementContent(site) {
       },
       {
         q: `Is ${name} a CPA firm?`,
-        a: `No. ${name} is not a registered CPA firm and does not provide attest services such as audits, reviews, or compilations.`,
+        a: `No. ${name} isn’t a registered CPA firm and doesn’t provide attest services such as audits, reviews, or compilations.`,
       },
       {
         q: 'What happens to BUILD?',

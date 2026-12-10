@@ -12,7 +12,7 @@ export default function profitContent(site) {
       eyebrow: 'The Profit Levers Calculator',
       headline: 'What could a small improvement do for your bottom line?',
       lead: 'Small changes can make a meaningful difference. Start with a rough snapshot of your year, then explore what a change in pricing, direct costs, or overhead might mean for your estimated operating profit. It takes about two minutes, and rough estimates are fine.',
-      privacy: 'Your numbers stay in this browser tab. We do not save, send, or track them.',
+      privacy: 'Your numbers stay in this browser tab. We don’t save, send, or track them.',
 
       snapshotHeading: 'Start with a snapshot of your year',
       snapshotIntro: 'Use your most recent 12 months, or your best estimate. Whole dollars are fine.',
@@ -26,14 +26,14 @@ export default function profitContent(site) {
         'Direct costs: materials, subcontractors, and production or field labor directly tied to delivering the work.',
         'Overhead: administrative payroll, rent, insurance, software, utilities, marketing, and other operating expenses.',
         'Count each cost only once. The same person’s wages belong in direct costs or overhead, not both.',
-        'Include any owner wages or compensation already recorded as an expense. Do not add owner draws or distributions as an expense.',
-        'Leave out income taxes, loan principal, and large equipment or property purchases. They are not operating expenses.',
+        'Include any owner wages or compensation already recorded as an expense. Don’t add owner draws or distributions as an expense.',
+        'Leave out income taxes, loan principal, and large equipment or property purchases. They aren’t operating expenses.',
         'Every business and accountant classifies costs a little differently. A reasonable, consistent split is all you need here.',
       ],
       limitsNote: 'Each amount can be up to $1 billion. Cents are rounded to whole dollars.',
-      zeroRevenue: 'Enter annual revenue above $0 to explore. A price change needs revenue to apply to, and a margin cannot be calculated without it.',
+      zeroRevenue: 'Enter annual revenue above $0 to explore. A price change needs revenue to apply to, and a margin can’t be calculated without it.',
 
-      startHeading: 'Where you are starting',
+      startHeading: 'Where you’re starting',
       startProfitLabel: 'Estimated operating profit',
       startLossLabel: 'Estimated operating loss',
 
@@ -80,8 +80,8 @@ export default function profitContent(site) {
       splitLoss: 'Operating loss (costs above revenue)',
       assumptionsSummary: 'How this is calculated',
       assumptions: [
-        'Estimated operating profit is revenue minus direct costs minus overhead. It is not net income, cash flow, take-home pay, or business value.',
-        'It does not separately account for interest, income taxes, owner distributions, loan payments, or equipment purchases, unless you included them in your expenses. Whether depreciation is included depends on what you entered.',
+        'Estimated operating profit is revenue minus direct costs minus overhead. It isn’t net income, cash flow, take-home pay, or business value.',
+        'It doesn’t separately account for interest, income taxes, owner distributions, loan payments, or equipment purchases, unless you included them in your expenses. Whether depreciation is included depends on what you entered.',
         'A price change changes revenue by that percentage. Sales volume, sales mix, and direct costs stay the same.',
         'Cost changes apply to the dollar amounts you entered. Each change is figured from its own starting number, so the three contributions add up to the total change.',
         'Figures are rounded to whole dollars for display. Margins are rounded to one decimal place.',
@@ -90,7 +90,7 @@ export default function profitContent(site) {
       reality: [
         'A price change can affect how much customers buy, which customers stay, and your sales mix.',
         'Cost reductions can affect capacity, quality, service, your team, or growth. Not every cut is achievable or wise.',
-        'Profit is not the same as cash in the bank. Timing of payments, debt, and investment all play a part.',
+        'Profit isn’t the same as cash in the bank. Timing of payments, debt, and investment all play a part.',
       ],
 
       reflectHeading: 'Questions worth asking',

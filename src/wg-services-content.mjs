@@ -81,7 +81,7 @@ export default function wgServicesContent(site) {
       faq: [
         { q: 'How much does a Working Genius keynote cost?', a: 'Fees depend on the event host, location, venue, group size, format, and follow-up. Travel is quoted at cost, up front. We agree on scope and fees before anything is scheduled.' },
         { q: 'Can attendees take the Working Genius assessment before the keynote?', a: 'Yes. We set up the assessment for attendees before the event and give them a private page with their results, so the session is about them, not theory.' },
-        { q: 'Do you speak outside Ohio?', a: 'Yes. We are based in Northeast Ohio and speak in person across the United States and internationally, including the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida.' },
+        { q: 'Do you speak outside Ohio?', a: 'Yes. We’re based in Northeast Ohio and speak in person across the United States and internationally, including the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida.' },
         { q: 'Can the keynote be virtual?', a: 'Yes. We deliver the same interactive session live online for virtual and hybrid events.' },
         { q: 'Who are the speakers?', a: 'Greg Snyder, a Certified Working Genius Facilitator; Matt LaFleur, a CPA and fractional CFO; and Josh Muller, a business coach and EOS Implementer. We match the speakers to your audience.' },
         { q: 'Do you offer a free session for chambers and business groups?', a: 'Yes. We offer free Working Genius lunch-and-learns for chambers of commerce, BNI chapters, business associations, and peer groups.' },
@@ -258,7 +258,7 @@ export default function wgServicesContent(site) {
       leads: ['greg', 'matt', 'josh'],
       faq: [
         { q: 'How long is a Working Genius team workshop?', a: 'We design the length around your goals, from a short introduction to a full-day session for a leadership team, in person or live online. We agree on the format on a short planning call.' },
-        { q: 'How many people can attend?', a: 'Workshops work for small teams and larger groups. Tell us your headcount and we will recommend a format. For very large audiences, a keynote may fit better.' },
+        { q: 'How many people can attend?', a: 'Workshops work for small teams and larger groups. Tell us your headcount and we’ll recommend a format. For very large audiences, a keynote may fit better.' },
         { q: 'Does everyone need to take the assessment first?', a: 'Yes. Each person takes the official assessment beforehand, so the session is spent on your team’s real results.' },
         { q: 'What if our team is in different locations?', a: 'We run the same workshop live online, or a hybrid session with some people in the room.' },
         { q: 'How much does it cost?', a: 'It depends on group size, length, format, and travel. We quote a fixed price up front after a 20-minute call.' },
@@ -303,7 +303,7 @@ export default function wgServicesContent(site) {
           cards: [
             { name: 'A certified firm', body: 'Maple Creek Advisors is Working Genius certified, with Greg Snyder, a Certified Working Genius Facilitator.' },
             { name: 'Coaching, not just a report', body: 'Josh Muller built and sold his own company and coaches owners. Matt LaFleur, a CPA and fractional CFO, ties changes to your numbers.' },
-            { name: 'Virtual, any time zone', body: 'Sessions by video wherever you are, or in person when we are already with your team.' },
+            { name: 'Virtual, any time zone', body: 'Sessions by video wherever you are, or in person when we’re already with your team.' },
           ],
         },
         {
@@ -321,7 +321,7 @@ export default function wgServicesContent(site) {
       faq: [
         { q: 'What is a Working Genius coach?', a: 'A Working Genius coach helps you apply your assessment results to your real work: what to keep, what to hand off, and how to lead around your frustrations. Maple Creek Advisors is Working Genius certified, and our team includes a Certified Working Genius Facilitator.' },
         { q: 'Do I need to take the assessment first?', a: 'Yes. Take the official assessment before your session so we can work from your actual results. It takes a few minutes online.' },
-        { q: 'Is coaching virtual?', a: 'Yes. Sessions run by video in any time zone, or in person when we are already with your team.' },
+        { q: 'Is coaching virtual?', a: 'Yes. Sessions run by video in any time zone, or in person when we’re already with your team.' },
         { q: 'How is coaching different from a team workshop?', a: 'Coaching is private and focused on one leader’s role and calendar. A team workshop maps the whole team and changes how work moves between people.' },
         { q: 'Can my team join later?', a: 'Yes. Many leaders start with a debrief and then bring Working Genius to their team in a workshop or retreat session.' },
       ],

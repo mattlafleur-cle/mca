@@ -99,7 +99,7 @@ export default {
     fullName: 'Business United in Leadership Development',
     gatherings: [
       { format: 'Breakfast', detail: 'Monthly, first thing. The mastermind feel, opened up to more people.', places: 'Akron and Independence. Starting in 2027: Avon or Westlake, and Medina.' },
-      { format: 'Lunch', detail: 'A midday table for owners who cannot do mornings.', places: 'Akron. Starting in 2027: Parma.' },
+      { format: 'Lunch', detail: 'A midday table for owners who can’t do mornings.', places: 'Akron. Starting in 2027: Parma.' },
       { format: 'Happy hour', detail: 'Relaxed networking with other owners.', places: 'Akron and Norton / Cuyahoga Falls' },
       { format: 'Workshop', detail: 'Quarterly, built around one specific need, with a speaker and lunch.', places: '' },
       { format: 'Mastermind Club', detail: 'Five to eight owners, monthly, in depth. Members join one at a time.', places: '' },

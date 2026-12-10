@@ -12,11 +12,11 @@ export default function clientsContent(site) {
     description: `Announcements, changes, and new benefits for current ${name} clients in 2027.`,
     eyebrow: 'For current clients',
     headline: 'What is changing in 2027, and what it means for you.',
-    lead: 'This page collects the announcements, changes, and new client benefits we are making for 2027, so you have one place to read them and come back to them.',
+    lead: 'This page collects the announcements, changes, and new client benefits we’re making for 2027, so you have one place to read them and come back to them.',
     // Shown under the hero, e.g. 'October 12, 2026'. Leave empty to hide.
     updated: 'October 12, 2026',
     announcementLinkText: 'Read the announcement: Maple Creek Coaching and Forest City CPA have joined forces',
-    pendingNote: 'We are finalizing the details and will post them here. If you have a question in the meantime, schedule a time to talk or email us.',
+    pendingNote: 'We’re finalizing the details and will post them here. If you have a question in the meantime, schedule a time to talk or email us.',
 
     // Main announcements. Each: { title, date (optional), body: ['paragraph', ...], items (optional list) }
     announcementsHeading: 'Announcements',
@@ -33,7 +33,7 @@ export default function clientsContent(site) {
     ],
 
     // What stays the same. Plain list of strings.
-    unchangedHeading: 'What is not changing',
+    unchangedHeading: 'What isn’t changing',
     unchanged: [],
 
     // Key dates. Each: { date, body }
@@ -55,6 +55,6 @@ export default function clientsContent(site) {
     faq: [],
 
     closingHeading: 'Questions about any of this?',
-    closingBody: 'We would rather talk it through than have you guess. Schedule a time, or email us and we will get back to you.',
+    closingBody: 'We would rather talk it through than have you guess. Schedule a time, or email us and we’ll get back to you.',
   };
 }

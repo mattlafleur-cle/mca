@@ -28,14 +28,14 @@ export default function workingGeniusContent(site) {
 
       whereHeading: 'Where we work',
       whereLink: { key: 'caseStudies', text: 'Read our case studies' },
-      where: 'We are based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; a workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company, with No Alumni; a two-day leadership team retreat in Aruba for a growth-stage, world-class concierge medical care company; team workshops in Ohio; and live virtual sessions.',
+      where: 'We’re based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; a workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company, with No Alumni; a two-day leadership team retreat in Aruba for a growth-stage, world-class concierge medical care company; team workshops in Ohio; and live virtual sessions.',
       button: 'Bring Working Genius to your team',
       typesLink: 'See the six types',
 
       whatHeading: 'What is Working Genius?',
       what: [
         'The 6 Types of Working Genius is a model created by Patrick Lencioni and The Table Group. It shows that all work moves through six stages, and that each person is naturally energized by some of them and drained by others.',
-        'A short assessment shows each person their two working geniuses (the work that gives them energy and joy), their two working competencies, and their two working frustrations. It is not a personality test. It is about how work gets done, and where each person fits.',
+        'A short assessment shows each person their two working geniuses (the work that gives them energy and joy), their two working competencies, and their two working frustrations. It isn’t a personality test. It is about how work gets done, and where each person fits.',
       ],
       whatLink: { href: 'https://www.workinggenius.com/', text: 'Learn more from the creators at workinggenius.com' },
 
@@ -91,9 +91,9 @@ export default function workingGeniusContent(site) {
         { name: 'Keynotes and conference sessions', body: 'An interactive Working Genius keynote for associations, annual meetings, and company events, with pre-event assessments and a private results page for attendees. Fees depend on the event host, location, venue, and group size.', link: { key: 'wgs-keynote-speaker', text: 'Working Genius keynotes' } },
         { name: 'Leadership retreats and offsites', body: 'A Working Genius session built into your leadership retreat, at your venue or destination, ending with a plan your team carries home. Most recently, a leadership team retreat in Aruba. In person anywhere, or live online.', link: { key: 'wgs-leadership-retreats', text: 'Working Genius for leadership retreats' } },
         { name: 'Next: core values, mission, and vision', body: 'Once your team knows how each person works best, we help you name the values you actually live, turn each one into behavior people can see, and draft a mission and vision your team helped write. Often the second day of an offsite.', link: { key: 'coreValues', text: 'Core values, mission, and vision' } },
-        { name: 'One-to-one coaching and leader debriefs', body: 'A private walk-through of your results, then coaching on how to lead from your geniuses and staff around your frustrations. Fully virtual in any time zone, or in person when we are already with your team.', link: { key: 'wgs-coach', text: 'Working Genius coaching' } },
+        { name: 'One-to-one coaching and leader debriefs', body: 'A private walk-through of your results, then coaching on how to lead from your geniuses and staff around your frustrations. Fully virtual in any time zone, or in person when we’re already with your team.', link: { key: 'wgs-coach', text: 'Working Genius coaching' } },
         { name: 'We come to you, anywhere', body: 'Travel is quoted at cost, up front. We work with your office, hotel, resort, or retreat venue, in the United States or internationally. If your team is remote or hybrid, we run the same session live online.', link: { key: 'wgs-virtual-workshops', text: 'Virtual Working Genius workshops' } },
-        { name: 'Free lunch-and-learns', body: 'A short, no-cost introduction to Working Genius for chambers of commerce, BNI chapters, business associations, and peer groups. A first look at the model, not a full workshop. Tell us about your group and we will suggest a format.', link: { key: 'wgs-cost', text: 'See Working Genius pricing' } },
+        { name: 'Free lunch-and-learns', body: 'A short, no-cost introduction to Working Genius for chambers of commerce, BNI chapters, business associations, and peer groups. A first look at the model, not a full workshop. Tell us about your group and we’ll suggest a format.', link: { key: 'wgs-cost', text: 'See Working Genius pricing' } },
         { name: 'Public workshops', body: 'Open-enrollment mornings for owners and leaders who want to experience the model first, with your own assessment and report.', link: { key: 'workshop', text: 'December 15 workshop in Cuyahoga Falls' } },
         { name: 'Hiring and role design', body: 'Working Genius and the Ideal Team Player model, used together to design roles and hire the right people.', link: { key: 'growTeam', text: 'More on growing your team' } },
       ],
@@ -127,7 +127,7 @@ export default function workingGeniusContent(site) {
       faq: [
         {
           q: 'Do you deliver Working Genius sessions outside Ohio?',
-          a: 'Yes. We are based in Northeast Ohio and lead sessions in person across the United States and internationally, including a keynote for the Private Physicians Alliance in St. Petersburg, Florida, a workshop at the Texas headquarters of Rush Enterprises, and a leadership team retreat in Aruba, and live online for teams anywhere.',
+          a: 'Yes. We’re based in Northeast Ohio and lead sessions in person across the United States and internationally, including a keynote for the Private Physicians Alliance in St. Petersburg, Florida, a workshop at the Texas headquarters of Rush Enterprises, and a leadership team retreat in Aruba, and live online for teams anywhere.',
         },
         {
           q: 'Can a Working Genius workshop be done virtually?',
@@ -163,7 +163,7 @@ export default function workingGeniusContent(site) {
         },
         {
           q: 'How much does a Working Genius keynote or workshop cost?',
-          a: 'Fees depend on the event host, location, venue, group size, format, and follow-up. We agree on scope and fees before anything is scheduled. Tell us about your event and we will send a clear proposal.',
+          a: 'Fees depend on the event host, location, venue, group size, format, and follow-up. We agree on scope and fees before anything is scheduled. Tell us about your event and we’ll send a clear proposal.',
         },
         {
           q: 'Can you lead Working Genius at our leadership retreat or offsite?',
@@ -175,15 +175,15 @@ export default function workingGeniusContent(site) {
         },
         {
           q: 'Do you offer a free introduction to Working Genius?',
-          a: 'Yes. We offer free Working Genius lunch-and-learns for chambers of commerce, BNI chapters, business associations, and peer groups, as a first look at the model. Tell us about your group and we will suggest a format.',
+          a: 'Yes. We offer free Working Genius lunch-and-learns for chambers of commerce, BNI chapters, business associations, and peer groups, as a first look at the model. Tell us about your group and we’ll suggest a format.',
         },
         {
           q: 'How does Working Genius help reduce turnover?',
-          a: 'People who spend more of their day on work that gives them energy are more engaged and less likely to burn out or leave. Working Genius shows where each person fits and where work is draining good people. It does not replace fair pay or good management, but it removes a common, fixable reason people leave.',
+          a: 'People who spend more of their day on work that gives them energy are more engaged and less likely to burn out or leave. Working Genius shows where each person fits and where work is draining good people. It doesn’t replace fair pay or good management, but it removes a common, fixable reason people leave.',
         },
         {
           q: 'Is Working Genius worth the investment?',
-          a: 'For most teams, the larger cost is the one already being paid: time lost in stalled handoffs, good people burning out on the wrong work, and hires that do not fill the real gap. Working Genius makes those costs visible and gives you specific changes to address them. Because Matt is a CPA and fractional CFO, we can tie those changes to the numbers you already track.',
+          a: 'For most teams, the larger cost is the one already being paid: time lost in stalled handoffs, good people burning out on the wrong work, and hires that don’t fill the real gap. Working Genius makes those costs visible and gives you specific changes to address them. Because Matt is a CPA and fractional CFO, we can tie those changes to the numbers you already track.',
         },
         {
           q: 'How does it fit with the rest of your work?',
@@ -191,12 +191,12 @@ export default function workingGeniusContent(site) {
         },
         {
           q: 'How do we get started?',
-          a: 'Book a 20-minute call or email hello@maplecreekadvisors.com. We will ask about your team, your goals, and your dates, then recommend where to start.',
+          a: 'Book a 20-minute call or email hello@maplecreekadvisors.com. We’ll ask about your team, your goals, and your dates, then recommend where to start.',
         },
       ],
 
       closingHeading: 'Find the work your team was made for.',
-      closingBody: 'Tell us about your team and where you are. We work in person anywhere, or live online, and we will recommend where to begin.',
+      closingBody: 'Tell us about your team and where you are. We work in person anywhere, or live online, and we’ll recommend where to begin.',
       credit: 'The 6 Types of Working Genius is a model created by Patrick Lencioni and The Table Group. Working Genius is a trademark of The Table Group.',
     },
   };

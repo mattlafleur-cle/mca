@@ -77,17 +77,17 @@ export default function noAlumniContent(site) {
         { want: 'A talk for business owners and leaders: teams, owner freedom, profit, or EOS', start: name, key: 'speaking' },
         { want: 'A Working Genius keynote for an association, conference, or school', start: 'No Alumni', href: `${NA}/speaking/` },
         { want: 'A school, career, or workforce program', start: 'No Alumni', href: `${NA}/what-we-offer/` },
-        { want: 'Not sure yet', start: 'Either one. You will reach the same people.' },
+        { want: 'Not sure yet', start: 'Either one. You’ll reach the same people.' },
       ],
 
       faq: [
         {
           q: `Are ${name} and No Alumni the same company?`,
-          a: `No. They are two separate rooms, led by the same crew: Josh Muller, Matt LaFleur, and Greg Snyder. ${name} focuses on business coaching, EOS, fractional CFO services, and advisory work for owner-led businesses. No Alumni focuses on culture, careers, and The 6 Types of Working Genius for teams, schools, and events.`,
+          a: `No. They’re two separate rooms, led by the same crew: Josh Muller, Matt LaFleur, and Greg Snyder. ${name} focuses on business coaching, EOS, fractional CFO services, and advisory work for owner-led businesses. No Alumni focuses on culture, careers, and The 6 Types of Working Genius for teams, schools, and events.`,
         },
         {
           q: `Should I contact ${name} or No Alumni?`,
-          a: `Contact ${name} for ongoing business coaching, EOS, fractional CFO support, advisory work, help preparing to sell a business, or a talk for owners and leaders. Contact No Alumni for a Working Genius keynote for an association or school, a career or workforce program, or anything about careers and culture. If you are not sure, contact either one. You will reach the same people.`,
+          a: `Contact ${name} for ongoing business coaching, EOS, fractional CFO support, advisory work, help preparing to sell a business, or a talk for owners and leaders. Contact No Alumni for a Working Genius keynote for an association or school, a career or workforce program, or anything about careers and culture. If you aren’t sure, contact either one. You’ll reach the same people.`,
         },
         {
           q: `Who founded ${name} and No Alumni?`,
@@ -104,7 +104,7 @@ export default function noAlumniContent(site) {
       ],
 
       closingHeading: 'One conversation is enough to start.',
-      closingBody: 'Tell us what is going on with you, your team, or your business. We will point you to the right place, whichever room it lives in.',
+      closingBody: 'Tell us what is going on with you, your team, or your business. We’ll point you to the right place, whichever room it lives in.',
       naCallText: 'Schedule a call with No Alumni',
       naCallUrl: 'https://fantastical.app/mattlafleur/new-game-readiness-assessment',
     },

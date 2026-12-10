@@ -27,7 +27,7 @@ export default function growContent(site) {
         'Sketch a team design that fits the business you want to build',
       ],
       button: site.bookingUrl && site.bookingLength ? `Book a ${site.bookingLength} call` : '',
-      note: 'Help first, no pitch. You will leave with a practical next step, whether or not we ever work together.',
+      note: 'Help first, no pitch. You’ll leave with a practical next step, whether or not we ever work together.',
     },
     otherHeading: 'More ways to grow',
 
@@ -85,7 +85,7 @@ export default function growContent(site) {
       // Dated automatically from content changes (src/page-dates.json); shown in search data only, not on the page.
       dated: true,
       hideDate: true,
-      headline: 'Growth that does not come with more chaos.',
+      headline: 'Growth that doesn’t come with more chaos.',
       lead: 'Clear goals, a simple plan, and steady accountability, so the business can grow without running you into the ground.',
       offers: [
         {
