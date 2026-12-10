@@ -151,3 +151,4 @@ Choices made in the first build, with the reason for each. Founders can reverse 
 | 2026-12-10 | Published /core-values/ on Matt's "publish"; verified live. |
 | 2026-12-10 | Aruba moved from "Next up" to a full case study at /case-studies/aruba-leadership-retreat/ (client unnamed; two days, 12+ hours, Working Genius then core values; outcomes per Matt). Listed first on /case-studies/; linked from /core-values/ and the leadership retreats page. Staged. |
 | 2026-12-10 | Matt's headshot replaced with the outdoor navy-blazer photo Matt supplied (same file, 480 x 480, square crop framed like Josh's; CSS rounds it). Alt text updated. Staged. |
+| 2026-12-10 | Published the Aruba case study and Matt's new headshot on Matt's "publish"; verified live. |
