@@ -28,7 +28,7 @@ export default function workingGeniusContent(site) {
 
       whereHeading: 'Where we work',
       whereLink: { key: 'caseStudies', text: 'Read our case studies' },
-      where: 'We are based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; a workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company, with No Alumni; a leadership team retreat in Aruba for a growth-stage concierge medical care company; team workshops in Ohio; and live virtual sessions.',
+      where: 'We are based in Northeast Ohio and we come to you. Sessions happen in person across the United States and internationally, or live online in any time zone. Recent work includes a 90-minute keynote for about 250 practices at the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida; a workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company, with No Alumni; a two-day leadership team retreat in Aruba for a growth-stage, world-class concierge medical care company; team workshops in Ohio; and live virtual sessions.',
       button: 'Bring Working Genius to your team',
       typesLink: 'See the six types',
 
@@ -90,6 +90,7 @@ export default function workingGeniusContent(site) {
         { name: 'Team workshops', body: 'A hands-on session for an intact team. Everyone takes the assessment beforehand. Together we read your team map, find where work stalls, and agree on specific changes to roles, meetings, and handoffs. In person or live online.', link: { key: 'wgs-team-workshop', text: 'Working Genius team workshops' } },
         { name: 'Keynotes and conference sessions', body: 'An interactive Working Genius keynote for associations, annual meetings, and company events, with pre-event assessments and a private results page for attendees. Fees depend on the event host, location, venue, and group size.', link: { key: 'wgs-keynote-speaker', text: 'Working Genius keynotes' } },
         { name: 'Leadership retreats and offsites', body: 'A Working Genius session built into your leadership retreat, at your venue or destination, ending with a plan your team carries home. Most recently, a leadership team retreat in Aruba. In person anywhere, or live online.', link: { key: 'wgs-leadership-retreats', text: 'Working Genius for leadership retreats' } },
+        { name: 'Next: core values, mission, and vision', body: 'Once your team knows how each person works best, we help you name the values you actually live, turn each one into behavior people can see, and draft a mission and vision your team helped write. Often the second day of an offsite.', link: { key: 'wgs-leadership-retreats', text: 'See the two-day team offsite' } },
         { name: 'One-to-one coaching and leader debriefs', body: 'A private walk-through of your results, then coaching on how to lead from your geniuses and staff around your frustrations. Fully virtual in any time zone, or in person when we are already with your team.', link: { key: 'wgs-coach', text: 'Working Genius coaching' } },
         { name: 'We come to you, anywhere', body: 'Travel is quoted at cost, up front. We work with your office, hotel, resort, or retreat venue, in the United States or internationally. If your team is remote or hybrid, we run the same session live online.', link: { key: 'wgs-virtual-workshops', text: 'Virtual Working Genius workshops' } },
         { name: 'Free lunch-and-learns', body: 'A short, no-cost introduction to Working Genius for chambers of commerce, BNI chapters, business associations, and peer groups. A first look at the model, not a full workshop. Tell us about your group and we will suggest a format.', link: { key: 'wgs-cost', text: 'See Working Genius pricing' } },
@@ -166,7 +167,11 @@ export default function workingGeniusContent(site) {
         },
         {
           q: 'Can you lead Working Genius at our leadership retreat or offsite?',
-          a: 'Yes. We build a Working Genius session into your retreat or offsite at your venue, wherever it is, and end with a plan your team carries home. In December 2026 we led a session at a leadership team retreat in Aruba for a growth-stage concierge medical care company. The team left knowing their Working Genius types, more aligned, and with a first draft of their company core values.',
+          a: 'Yes. We build a Working Genius session into your retreat or offsite at your venue, wherever it is, and end with a plan your team carries home. In December 2026 we spent two days on site at a leadership team retreat in Aruba for a growth-stage, world-class concierge medical care company: Working Genius on day one, then setting core values together on day two. The team left knowing their Working Genius types, more aligned, and with a first draft of their company core values.',
+        },
+        {
+          q: 'What comes after a Working Genius session?',
+          a: 'Many teams go on to core values, mission, and vision. Working Genius answers how each of us does our best work. Core values answer what we stand for and what that looks like in behavior. We lead both, often as a two-day leadership offsite, in person anywhere or live online.',
         },
         {
           q: 'Do you offer a free introduction to Working Genius?',

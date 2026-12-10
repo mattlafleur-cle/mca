@@ -34,7 +34,7 @@ export default function caseStudiesContent(site) {
       nextHeading: 'Next up',
       nextIntro: 'More stories are on the way, with the data behind them: survey results, changes teams made to roles and meetings, and what happened next.',
       next: [
-        { when: 'December 2026', name: 'A leadership team retreat in Aruba', line: 'Working Genius at a destination leadership retreat for a growth-stage concierge medical care company, and the first draft of their core values.' },
+        { when: 'December 2026', name: 'A leadership team retreat in Aruba', line: 'Two days at a destination leadership retreat for a growth-stage, world-class concierge medical care company: Working Genius, then the first draft of their core values.' },
         { when: 'December 2026', name: 'A physician practice team session', line: 'Working Genius for a practice team, from the owner to the front desk.' },
       ],
       nextNote: 'Want your team to be the next story?',

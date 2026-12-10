@@ -57,6 +57,14 @@ export default function wgServicesContent(site) {
           ],
         },
         {
+          heading: 'From the keynote to your members’ teams',
+          paras: ['A keynote gives the whole room a shared language. Member companies that want to go further can book a private team workshop for their own team, in person or live online, and a two-day leadership offsite that adds core values, mission, and vision.'],
+          links: [
+            { key: 'wgs-team-workshop', text: 'Team workshops' },
+            { key: 'wgs-leadership-retreats', text: 'Leadership retreats and offsites' },
+          ],
+        },
+        {
           heading: 'What is included',
           list: [
             'A planning call about your audience, goals, and format',
@@ -106,8 +114,17 @@ export default function wgServicesContent(site) {
           ],
         },
         {
+          heading: 'The two-day team offsite',
+          steps: [
+            { name: 'Day one: Working Genius', body: 'Assessments before you arrive, then the team map and a working session on who should own what and where work stalls.' },
+            { name: 'Day two: core values', body: 'Setting core values together: the values you live versus the ones you aspire to, the behaviors that show each one, and a mission and vision draft where wanted.' },
+            { name: 'After', body: 'A written recap and a follow-up with the leader to keep the changes moving.' },
+          ],
+          paras: ['On site anywhere in the world, or split with live online pieces. Shorter formats work too: a single Working Genius session fits into any retreat agenda.'],
+        },
+        {
           heading: 'A recent retreat: Aruba',
-          paras: ['In December 2026 we led a Working Genius session at a leadership team retreat in Aruba for a growth-stage concierge medical care company. The leaders left knowing their six types of Working Genius, more aligned as a team, and with a first draft of the core values for their company.'],
+          paras: ['In December 2026 we spent two days on site, more than 12 hours together, at a leadership team retreat in Aruba for a growth-stage, world-class concierge medical care company. Day one was The 6 Types of Working Genius. Day two was setting core values together. The leaders left knowing their six types of Working Genius, more aligned as a team, and with a first draft of the core values for their company.'],
         },
         {
           heading: 'Why leadership teams choose us',
@@ -128,6 +145,7 @@ export default function wgServicesContent(site) {
       faq: [
         { q: 'How long is a Working Genius retreat session?', a: 'We design the length around your retreat agenda and goals. We agree on the format on a short planning call.' },
         { q: 'Do you travel to our retreat?', a: 'Yes. We come to your venue anywhere in the United States or internationally. Travel is quoted at cost, up front.' },
+        { q: 'Can you help us set core values at the same retreat?', a: 'Yes. Core values, mission, and vision work is one of our core offerings, and it pairs naturally with Working Genius as the second day of a two-day offsite.' },
         { q: 'Can you combine Working Genius with strategic planning?', a: 'Yes. Josh Muller is an EOS Implementer, so Working Genius can sit alongside planning, priorities, and accountability work in the same retreat.' },
         { q: 'What does our team take home?', a: 'A team map, an understanding of each leader’s geniuses and frustrations, and specific changes to roles, meetings, and handoffs.' },
         { q: 'How much does it cost?', a: 'Fees depend on the format, length, location, venue, and group size. We agree on scope and fees before anything is scheduled.' },
