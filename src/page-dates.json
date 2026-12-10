@@ -100,7 +100,7 @@
     "date": "2026-12-09"
   },
   "wgs-leadership-retreats": {
-    "hash": "81dfa7c9d7c3",
+    "hash": "fa09b5415706",
     "date": "2026-12-09"
   },
   "wgs-virtual-workshops": {
@@ -132,7 +132,11 @@
     "date": "2026-12-07"
   },
   "coreValues": {
-    "hash": "af00153c9d7d",
+    "hash": "f38e7e656992",
+    "date": "2026-12-09"
+  },
+  "cs-aruba-leadership-retreat": {
+    "hash": "0ccd7a3d3bfe",
     "date": "2026-12-09"
   }
 }

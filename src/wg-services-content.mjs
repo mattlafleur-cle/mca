@@ -126,6 +126,7 @@ export default function wgServicesContent(site) {
         {
           heading: 'A recent retreat: Aruba',
           paras: ['In December 2026 we spent two days on site, more than 12 hours together, at a leadership team retreat in Aruba for a growth-stage, world-class concierge medical care company. Day one was The 6 Types of Working Genius. Day two was setting core values together. The leaders left knowing their six types of Working Genius, more aligned as a team, and with a first draft of the core values for their company.'],
+          links: [{ key: 'cs-aruba-leadership-retreat', text: 'Read the Aruba case study' }],
         },
         {
           heading: 'Why leadership teams choose us',

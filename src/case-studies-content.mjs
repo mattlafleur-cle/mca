@@ -7,9 +7,12 @@
 // - Rush Enterprises: named with permission. A Fortune 500 company. Two high-level teams, at company headquarters in
 //   Texas, July 2025. Listed as a Maple Creek Advisors and No Alumni collaboration (No Alumni did the work; same people).
 //   The teams told us it was the best training workshop they had ever had (reported by Matt; not a quote).
-// Next: Aruba leadership retreat (December 8, 2026, happened; full story when photos arrive) and Third Rock MD (December 14, 2026).
+// - Aruba leadership retreat (Matt, 2026-12-09/10): happened December 2026; client unnamed, described as a growth-stage,
+//   world-class concierge medical care company; two days on site, more than 12 hours; Working Genius day one, core values
+//   day two; took home their six types, greater team alignment, and a first draft of core values. Photos to come.
+// Next: Third Rock MD (December 14, 2026).
 
-export const caseStudySlugs = ['private-physicians-alliance', 'rush-enterprises'];
+export const caseStudySlugs = ['aruba-leadership-retreat', 'private-physicians-alliance', 'rush-enterprises'];
 
 export default function caseStudiesContent(site) {
   const name = site.siteName;
@@ -17,10 +20,10 @@ export default function caseStudiesContent(site) {
   return {
     caseStudies: {
       title: `Case Studies: Working Genius and Leadership Work | ${name}`,
-      description: 'Working Genius keynotes and team workshops from Maple Creek Advisors, including the Private Physicians Alliance and Rush Enterprises, a Fortune 500 company.',
+      description: 'Working Genius keynotes and team workshops from Maple Creek Advisors, including the Private Physicians Alliance, Rush Enterprises, and a leadership retreat in Aruba.',
       eyebrow: 'Case studies',
       headline: 'Our work, in the room.',
-      lead: 'From a Fortune 500 headquarters to a national physician conference, here is who we worked with, what they needed, and what we did.',
+      lead: 'From a Fortune 500 headquarters to a national physician conference to a leadership retreat in Aruba, here is who we worked with, what they needed, and what we did.',
       // Figures confirmed by Matt (2026-12-06): about 250 practices at the PPA meeting; Rush Enterprises is Fortune 500;
       // survey results from the two most recent events.
       stats: [
@@ -34,10 +37,42 @@ export default function caseStudiesContent(site) {
       nextHeading: 'Next up',
       nextIntro: 'More stories are on the way, with the data behind them: survey results, changes teams made to roles and meetings, and what happened next.',
       next: [
-        { when: 'December 2026', name: 'A leadership team retreat in Aruba', line: 'Two days at a destination leadership retreat for a growth-stage, world-class concierge medical care company: Working Genius, then the first draft of their core values.' },
         { when: 'December 2026', name: 'A physician practice team session', line: 'Working Genius for a practice team, from the owner to the front desk.' },
       ],
       nextNote: 'Want your team to be the next story?',
+    },
+
+    'cs-aruba-leadership-retreat': {
+      label: 'Leadership retreat in Aruba',
+      cardLine: 'Two days on site with the leadership team of a growth-stage, world-class concierge medical care company: Working Genius, then their core values.',
+      cardFacts: ['December 2026', 'Aruba', 'More than 12 hours'],
+      title: `Case Study: Leadership Team Retreat in Aruba | ${name}`,
+      description: 'A two-day leadership offsite in Aruba for a concierge medical care company: The 6 Types of Working Genius, then a first draft of core values.',
+      eyebrow: 'Case study · Leadership retreat',
+      headline: 'A leadership team retreat in Aruba',
+      lead: 'Two days on site with the leadership team of a growth-stage, world-class concierge medical care company.',
+      answer: 'In December 2026, Maple Creek Advisors spent two days on site, more than 12 hours together, at a leadership team retreat in Aruba for a growth-stage, world-class concierge medical care company. Day one was The 6 Types of Working Genius. Day two was setting core values together. The leaders left knowing their six types of Working Genius, more aligned as a team, and with a first draft of the core values for their company.',
+      dated: true,
+      reviewedBy: ['matt'],
+      glance: [
+        ['Client', 'A growth-stage, world-class concierge medical care company'],
+        ['Where', 'On site at a leadership retreat in Aruba'],
+        ['When', 'December 2026'],
+        ['Audience', 'The leadership team'],
+        ['Format', 'Two days, more than 12 hours together'],
+        ['Focus', 'The 6 Types of Working Genius, then core values'],
+      ],
+      sections: [
+        { heading: 'Day one: Working Genius', paras: ['Every leader took the Working Genius assessment before the retreat. On site, we read the team map together: who is energized by which kind of work, where work stalls between ideas, decisions, and follow-through, and who should own what.'] },
+        { heading: 'Day two: core values', paras: ['With a shared language for how each leader works best, the team turned to what the company stands for. Together they separated the values they live from the ones they aspire to and tied each value to behavior people can see.'] },
+        { heading: 'What they took home', paras: ['Each leader’s six types of Working Genius, greater alignment as a leadership team, and a first draft of the core values for their growth-stage company.'] },
+      ],
+      related: [
+        { key: 'coreValues', text: 'Core values, mission, and vision' },
+        { key: 'wgs-leadership-retreats', text: 'Working Genius for leadership retreats' },
+        { key: 'workingGenius', text: 'Working Genius workshops, keynotes, and coaching' },
+      ],
+      credit,
     },
 
     'cs-private-physicians-alliance': {

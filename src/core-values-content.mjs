@@ -62,7 +62,7 @@ export default function coreValuesContent(site) {
           ],
         },
       ],
-      featured: { heading: 'A recent offsite: Aruba', body: 'In December 2026 we spent two days on site, more than 12 hours together, at a leadership team retreat in Aruba for a growth-stage, world-class concierge medical care company. Day one was The 6 Types of Working Genius. Day two was setting core values together. The leaders left more aligned as a team and with a first draft of the core values for their company.', link: { key: 'caseStudies', text: 'Read our case studies' } },
+      featured: { heading: 'A recent offsite: Aruba', body: 'In December 2026 we spent two days on site, more than 12 hours together, at a leadership team retreat in Aruba for a growth-stage, world-class concierge medical care company. Day one was The 6 Types of Working Genius. Day two was setting core values together. The leaders left more aligned as a team and with a first draft of the core values for their company.', link: { key: 'cs-aruba-leadership-retreat', text: 'Read the case study' } },
       leads: ['josh', 'greg', 'matt'],
       faq: [
         { q: 'What is the difference between core values, mission, and vision?', a: 'Core values are what your team stands for and how it behaves. Mission is why the organization exists and who it serves. Vision is where it is going. We usually start with values, because they shape everything else.' },
