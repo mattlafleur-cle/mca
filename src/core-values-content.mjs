@@ -29,7 +29,7 @@ export default function coreValuesContent(site) {
         {
           heading: 'How a session runs',
           steps: [
-            { name: 'Before', body: 'A planning call with the leader about the team, the company’s stage, and what is already written down.' },
+            { name: 'Before', body: 'A planning call with the leader about the team, the company’s stage, and what’s already written down.' },
             { name: 'Lived versus aspired', body: 'The team names the values it actually lives today and separates them from the ones it aspires to.' },
             { name: 'Behaviors', body: 'Each value is turned into specific behavior people can see, so it can guide hiring, feedback, and decisions.' },
             { name: 'Mission and vision', body: 'Where wanted, a first draft of a mission and vision your team helped write, plus a written recap afterward.' },
@@ -68,7 +68,7 @@ export default function coreValuesContent(site) {
         { q: 'What is the difference between core values, mission, and vision?', a: 'Core values are what your team stands for and how it behaves. Mission is why the organization exists and who it serves. Vision is where it is going. We usually start with values, because they shape everything else.' },
         { q: 'How long does it take?', a: 'A half or full day for most leadership teams. We agree on the format on a short planning call.' },
         { q: 'Who should be in the room?', a: 'The leadership team, and anyone the owner wants to help write the values. Values a team writes together stick better than values handed down.' },
-        { q: 'We already have values. Is this still useful?', a: 'Yes. We test the values you have against how the team actually behaves, keep what is true, and turn each one into behavior people can see.' },
+        { q: 'We already have values. Is this still useful?', a: 'Yes. We test the values you have against how the team actually behaves, keep what’s true, and turn each one into behavior people can see.' },
         { q: 'Does this work for nonprofits and physician practices?', a: 'Yes. We work with owner-led businesses, physician practices, and nonprofits, and the steps are the same.' },
         { q: 'Does it fit teams that run on EOS?', a: 'Yes. Josh Muller is an EOS Implementer, so the work fits naturally with teams that run on EOS.' },
         { q: 'Do you travel?', a: 'Yes. We come to your office or venue anywhere in the United States or internationally, with travel quoted at cost, or run the session live online.' },

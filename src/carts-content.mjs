@@ -14,7 +14,7 @@ export default function cartsContent(site) {
     description: `Coaching, fractional CFO, and operating advisory for golf cart dealers, facilities, builders, shops, and fleets, from the team behind Build My Dealership.`,
     serviceType: 'Golf cart business advisory and fractional CFO services',
     eyebrow: 'Advisory and fractional CFO for the golf cart industry',
-    headline: 'Grow the golf cart business you have already built.',
+    headline: 'Grow the golf cart business you’ve already built.',
     lead:
       'Build My Dealership is where golf cart businesses learn the business: a curriculum in sales, service, business operations, and leadership. This is where we apply it to yours. Josh Muller coaches owners and their managers. Matt LaFleur brings fractional CFO work that puts every department on real numbers. Same curriculum, same two people, working directly with you and your team.',
     heroLink: { href: CARTS_URL, label: 'Visit Build My Dealership' },
@@ -23,7 +23,7 @@ export default function cartsContent(site) {
     situationsIntro: 'A well-run golf cart business can answer each of these quickly. The ones that take longer show where to start.',
     situationsOrdered: true,
     situations: [
-      'What is your gross profit per unit on new carts, and on used?',
+      'What’s your gross profit per unit on new carts, and on used?',
       'Which department paid for the others last year?',
       'How long has your oldest unit been on floor plan, and what has it cost you so far?',
       'What share of your technicians\u2019 paid hours did you actually bill?',
@@ -144,13 +144,13 @@ export default function cartsContent(site) {
 
     stepsHeading: 'How we work with your business',
     steps: [
-      { title: 'Assess', body: 'Start with a conversation, or the dealer scorecard, to see where the business is strong and where it is leaking.' },
+      { title: 'Assess', body: 'Start with a conversation, or the dealer scorecard, to see where the business is strong and where it’s leaking.' },
       { title: 'Find the useful facts', body: 'Look at sales, service, parts, inventory, cash, and the people behind them.' },
       { title: 'Choose the next steps', body: 'Agree on priorities with clear owners, dates, and a definition of done.' },
       { title: 'Stay with the work', body: 'If we work together, we revisit the plan through the year and adjust as the seasons change.' },
     ],
 
-    peopleHeading: 'Who you would work with',
+    peopleHeading: 'Who you’d work with',
 
     faq: [
       {

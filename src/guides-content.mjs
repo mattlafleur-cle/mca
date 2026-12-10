@@ -37,7 +37,7 @@ export default function guidesContent(site) {
       description: 'What a business coach, an EOS Implementer, and a fractional CFO each do, what problems each one solves, and how to tell which your business needs first.',
       headline: 'Business coach, EOS Implementer, or fractional CFO: which do you need?',
       lead: 'Three kinds of outside help that owners often confuse. Each solves a different problem, and the right first step depends on where the business is stuck.',
-      answer: 'A business coach works on the owner and the leadership team: decisions, habits, accountability, and growth. An EOS Implementer teaches a leadership team to run on the Entrepreneurial Operating System, a specific set of tools and rhythms. A fractional CFO works on the numbers: reporting, cash, pricing, and financial decisions. If the problem is direction or leadership, start with a coach. If it is alignment and follow-through across a team, consider EOS. If it is cash, margins, or unreliable numbers, start with a fractional CFO.',
+      answer: 'A business coach works on the owner and the leadership team: decisions, habits, accountability, and growth. An EOS Implementer teaches a leadership team to run on the Entrepreneurial Operating System, a specific set of tools and rhythms. A fractional CFO works on the numbers: reporting, cash, pricing, and financial decisions. If the problem is direction or leadership, start with a coach. If it’s alignment and follow-through across a team, consider EOS. If it’s cash, margins, or unreliable numbers, start with a fractional CFO.',
       reviewedBy: ['matt', 'josh'],
       sections: [
         {
@@ -91,7 +91,7 @@ export default function guidesContent(site) {
       faq: [
         { q: 'Is a business coach the same as an EOS Implementer?', a: 'No. A business coach can use many approaches and focuses on the owner and leaders. An EOS Implementer teaches one specific system, the Entrepreneurial Operating System, to a leadership team. Some people, like Josh Muller, do both.' },
         { q: 'What does a fractional CFO do that a bookkeeper doesn’t?', a: 'A bookkeeper records transactions and keeps the books current. A fractional CFO uses those books to answer business questions: where profit comes from, how much cash you’ll need, what to charge, and whether a hire or investment makes sense.' },
-        { q: 'Which should I hire first?', a: 'Start with whatever makes every other decision harder. For many owners, that is unreliable numbers. For others, it is a leadership team that isn’t on the same page. A short conversation usually makes the answer clear.' },
+        { q: 'Which should I hire first?', a: 'Start with whatever makes every other decision harder. For many owners, that’s unreliable numbers. For others, it’s a leadership team that isn’t on the same page. A short conversation usually makes the answer clear.' },
       ],
       related: [
         { key: 'coaching', text: 'Business coaching' },
@@ -105,7 +105,7 @@ export default function guidesContent(site) {
       title: `How to Stop Being the Bottleneck in Your Business | ${name}`,
       description: 'Why owners become the bottleneck, how to tell which decisions and tasks to hand off first, and a simple four-week plan to get out of the middle of everything.',
       headline: 'How to stop being the bottleneck in your business',
-      lead: 'If the business slows down whenever you step away, you’re the bottleneck. It is common, it isn’t a character flaw, and it can change.',
+      lead: 'If the business slows down whenever you step away, you’re the bottleneck. It’s common, it isn’t a character flaw, and it can change.',
       answer: 'Owners become the bottleneck when decisions, relationships, and know-how live with them instead of with the team. To stop, find out where your time actually goes, hand off decisions and not just tasks, give each handoff a clear owner and clear limits, and write down the know-how that only lives in your head. Most owners can see real change within a few months if they work on it every week.',
       reviewedBy: ['josh'],
       sections: [
@@ -139,7 +139,7 @@ export default function guidesContent(site) {
           heading: 'Hand off decisions, not just tasks',
           paras: [
             'Handing off a task saves you the time it takes to do it. Handing off a decision saves you the time, the interruptions, and the waiting that came with it. When someone owns a decision within clear limits, the work stops coming back to your desk.',
-            'Expect the first few handoffs to be uncomfortable. The work will be done differently, and sometimes not as well as you would do it. Good enough, done without you, is usually the better trade.',
+            'Expect the first few handoffs to be uncomfortable. The work will be done differently, and sometimes not as well as you’d do it. Good enough, done without you, is usually the better trade.',
           ],
         },
       ],
@@ -207,7 +207,7 @@ export default function guidesContent(site) {
       ],
       faq: [
         { q: 'What is a healthy renewal rate for a concierge practice?', a: 'It varies by model, market, and fee. More useful than a benchmark is your own trend: track it monthly, know why members leave, and act on the most common reason.' },
-        { q: 'How do I calculate margin per member?', a: 'Divide membership and other practice revenue by the number of members, then subtract what it costs to serve one member: staff, space, systems, and supplies, divided by members. Your accountant or a fractional CFO can help you set it up once so it is easy to update.' },
+        { q: 'How do I calculate margin per member?', a: 'Divide membership and other practice revenue by the number of members, then subtract what it costs to serve one member: staff, space, systems, and supplies, divided by members. Your accountant or a fractional CFO can help you set it up once so it’s easy to update.' },
         { q: 'Do these numbers apply to hybrid practices?', a: 'Yes, with one change: count insurance revenue separately so you can see what the membership side contributes on its own.' },
       ],
       related: [

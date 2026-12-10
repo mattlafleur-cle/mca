@@ -103,13 +103,13 @@ export default function churchContent(site) {
 
     stepsHeading: 'How we work with your church',
     steps: [
-      { title: 'Listen first', body: 'Hear from the pastor and key leaders about the mission, the people, and what is weighing on you.' },
+      { title: 'Listen first', body: 'Hear from the pastor and key leaders about the mission, the people, and what’s weighing on you.' },
       { title: 'Find the useful facts', body: 'Look at the people, structures, and finances that bear on the decision in front of you.' },
       { title: 'Choose the next steps', body: 'Agree on priorities and owners in a way your staff, elders, or board can affirm.' },
       { title: 'Walk alongside', body: 'If we work together, we stay with you, revisit the plan, and adjust as the ministry grows and changes.' },
     ],
 
-    peopleHeading: 'Who you would work with',
+    peopleHeading: 'Who you’d work with',
     people: {
       josh: 'Josh has served as a pastor and today serves in lay leadership at his church. He also built and sold a construction company, so he understands both the calling of ministry and the weight of leading an organization.',
       matt: 'Matt is a CPA and former church CFO. For more than 20 years he has been involved in professional and lay ministry, including work alongside church leaders. He helps churches see their finances clearly and steward them well.',
@@ -140,7 +140,7 @@ export default function churchContent(site) {
 
     closingHeading: 'You don’t have to carry it alone.',
     closingBody:
-      'Tell us about your church and what is weighing on you. We’ll start with a conversation, with no obligation.',
+      'Tell us about your church and what’s weighing on you. We’ll start with a conversation, with no obligation.',
     closingVerse: {
       text: 'Bear one another’s burdens, and so fulfill the law of Christ.',
       ref: 'Galatians 6:2',

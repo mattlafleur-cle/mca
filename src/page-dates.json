@@ -1,6 +1,6 @@
 {
   "services": {
-    "hash": "738748a3a1de",
+    "hash": "6d88c8cdba8d",
     "date": "2026-12-10"
   },
   "growTeam": {
@@ -16,59 +16,59 @@
     "date": "2026-11-10"
   },
   "workingGenius": {
-    "hash": "46eea915ee17",
+    "hash": "11f385a3a5b2",
     "date": "2026-12-10"
   },
   "wg-wonder": {
-    "hash": "52c1af4d22c5",
+    "hash": "2b40b5d35434",
     "date": "2026-12-10"
   },
   "wg-invention": {
-    "hash": "96f9f9e24809",
+    "hash": "59fafcf8411e",
     "date": "2026-12-10"
   },
   "wg-discernment": {
-    "hash": "7dabcb39c3d5",
+    "hash": "e65c49604a60",
     "date": "2026-12-10"
   },
   "wg-galvanizing": {
-    "hash": "4496810904ec",
+    "hash": "bf5a934dcfac",
     "date": "2026-12-10"
   },
   "wg-enablement": {
-    "hash": "000c6fc78d14",
+    "hash": "069e55db7c9c",
     "date": "2026-12-10"
   },
   "wg-tenacity": {
-    "hash": "1339ba860a05",
+    "hash": "35b3714d3971",
     "date": "2026-12-10"
   },
   "wg-construction-and-trades": {
-    "hash": "432c382f7af5",
-    "date": "2026-12-06"
+    "hash": "2967bb7e84e1",
+    "date": "2026-12-10"
   },
   "wg-golf-cart-dealerships": {
-    "hash": "e8431a37570d",
-    "date": "2026-11-15"
+    "hash": "5d0def695c7e",
+    "date": "2026-12-10"
   },
   "wg-churches-and-ministries": {
-    "hash": "4e7ecb7943dc",
-    "date": "2026-12-06"
+    "hash": "37571a8166c4",
+    "date": "2026-12-10"
   },
   "speaking": {
-    "hash": "4d07011932a1",
+    "hash": "7d21cd497071",
     "date": "2026-12-10"
   },
   "noAlumni": {
-    "hash": "7c1713be51e3",
+    "hash": "9c58600074b9",
     "date": "2026-12-10"
   },
   "assessment": {
-    "hash": "30c100af0fda",
+    "hash": "9daa0d4fa00b",
     "date": "2026-12-10"
   },
   "physicianPractices": {
-    "hash": "58997de4b598",
+    "hash": "e55e08f263ab",
     "date": "2026-12-10"
   },
   "guides": {
@@ -76,27 +76,27 @@
     "date": "2026-11-17"
   },
   "guide-coach-eos-implementer-or-fractional-cfo": {
-    "hash": "97a3c2fe6c3e",
+    "hash": "5c2c5fd3657d",
     "date": "2026-12-10"
   },
   "guide-stop-being-the-bottleneck": {
-    "hash": "efc139b70d39",
+    "hash": "ba09d0c66d97",
     "date": "2026-12-10"
   },
   "guide-membership-practice-numbers": {
-    "hash": "8b126565eb31",
-    "date": "2026-11-17"
+    "hash": "e6a9baa91a24",
+    "date": "2026-12-10"
   },
   "workshop": {
-    "hash": "fed3f5ee1399",
+    "hash": "d19330bb74c6",
     "date": "2026-12-10"
   },
   "holidayParty": {
-    "hash": "87974b2b76af",
+    "hash": "f99b1a19b7b4",
     "date": "2026-12-10"
   },
   "wgs-keynote-speaker": {
-    "hash": "3bfff07aaec5",
+    "hash": "a55adeb04a92",
     "date": "2026-12-10"
   },
   "wgs-leadership-retreats": {
@@ -104,8 +104,8 @@
     "date": "2026-12-09"
   },
   "wgs-virtual-workshops": {
-    "hash": "6f3d83d663e7",
-    "date": "2026-12-06"
+    "hash": "49c45b9e190b",
+    "date": "2026-12-10"
   },
   "wgs-physician-practices": {
     "hash": "f1468acb5ce0",
@@ -120,23 +120,23 @@
     "date": "2026-12-07"
   },
   "wgs-team-workshop": {
-    "hash": "7b8cf404aadc",
+    "hash": "97adaddd32c3",
     "date": "2026-12-10"
   },
   "wgs-coach": {
-    "hash": "6b027ad8a7a1",
+    "hash": "edae3576f244",
     "date": "2026-12-10"
   },
   "wgs-cost": {
-    "hash": "d6898b588133",
-    "date": "2026-12-07"
+    "hash": "ea30e2ea83cb",
+    "date": "2026-12-10"
   },
   "coreValues": {
-    "hash": "6a0e4062b13c",
+    "hash": "2b65a201204b",
     "date": "2026-12-10"
   },
   "cs-aruba-leadership-retreat": {
-    "hash": "0ccd7a3d3bfe",
-    "date": "2026-12-09"
+    "hash": "ab8305c90145",
+    "date": "2026-12-10"
   }
 }

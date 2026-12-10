@@ -21,8 +21,8 @@ export default function announcementContent(site) {
     whyHeading: 'Why we came together',
     why: [
       'Owners rarely bring us only a people problem or only a numbers problem. A hiring decision is also a cash decision. A growth plan is also a leadership plan. A sale depends on the financials and on whether the team can run the business without the owner.',
-      'Josh built and sold a company of his own and has spent the years since coaching owners and leadership teams. Matt is a CPA and entrepreneur who helps owners understand their numbers and act on them. We have already worked side by side through BUILD, which Josh founded and Matt helps facilitate. Joining forces lets us bring both perspectives to every client, in one relationship.',
-      'Josh likes to point out that two draft horses pulling together can move far more than either one pulling alone. That is the idea behind Maple Creek Advisors.',
+      'Josh built and sold a company of his own and has spent the years since coaching owners and leadership teams. Matt is a CPA and entrepreneur who helps owners understand their numbers and act on them. We’ve already worked side by side through BUILD, which Josh founded and Matt helps facilitate. Joining forces lets us bring both perspectives to every client, in one relationship.',
+      'Josh likes to point out that two draft horses pulling together can move far more than either one pulling alone. That’s the idea behind Maple Creek Advisors.',
     ],
 
     offerHeading: `What ${name} offers`,
@@ -40,7 +40,7 @@ export default function announcementContent(site) {
       'You can reach us the same way you do today.',
       'If anything about billing, contact details, or how we work together changes, we’ll tell you directly before it happens.',
     ],
-    clientsLinkText: 'See what is new for clients in 2027',
+    clientsLinkText: 'See what’s new for clients in 2027',
 
     faq: [
       {
@@ -61,7 +61,7 @@ export default function announcementContent(site) {
       },
     ],
 
-    closingHeading: 'Let’s talk about what is next for your business.',
-    closingBody: 'Whether you have worked with one of us for years or are meeting us for the first time, we would be glad to hear where things stand.',
+    closingHeading: 'Let’s talk about what’s next for your business.',
+    closingBody: 'Whether you’ve worked with one of us for years or are meeting us for the first time, we’d be glad to hear where things stand.',
   };
 }

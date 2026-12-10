@@ -63,13 +63,13 @@ export default function eventsContent(site) {
         { icon: 'people', name: 'A language for your team', line: 'Six simple words for how work moves from idea to done.' },
         { icon: 'lanes', name: 'Where work stalls', line: 'Why handoffs break down, and what to change first.' },
       ],
-      forHeading: 'Who it is for',
+      forHeading: 'Who it’s for',
       forLine: 'Owners, presidents, and leaders of small businesses in the Greater Akron and Canton area who want a more productive team and more of their own day spent on the work they do best.',
 
       agendaHeading: 'The morning',
       agenda: [
         { title: 'Arrive and coffee', line: 'Light breakfast and time to meet other owners and leaders.' },
-        { title: 'Workshop keynote', line: 'Why fit matters, and what it costs a business when it is missing.' },
+        { title: 'Workshop keynote', line: 'Why fit matters, and what it costs a business when it’s missing.' },
         { title: 'Interactive learning', line: 'The 6 Types of Working Genius, hands on.' },
         { title: 'Your results and your team', line: 'What your results mean, and how to apply them with your people.' },
       ],
@@ -84,7 +84,7 @@ export default function eventsContent(site) {
 
       faqHeading: 'Questions',
       faq: [
-        { q: 'What should I bring?', a: 'Your assessment results, if you have taken it, and a few real situations from your team you would like to think through. Taking the assessment beforehand is encouraged but not required.' },
+        { q: 'What should I bring?', a: 'Your assessment results, if you’ve taken it, and a few real situations from your team you’d like to think through. Taking the assessment beforehand is encouraged but not required.' },
         { q: 'Can I bring colleagues from my team?', a: 'Yes. Each person registers individually, and coming with other leaders from your business is a great way to put what you learn to work together.' },
         { q: 'Is this a fit for nonprofit leaders?', a: 'Yes. The six types of work apply to every team, so nonprofit leaders are welcome.' },
         { q: 'Where do I park?', a: 'Parking and day-of details are sent after you register.' },
@@ -151,18 +151,18 @@ export default function eventsContent(site) {
         { icon: 'lanes', name: 'Holiday mingling', line: 'Relaxed, festive time with owners and leaders from across the region.' },
       ],
       dress: 'Dress: holiday business casual.',
-      whoHeading: 'Who is invited',
+      whoHeading: 'Who’s invited',
       who: `Our clients, partners, and the people and companies we work with. Friends of ${name} and BUILD are welcome too.`,
 
       sponsorHeading: 'Featured sponsors',
-      sponsorLine: 'We’re inviting one or two businesses to be featured sponsors of the evening. Interested? Let us know.',
+      sponsorLine: 'We’re inviting one or two businesses to be featured sponsors of the evening. Interested? Let’s know.',
       sponsorButton: 'Ask about sponsoring',
       sponsorSubject: 'Holiday Party sponsorship',
 
       registerHeading: 'RSVP',
       // RSVP form on RegFox (BUILD's account), sent by Matt 2026-11-28; checked that day: Thursday, December 17, 2026, Individual RSVP.
       registerUrl: 'https://buildowners.regfox.com/holiday-party-2026',
-      registerLine: 'It is free. Please RSVP by December 14 so we can plan for you. The RSVP form opens in a new tab.',
+      registerLine: 'It’s free. Please RSVP by December 14 so we can plan for you. The RSVP form opens in a new tab.',
       embedHtml: '',
       registerFallback: 'Online RSVP will appear here shortly. For now, a quick email lets us plan for you.',
       rsvpSubject: 'Holiday Party RSVP, December 17',

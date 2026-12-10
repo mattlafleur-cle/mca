@@ -65,7 +65,7 @@ export default function wgServicesContent(site) {
           ],
         },
         {
-          heading: 'What is included',
+          heading: 'What’s included',
           list: [
             'A planning call about your audience, goals, and format',
             'Examples and exercises built around your audience’s work',
@@ -174,7 +174,7 @@ export default function wgServicesContent(site) {
           heading: 'What a virtual workshop includes',
           list: [
             'Working Genius assessments for everyone before the session',
-            'A team map that shows where your team has plenty of a genius, and where it is missing',
+            'A team map that shows where your team has plenty of a genius, and where it’s missing',
             'Live discussion of where work stalls on your team, and why',
             'Specific changes to roles, meetings, and handoffs',
             'Options for one-to-one debriefs and follow-up sessions',
@@ -217,7 +217,7 @@ export default function wgServicesContent(site) {
       reviewedBy: ['matt'],
       sections: [
         {
-          heading: 'Who it is for',
+          heading: 'Who it’s for',
           cards: [
             { name: 'Intact teams', body: 'Teams that work together every day and feel work stall between people.' },
             { name: 'Leadership teams', body: 'Teams that keep re-debating decisions or dropping follow-through.' },
@@ -282,7 +282,7 @@ export default function wgServicesContent(site) {
       reviewedBy: ['matt'],
       sections: [
         {
-          heading: 'Who it is for',
+          heading: 'Who it’s for',
           cards: [
             { name: 'Owners and executives', body: 'Busy all day, drained by evening, and the important work still waiting.' },
             { name: 'New leaders', body: 'Promoted for doing the work, and now leading others who do it.' },
@@ -346,7 +346,7 @@ export default function wgServicesContent(site) {
         {
           heading: 'Working Genius pricing at a glance',
           table: {
-            columns: ['Format', 'Who it is for', 'Price', 'Included'],
+            columns: ['Format', 'Who it’s for', 'Price', 'Included'],
             rows: [
               ['Working Genius assessment (official, from The Table Group)', 'Everyone who attends', 'Included in our public workshop; quoted with team sessions', 'Your personal report'],
               ['Public workshop', 'Owners and leaders, open enrollment', '$99 per person (December 15, 2026)', 'Your assessment and report, the session, breakfast and refreshments'],

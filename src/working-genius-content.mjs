@@ -35,13 +35,13 @@ export default function workingGeniusContent(site) {
       whatHeading: 'What is Working Genius?',
       what: [
         'The 6 Types of Working Genius is a model created by Patrick Lencioni and The Table Group. It shows that all work moves through six stages, and that each person is naturally energized by some of them and drained by others.',
-        'A short assessment shows each person their two working geniuses (the work that gives them energy and joy), their two working competencies, and their two working frustrations. It isn’t a personality test. It is about how work gets done, and where each person fits.',
+        'A short assessment shows each person their two working geniuses (the work that gives them energy and joy), their two working competencies, and their two working frustrations. It isn’t a personality test. It’s about how work gets done, and where each person fits.',
       ],
       whatLink: { href: 'https://www.workinggenius.com/', text: 'Learn more from the creators at workinggenius.com' },
 
       typesHeading: 'The six types',
       typesIntro: 'Every project moves through three stages. Each stage needs two kinds of genius.',
-      typesMore: 'Select any type to see what it looks like in an owner-led business, and what it costs when it is missing.',
+      typesMore: 'Select any type to see what it looks like in an owner-led business, and what it costs when it’s missing.',
       industriesLine: 'Working Genius for',
       stages: [
         {
@@ -75,7 +75,7 @@ export default function workingGeniusContent(site) {
         { name: 'Fewer costly departures', body: 'Replacing a good employee means recruiting, training, and lost momentum. People who enjoy their work are more likely to stay.' },
         { name: 'Better hires and role design', body: 'Hiring for the geniuses a team is missing fills real gaps, instead of adding more of what you already have.' },
       ],
-      roiNote: 'Every project, in every industry, moves through the same six stages. That is why the model fits a construction company, a dealership, a professional practice, or a nonprofit equally well.',
+      roiNote: 'Every project, in every industry, moves through the same six stages. That’s why the model fits a construction company, a dealership, a professional practice, or a nonprofit equally well.',
 
       whyHeading: 'Why it works',
       why: [
@@ -121,7 +121,7 @@ export default function workingGeniusContent(site) {
       // Page-specific lines for the leads, in place of their usual short bio.
       leadNotes: {
         matt: 'Matt, a CPA and fractional CFO who has completed the Working Genius certification course, connects Working Genius to the numbers: where time and payroll go, and how a better-fit team shows up in productivity and profit.',
-        josh: 'Josh built and sold his own construction company and coaches owners and leadership teams. He is an EOS Implementer and brings Working Genius into the conversations owners have about seats, trust, and follow-through.',
+        josh: 'Josh built and sold his own construction company and coaches owners and leadership teams. He’s an EOS Implementer and brings Working Genius into the conversations owners have about seats, trust, and follow-through.',
       },
 
       faq: [
@@ -143,10 +143,10 @@ export default function workingGeniusContent(site) {
         },
         {
           q: 'Is Working Genius a personality test?',
-          a: 'No. It is a productivity model about how work gets done. It shows which kinds of work give each person energy and which wear them down, so you can put people where they do their best work.',
+          a: 'No. It’s a productivity model about how work gets done. It shows which kinds of work give each person energy and which wear them down, so you can put people where they do their best work.',
         },
         {
-          q: 'Who is it for?',
+          q: 'Who’s it for?',
           a: 'Owners, leadership teams, and whole teams of any size, in any industry. We work with a single leader, a leadership team, a department, or a whole company, in person or live online.',
         },
         {

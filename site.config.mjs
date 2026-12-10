@@ -124,7 +124,7 @@ export default {
       short: 'Greg is a Certified Working Genius Facilitator, culture builder, and engaging speaker with more than 30 years in entrepreneurship, sales, marketing, and leadership. He helps leaders put their people\u2019s strengths to work.',
       bio: [
         'Greg Snyder is a people magnet, culture builder, and engaging speaker who helps leaders bring out the best in their teams. With more than 30 years of experience spanning entrepreneurship, sales, marketing, and leadership, he brings practical insight and contagious energy to every room.',
-        'A Certified Working Genius Facilitator, Greg makes complex team dynamics understandable and actionable, helping organizations improve communication, reduce friction, and put people\u2019s strengths to work. He is also a co-founder of No Alumni.',
+        'A Certified Working Genius Facilitator, Greg makes complex team dynamics understandable and actionable, helping organizations improve communication, reduce friction, and put people\u2019s strengths to work. He’s also a co-founder of No Alumni.',
       ],
     },
   ],
@@ -167,7 +167,7 @@ export default {
       short:
         'Matt is a CPA, an entrepreneur, and a financial and operating adviser with more than 14 years of experience. He helps owners understand their numbers and use them to make decisions.',
       bio: [
-        'Matt founded Forest City CPA and works as a financial and operating adviser. He is a CPA licensed in Ohio and California, with more than 14 years of experience in accounting, financial reporting, and advisory work.',
+        'Matt founded Forest City CPA and works as a financial and operating adviser. He’s a CPA licensed in Ohio and California, with more than 14 years of experience in accounting, financial reporting, and advisory work.',
         'He works with owners to understand their numbers, make financial information more useful, and bring structure to consequential decisions. He also facilitates BUILD alongside Josh.',
       ],
     },

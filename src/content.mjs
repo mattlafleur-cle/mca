@@ -94,7 +94,7 @@ export default function content(site) {
       toolsIntro: 'They run in your browser, and we never see your answers.',
       tools: [
         { key: 'assessment', name: 'Owner Freedom Assessment', question: 'Does your business give you the life you want?', body: 'Rate 25 statements in about ten minutes and see where you stand on six areas, with a first step for the two that need it most.', cta: 'Take the Owner Freedom Assessment' },
-        { key: 'timeBack', name: 'Owner Freedom Calculator', question: 'How much of your life is your business consuming?', body: 'Compare the hours you work with the hours you would choose, and see what the gap adds up to over a year.', cta: 'Try the Owner Freedom Calculator' },
+        { key: 'timeBack', name: 'Owner Freedom Calculator', question: 'How much of your life is your business consuming?', body: 'Compare the hours you work with the hours you’d choose, and see what the gap adds up to over a year.', cta: 'Try the Owner Freedom Calculator' },
         { key: 'profit', name: 'Profit Levers Calculator', question: 'What could a small improvement do for your bottom line?', body: 'Explore how changes in pricing, direct costs, or overhead could affect your estimated operating profit.', cta: 'Try the Profit Levers Calculator' },
       ],
       pillarsHeading: 'Three kinds of help. Start with one.',
@@ -413,7 +413,7 @@ export default function content(site) {
         },
       ],
       emailPrompt: 'Prefer to write? Email us',
-      scopeHeading: 'Scope comes first',
+      scopeHeading: 'We agree on scope before we start',
       scope:
         'The right starting point depends on your business. We’ll agree on the people, questions, and work involved before an engagement begins.',
       faqHeading: 'Common questions',
@@ -444,7 +444,7 @@ export default function content(site) {
         },
         {
           q: 'Is there a way to start before talking with you?',
-          a: 'Yes. The Owner Freedom Calculator compares the hours you work with the hours you would choose, and the Profit Levers Calculator explores how pricing and cost changes could affect your estimated operating profit. Both are free and run in your browser; we never see your answers.',
+          a: 'Yes. The Owner Freedom Calculator compares the hours you work with the hours you’d choose, and the Profit Levers Calculator explores how pricing and cost changes could affect your estimated operating profit. Both are free and run in your browser; we never see your answers.',
         },
       ],
     },
@@ -456,7 +456,7 @@ export default function content(site) {
       eyebrow: 'How we work',
       headline: 'Start with a real conversation.',
       lead:
-        'We’ll ask what is happening in your business, what matters most, and what you need to decide.',
+        'We’ll ask what’s happening in your business, what matters most, and what you need to decide.',
       stepsHeading: 'What to expect',
       steps: [
         {
@@ -469,7 +469,7 @@ export default function content(site) {
         },
         {
           title: 'Choose the next steps',
-          body: 'Agree on priorities, who is responsible, and what kind of support would help.',
+          body: 'Agree on priorities, who’s responsible, and what kind of support would help.',
         },
         {
           title: 'Stay with the work',
@@ -485,11 +485,11 @@ export default function content(site) {
         },
         {
           q: 'What size of company is a good fit?',
-          a: 'We focus on owner-led businesses of roughly 5 to 50 people, where the owner is still close to the big decisions. That is a focus, not a rule. If you’re outside that range, reach out anyway.',
+          a: 'We focus on owner-led businesses of roughly 5 to 50 people, where the owner is still close to the big decisions. That’s a focus, not a rule. If you’re outside that range, reach out anyway.',
         },
         {
           q: 'What happens on the first call?',
-          a: 'It is a conversation about what you need and whether we’re a good fit. We’ll ask questions and share how we might help. It isn’t a free assessment or a sales pitch.',
+          a: 'It’s a conversation about what you need and whether we’re a good fit. We’ll ask questions and share how we might help. It isn’t a free assessment or a sales pitch.',
         },
         {
           q: 'Do you work with businesses in my industry?',
@@ -507,13 +507,13 @@ export default function content(site) {
       description:
         'Meet Josh Muller, business coach and former construction company owner; Matt LaFleur, CPA and fractional CFO; and Greg Snyder, Certified Working Genius Facilitator.',
       eyebrow: 'About',
-      headline: 'Building a better business means working with the owner, the team, and the facts at the same time.',
+      headline: 'A coach, a CPA, and a culture builder. One conversation about your business.',
       togetherHeading: 'Why work with us',
       noAlumniLine: 'Josh, Matt, and Greg also lead No Alumni.',
       noAlumniLink: 'How Maple Creek Advisors and No Alumni fit together',
       together: [
         'Josh helps owners get unstuck and lead the next move. Greg puts the right people on the right work. Matt brings the financial and operating view.',
-        `${name} brings the owner, the people, and the numbers into one relationship, so a sound decision connects to the work required to carry it out.`,
+        'You get the people side and the numbers side in the same room, so a good decision actually gets carried out.',
       ],
       whoHeading: 'Who we work with',
       who:
@@ -523,11 +523,11 @@ export default function content(site) {
         { title: 'Honest conversations', body: 'We say what we see, respectfully, and expect the same from you.' },
         { title: 'Useful facts', body: 'Decisions are better when the people and the numbers are both on the table.' },
         { title: 'Work that fits', body: 'The engagement should fit your business, not a template.' },
-        { title: 'Nobody builds alone', body: 'Nobody should have to build a business alone, or make its hardest decisions alone.' },
+        { title: 'Nobody builds alone', body: 'Owning a business can be lonely. Its hardest decisions shouldn’t be made alone.' },
       ],
       buildHeading: 'BUILD',
       buildBody:
-        'Josh created BUILD (Business United in Leadership Development), and Matt facilitates it with him. BUILD combines a peer community of owners with a practical method. It is open to owners whether or not they work with us.',
+        'Josh created BUILD (Business United in Leadership Development), and Matt facilitates it with him. BUILD combines a peer community of owners with a practical method. It’s open to owners whether or not they work with us.',
       buildLink: 'About BUILD',
     },
 
@@ -545,7 +545,7 @@ export default function content(site) {
       partsHeading: 'Three parts that work together',
       parts: [
         { title: 'A room', body: 'Regular gatherings where owners trade honest ideas with peers who carry the same weight.' },
-        { title: 'A method', body: 'A practical method for turning what is happening in the business into action.' },
+        { title: 'A method', body: 'A practical method for turning what’s happening in the business into action.' },
         { title: 'A guide', body: 'Josh and Matt facilitate the work: guides, not heroes, who hand you the map and point out the cliff.' },
       ],
       roomHeading: 'The room',
@@ -553,7 +553,7 @@ export default function content(site) {
       roomNote: 'Dates, places, and details change, so check the current schedule on the BUILD website.',
       guideHeading: 'The guides',
       guides: [
-        { name: 'Josh Muller', role: 'Founder', body: 'Josh created BUILD after building and selling a construction business of his own. He helps owners ask better questions, tackle what is holding them back, and lead with purpose.' },
+        { name: 'Josh Muller', role: 'Founder', body: 'Josh created BUILD after building and selling a construction business of his own. He helps owners ask better questions, tackle what’s holding them back, and lead with purpose.' },
         { name: 'Matt LaFleur', role: 'Facilitator', body: 'Matt brings the financial and operating view to the room, helping owners turn big ideas into clear priorities and practical next steps.' },
       ],
       retreatHeading: 'Retreat to Advance',
@@ -562,7 +562,7 @@ export default function content(site) {
       journeyHeading: 'How owners get involved',
       journey: [
         { title: 'Learn', body: 'Hear about BUILD from another owner, a referral, or online.' },
-        { title: 'Attend', body: 'Come to a breakfast, lunch, happy hour, or workshop. There is no commitment.' },
+        { title: 'Attend', body: 'Come to a breakfast, lunch, happy hour, or workshop. There’s no commitment.' },
         { title: 'Engage', body: 'Keep showing up, put a practical method to work, and build real relationships.' },
         { title: 'Lead and give', body: 'In time, help host a gathering, mentor another owner, or share what you have learned.' },
       ],
@@ -612,7 +612,7 @@ export default function content(site) {
     notFound: {
       title: `Page not found | ${name}`,
       description: 'The page you were looking for could not be found. Find services, how we work, and contact details here.',
-      headline: 'We could not find that page.',
+      headline: 'We couldn’t find that page.',
       lead: 'The link may be out of date, or the address may have a typo. These pages are a good place to pick things back up.',
     },
   };

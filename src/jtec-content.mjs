@@ -13,7 +13,7 @@ export default function jtecContent(site) {
     eyebrow: 'J-TEC Business Training · Wednesday, November 11, 2026',
     headline: 'Build a team that carries the work.',
     lead:
-      'Thanks for joining Building a Good Team with Josh Muller at J-TEC. Most owners in the trades are still carrying work their team should be carrying. Here is what we covered, the tool behind it, and how to keep the momentum going after today.',
+      'Thanks for joining Building a Good Team with Josh Muller at J-TEC. Most owners in the trades are still carrying work their team should be carrying. Here’s what we covered, the tool behind it, and how to keep the momentum going after today.',
     emailLabel: 'Email Josh',
 
     recapHeading: 'From the session',
@@ -22,7 +22,7 @@ export default function jtecContent(site) {
       { name: 'What a good team actually looks like', body: 'Not more people. The right people, clear on what they own, trusted to finish it.' },
       { name: 'The right people in the right seats', body: 'Each role has a job to do, and each person does their best work in a few kinds of work. Match them.' },
       { name: 'Give work away for good', body: 'Hand off the whole job, with a clear owner and a clear finish line, so it doesn’t come back to you.' },
-      { name: 'Move one obstacle', body: 'Name what is standing between your team in the field and the work, then take one step to start moving it.' },
+      { name: 'Move one obstacle', body: 'Name what’s standing between your team in the field and the work, then take one step to start moving it.' },
     ],
     stepHeading: 'Your one step this week',
     step: [

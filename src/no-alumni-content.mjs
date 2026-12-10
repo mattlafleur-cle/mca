@@ -13,7 +13,7 @@ export default function noAlumniContent(site) {
   return {
     noAlumni: {
       title: `${name} and No Alumni: One Crew, Two Rooms | ${name}`,
-      description: `${name} and No Alumni are two separate companies led by the same crew: Josh Muller, Matt LaFleur, and Greg Snyder. Here is which one to call.`,
+      description: `${name} and No Alumni are two separate companies led by the same crew: Josh Muller, Matt LaFleur, and Greg Snyder. Here’s which one to call.`,
       eyebrow: 'Partnership',
       headline: `${name} and No Alumni: one crew, two rooms.`,
       lead: `Two separate rooms, led by the same crew: Josh Muller, Matt LaFleur, and Greg Snyder. ${name} helps owners build the business around them. No Alumni helps people and teams find the work that fits them. Same people, same values, two ways to help.`,
@@ -104,7 +104,7 @@ export default function noAlumniContent(site) {
       ],
 
       closingHeading: 'One conversation is enough to start.',
-      closingBody: 'Tell us what is going on with you, your team, or your business. We’ll point you to the right place, whichever room it lives in.',
+      closingBody: 'Tell us what’s going on with you, your team, or your business. We’ll point you to the right place, whichever room it lives in.',
       naCallText: 'Schedule a call with No Alumni',
       naCallUrl: 'https://fantastical.app/mattlafleur/new-game-readiness-assessment',
     },

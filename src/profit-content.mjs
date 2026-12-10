@@ -110,7 +110,7 @@ export default function profitContent(site) {
         ],
         price: [
           'List your main products or services with their current prices and when each was last changed. Note which ones carry the most cost pressure.',
-          'Before changing prices, think through which customers would notice, how they would hear about it, and what you would do if volume dipped.',
+          'Before changing prices, think through which customers would notice, how they would hear about it, and what you’d do if volume dipped.',
         ],
         direct: [
           'Compare margins across your recent jobs, products, or services. Look for the ones where direct costs ran highest, and ask why.',
@@ -122,12 +122,12 @@ export default function profitContent(site) {
         ],
       },
 
-      ctaHeading: 'Your numbers can tell a more useful story.',
-      ctaBody: 'We help owners understand what is driving profit, including pricing, margins, and the profitability of jobs, services, or customers, and decide what to do next. Bring your questions and, if you have them, a recent set of financial statements. A 20-minute conversation with Josh or Matt is a good place to see what the numbers suggest and whether a deeper look would be useful.',
+      ctaHeading: 'Want help reading your numbers?',
+      ctaBody: 'We help owners understand what’s driving profit, including pricing, margins, and the profitability of jobs, services, or customers, and decide what to do next. Bring your questions and, if you have them, a recent set of financial statements. A 20-minute conversation with Josh or Matt is a good place to see what the numbers suggest and whether a deeper look would be useful.',
       ctaButton: 'Talk about your numbers',
       ctaCfo: 'About fractional CFO services',
       emailButton: 'Email us about my scenario',
-      emailNote: 'This opens a draft in your own email app with your numbers filled in. Nothing is sent until you send it, and you can edit or delete anything first, including any figures you would rather not share.',
+      emailNote: 'This opens a draft in your own email app with your numbers filled in. Nothing is sent until you send it, and you can edit or delete anything first, including any figures you’d rather not share.',
       emailSubject: 'My Profit Levers Calculator scenario',
       otherTool: 'Also try the Owner Freedom Calculator: how much of your life is your business consuming?',
 

@@ -100,7 +100,7 @@ export default function speakingContent(site) {
 
       stepsHeading: 'How it works',
       steps: [
-        { title: 'A short call', body: 'Who is in the room, what you want to change, where, and when.' },
+        { title: 'A short call', body: 'Who’s in the room, what you want to change, where, and when.' },
         { title: 'We design it', body: 'Format, length, and examples built for your audience.' },
         { title: 'Preparation', body: 'Assessments and logistics handled ahead of time, where the topic calls for them.' },
         { title: 'The session', body: 'Practical, engaging, and grounded in real work.' },

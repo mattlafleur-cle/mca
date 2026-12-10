@@ -23,7 +23,7 @@ export default function caseStudiesContent(site) {
       description: 'Working Genius keynotes and team workshops from Maple Creek Advisors, including the Private Physicians Alliance, Rush Enterprises, and a leadership retreat in Aruba.',
       eyebrow: 'Case studies',
       headline: 'Our work, in the room.',
-      lead: 'From a Fortune 500 headquarters to a national physician conference to a leadership retreat in Aruba, here is who we worked with, what they needed, and what we did.',
+      lead: 'From a Fortune 500 headquarters to a national physician conference to a leadership retreat in Aruba, here’s who we worked with, what they needed, and what we did.',
       // Figures confirmed by Matt (2026-12-06): about 250 practices at the PPA meeting; Rush Enterprises is Fortune 500;
       // survey results from the two most recent events.
       stats: [
@@ -63,7 +63,7 @@ export default function caseStudiesContent(site) {
         ['Focus', 'The 6 Types of Working Genius, then core values'],
       ],
       sections: [
-        { heading: 'Day one: Working Genius', paras: ['Every leader took the Working Genius assessment before the retreat. On site, we read the team map together: who is energized by which kind of work, where work stalls between ideas, decisions, and follow-through, and who should own what.'] },
+        { heading: 'Day one: Working Genius', paras: ['Every leader took the Working Genius assessment before the retreat. On site, we read the team map together: who’s energized by which kind of work, where work stalls between ideas, decisions, and follow-through, and who should own what.'] },
         { heading: 'Day two: core values', paras: ['With a shared language for how each leader works best, the team turned to what the company stands for. Together they separated the values they live from the ones they aspire to and tied each value to behavior people can see.'] },
         { heading: 'What they took home', paras: ['Each leader’s six types of Working Genius, greater alignment as a leadership team, and a first draft of the core values for their growth-stage company.'] },
       ],

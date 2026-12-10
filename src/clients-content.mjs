@@ -11,7 +11,7 @@ export default function clientsContent(site) {
     title: `2027 Client Updates | ${name}`,
     description: `Announcements, changes, and new benefits for current ${name} clients in 2027.`,
     eyebrow: 'For current clients',
-    headline: 'What is changing in 2027, and what it means for you.',
+    headline: 'What’s changing in 2027, and what it means for you.',
     lead: 'This page collects the announcements, changes, and new client benefits we’re making for 2027, so you have one place to read them and come back to them.',
     // Shown under the hero, e.g. 'October 12, 2026'. Leave empty to hide.
     updated: 'October 12, 2026',
@@ -55,6 +55,6 @@ export default function clientsContent(site) {
     faq: [],
 
     closingHeading: 'Questions about any of this?',
-    closingBody: 'We would rather talk it through than have you guess. Schedule a time, or email us and we’ll get back to you.',
+    closingBody: 'We’d rather talk it through than have you guess. Schedule a time, or email us and we’ll get back to you.',
   };
 }

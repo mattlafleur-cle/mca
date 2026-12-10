@@ -20,11 +20,11 @@ export default function servicePages(site) {
         {
           heading: 'Signs it may be time',
           list: [
-            'You get financial reports, but you do not trust them or use them to decide anything.',
+            'You get financial reports, but you don’t trust them or use them to decide anything.',
             'Cash feels tight even when sales are up.',
-            'You are weighing a hire, an expansion, an equipment purchase, or a price change and want the numbers behind it.',
-            'A lender, investor, or partner is asking questions you cannot answer quickly.',
-            'You are thinking about a sale, a succession plan, or the next stage of growth.',
+            'You’re weighing a hire, an expansion, an equipment purchase, or a price change and want the numbers behind it.',
+            'A lender, investor, or partner is asking questions you can’t answer quickly.',
+            'You’re thinking about a sale, a succession plan, or the next stage of growth.',
           ],
         },
         {
@@ -38,7 +38,7 @@ export default function servicePages(site) {
             'Preparing for conversations with lenders, investors, or buyers',
             'Strengthening the financial processes and people behind the numbers',
           ],
-          note: 'Scope is agreed before work begins. Tax preparation and attest services (audits, reviews, and compilations) are not part of this service.',
+          note: 'Scope is agreed before work begins. Tax preparation and attest services (audits, reviews, and compilations) aren’t part of this service.',
         },
         {
           heading: 'Who leads the work',
@@ -69,7 +69,7 @@ export default function servicePages(site) {
         },
         {
           q: 'Do you prepare taxes or perform audits?',
-          a: `No. ${name} is not a registered CPA firm and does not provide tax preparation or attest services such as audits, reviews, or compilations.`,
+          a: `No. ${name} isn’t a registered CPA firm and doesn’t provide tax preparation or attest services such as audits, reviews, or compilations.`,
         },
         {
           q: 'Do you only work in Akron and Cleveland?',
@@ -82,9 +82,9 @@ export default function servicePages(site) {
       title: `Business Advisory Services in ${region} | ${name}`,
       description: `Business advisory for owner-led companies across ${region}: strategic planning, growth decisions, operating rhythm, and succession readiness.`,
       eyebrow: `Business advisory in ${region}`,
-      headline: 'Advice that connects the people, the plan, and the numbers.',
+      headline: 'A second set of eyes on the big decisions, from people who’ve run businesses.',
       lead:
-        'Big business decisions rarely sit neatly in one lane. Business advisory with Josh Muller and Matt LaFleur brings leadership experience and financial clarity to the same table, so the plan you choose is one your team and your finances can carry.',
+        'Big decisions rarely sit in one lane. Business advisory with Josh Muller and Matt LaFleur brings leadership experience and financial clarity to the same table, so the plan you choose is one your team and your finances can carry.',
       serviceType: 'Business advisory services',
       sections: [
         {
@@ -92,7 +92,7 @@ export default function servicePages(site) {
           list: [
             'Setting direction for the next one to three years',
             'Deciding whether to hire, expand, add a location, or change what you sell',
-            'Building a management rhythm so priorities do not stall between meetings',
+            'Building a management rhythm so priorities don’t stall between meetings',
             'Getting a leadership team aligned on the same goals and the same numbers',
             'Preparing the business, and yourself, for a sale or succession',
           ],
@@ -112,7 +112,7 @@ export default function servicePages(site) {
           heading: 'Two advisers, one relationship',
           paras: [
             'Josh built and sold a construction company and now coaches owners and leadership teams. Matt is a CPA and financial and operating adviser. Together they cover the questions an owner usually has to take to two different people, and they make sure the answers fit together.',
-            'You do not need both from day one. An engagement can start in one lane and bring in the other when the work calls for it.',
+            'You don’t need both from day one. An engagement can start in one lane and bring in the other when the work calls for it.',
           ],
         },
       ],
@@ -127,7 +127,7 @@ export default function servicePages(site) {
         },
         {
           q: 'What size of business is a good fit?',
-          a: 'We focus on owner-led businesses of roughly 5 to 50 people, but that is a guide, not a rule. If you are outside that range, reach out anyway.',
+          a: 'We focus on owner-led businesses of roughly 5 to 50 people, but that’s a guide, not a rule. If you’re outside that range, reach out anyway.',
         },
         {
           q: 'Where do you work?',
@@ -140,13 +140,13 @@ export default function servicePages(site) {
       title: `Business Coaching in ${region} | ${name}`,
       description: `Business coaching for owners and leadership teams in Akron, Cleveland, Cuyahoga Falls, Elyria, and ${region}, from a coach who built and sold a company.`,
       eyebrow: `Business coaching in ${region}`,
-      headline: 'Business coaching from someone who has built and sold companies.',
+      headline: 'Business coaching from someone who’s built and sold a company.',
       lead:
         'Josh Muller owned and sold a construction company before he started coaching owners. He knows the pressure, the risk, and the responsibility of leading an owner-led business, and he coaches from that experience.',
       serviceType: 'Business coaching',
       sections: [
         {
-          heading: 'Who it is for',
+          heading: 'Who it’s for',
           list: [
             'Owners whose teams are growing while decisions still come back to them',
             'Leadership teams that need to get aligned and stay accountable',
@@ -174,7 +174,7 @@ export default function servicePages(site) {
         {
           heading: 'When the question is team fit',
           paras: [
-            'Sometimes the hard part is not the decision but who carries it. We use The 6 Types of Working Genius to show where each person does their best work, and where work stalls between people. Greg Snyder, a Certified Working Genius Facilitator, leads that work.',
+            'Sometimes the hard part isn’t the decision but who carries it. We use The 6 Types of Working Genius to show where each person does their best work, and where work stalls between people. Greg Snyder, a Certified Working Genius Facilitator, leads that work.',
           ],
           link: { key: 'workingGenius', text: 'The 6 Types of Working Genius for your team' },
         },

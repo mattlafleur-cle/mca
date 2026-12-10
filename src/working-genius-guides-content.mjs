@@ -40,7 +40,7 @@ export default function workingGeniusGuides(site) {
       slug: 'wonder', letter: 'W', name: 'Wonder', stage: 'Ideation',
       description: 'What the Wonder Working Genius looks like in an owner-led business, what it costs when no one on the team has it, and how owners can put it to work.',
       lead: 'Wonder is the first stage of all work: noticing that something could be better and asking the questions no one has asked yet.',
-      answer: 'Wonder is one of The 6 Types of Working Genius. People with the Wonder genius are energized by pondering, questioning, and sensing that something in the business could be better. It sits in the Ideation stage, before any idea or plan exists, and it is often the first step in finding a problem worth solving.',
+      answer: 'Wonder is one of The 6 Types of Working Genius. People with the Wonder genius are energized by pondering, questioning, and sensing that something in the business could be better. It sits in the Ideation stage, before any idea or plan exists, and it’s often the first step in finding a problem worth solving.',
       looksLike: [
         'Asking why the business does something the way it does',
         'Noticing a customer trend, a recurring complaint, or a missed opportunity before anyone else',
@@ -55,7 +55,7 @@ export default function workingGeniusGuides(site) {
       frustration: 'For someone whose frustration is Wonder, open-ended speculation can feel like wasted time. They want to know the question and get moving. That isn’t a flaw; it simply means wondering time should be focused, with a clear end, when they’re in the room.',
       owners: [
         'Protect a little unhurried time each month for you and your leaders to ask what could be better.',
-        'If your team has no one with Wonder, make it a habit: open planning meetings with one question about what is changing for your customers.',
+        'If your team has no one with Wonder, make it a habit: open planning meetings with one question about what’s changing for your customers.',
         'Value the person who asks the inconvenient question. They’re often doing the work the business needs first.',
       ],
       faq: [
@@ -79,9 +79,9 @@ export default function workingGeniusGuides(site) {
         'Every new idea has to come from the owner, so growth depends on one person',
         'The team copies what competitors do instead of creating what customers need',
       ],
-      frustration: 'For someone whose frustration is Invention, being asked for brand-new ideas on demand can be draining. They do better reacting to an idea than producing one, and that is valuable too, especially for refining what others create.',
+      frustration: 'For someone whose frustration is Invention, being asked for brand-new ideas on demand can be draining. They do better reacting to an idea than producing one, and that’s valuable too, especially for refining what others create.',
       owners: [
-        'Notice whether you’re the only source of new ideas in the business. If you are, that is a dependency worth addressing.',
+        'Notice whether you’re the only source of new ideas in the business. If you are, that’s a dependency worth addressing.',
         'Give inventive people a clear problem and room to explore, then bring in judgment before anything moves forward.',
         'Separate idea time from decision time, so new ideas aren’t judged before they’re fully formed.',
       ],
@@ -93,7 +93,7 @@ export default function workingGeniusGuides(site) {
     'wg-discernment': type({
       slug: 'discernment', letter: 'D', name: 'Discernment', stage: 'Activation',
       description: 'What the Discernment Working Genius looks like in an owner-led business, what it costs when no one has it, and how owners can put it to work.',
-      lead: 'Discernment is the instinct for whether an idea will work: spotting what is promising, what is missing, and what to adjust before committing.',
+      lead: 'Discernment is the instinct for whether an idea will work: spotting what’s promising, what’s missing, and what to adjust before committing.',
       answer: 'Discernment is one of The 6 Types of Working Genius. People with the Discernment genius are energized by using intuition and judgment to evaluate ideas and plans, often sensing what will work before they can fully explain why. It sits in the Activation stage, where ideas are tested before people are asked to act on them.',
       looksLike: [
         'Quickly seeing the weak spot in a plan, and how to fix it',
@@ -124,7 +124,7 @@ export default function workingGeniusGuides(site) {
       answer: 'Galvanizing is one of The 6 Types of Working Genius. People with the Galvanizing genius are energized by rallying, inspiring, and organizing others to take action on an idea or plan. It sits in the Activation stage, where an approved idea needs people behind it before the real work can begin.',
       looksLike: [
         'Getting the team excited and moving on a new initiative',
-        'Comfortably pushing people to start, even when it is uncomfortable',
+        'Comfortably pushing people to start, even when it’s uncomfortable',
         'Recruiting the right people to help',
         'Keeping energy up in the early days of a change',
       ],
@@ -167,7 +167,7 @@ export default function workingGeniusGuides(site) {
         'When you hire for support roles, look for Enablement, not just availability.',
       ],
       faq: [
-        { q: 'Is Enablement just being agreeable?', a: 'No. Enablement is the energy for responding to real needs and helping work move. Strong enablers also know when to say what is needed to make help effective.' },
+        { q: 'Is Enablement just being agreeable?', a: 'No. Enablement is the energy for responding to real needs and helping work move. Strong enablers also know when to say what’s needed to make help effective.' },
         { q: 'Why do enablers burn out?', a: 'Because their willingness makes them the default for every request. Without boundaries and clear priorities, the people who help most can end up overloaded.' },
       ],
     }),
@@ -189,12 +189,12 @@ export default function workingGeniusGuides(site) {
       ],
       frustration: 'For someone whose frustration is Tenacity, the final stretch of detailed follow-through can feel draining. They often contribute most earlier in a project and should hand off the finish to someone who enjoys it.',
       owners: [
-        'Look at where work stalls near the end in your business, such as punch lists, closeouts, or invoicing. That is often where Tenacity is missing, and where profit leaks.',
+        'Look at where work stalls near the end in your business, such as punch lists, closeouts, or invoicing. That’s often where Tenacity is missing, and where profit leaks.',
         'Give tenacious people real ownership of finishing, not just reminders.',
         'Pair Tenacity with Galvanizing so the business both starts and finishes well.',
       ],
       faq: [
-        { q: 'Is Tenacity the same as being stubborn?', a: 'No. Tenacity is the energy for finishing work well. It is about completion and standards, not refusing to change course.' },
+        { q: 'Is Tenacity the same as being stubborn?', a: 'No. Tenacity is the energy for finishing work well. It’s about completion and standards, not refusing to change course.' },
         { q: 'How does missing Tenacity affect profit?', a: 'Unfinished work often means delayed billing, rework, and unhappy customers. In many businesses, the last ten percent of a job is where margins are kept or lost.' },
       ],
     }),
@@ -210,7 +210,7 @@ export default function workingGeniusGuides(site) {
       background: 'Josh Muller built and sold a construction company of his own before he began coaching owners, so this work starts from the realities of jobs, crews, and cash.',
       stallsHeading: 'Where work tends to stall',
       stalls: [
-        { stage: 'Ideation', body: 'Estimating and preconstruction can lack fresh thinking. The same assumptions and methods carry from bid to bid, even when there is a better way.' },
+        { stage: 'Ideation', body: 'Estimating and preconstruction can lack fresh thinking. The same assumptions and methods carry from bid to bid, even when there’s a better way.' },
         { stage: 'Activation', body: 'Bid and no-bid decisions, job planning, and getting crews behind a new process often route back to the owner, who becomes the bottleneck.' },
         { stage: 'Implementation', body: 'Field support, change orders, punch lists, and closeout depend on steady help and real follow-through. When they stall, final billing and retainage stall with them.' },
       ],
@@ -234,7 +234,7 @@ export default function workingGeniusGuides(site) {
       ],
       faq: [
         { q: 'Does Working Genius work for field crews, or only the office?', a: 'Both. The six types describe kinds of work, not job titles. Field leaders, project managers, estimators, and office staff all move work through the same stages.' },
-        { q: 'Where should a construction company start?', a: 'Usually with the leadership team: the owner, project managers, and key office and field leaders. Their team map shows where jobs stall most, and that is the best place to begin.' },
+        { q: 'Where should a construction company start?', a: 'Usually with the leadership team: the owner, project managers, and key office and field leaders. Their team map shows where jobs stall most, and that’s the best place to begin.' },
       ],
     }),
     'wg-golf-cart-dealerships': industry({
@@ -253,7 +253,7 @@ export default function workingGeniusGuides(site) {
       ],
       costHeading: 'What it costs',
       costs: [
-        'A service bay that is busy but not finishing tickets on time',
+        'A service bay that’s busy but not finishing tickets on time',
         'Missed accessory and follow-up sales after delivery',
         'Off-season time spent without a clear plan for spring',
         'An owner covering the sales floor, the service desk, and the books at once',
@@ -270,7 +270,7 @@ export default function workingGeniusGuides(site) {
         { key: 'growTeam', text: 'Grow your team' },
       ],
       faq: [
-        { q: 'When is the best time for a dealership to do this work?', a: 'The off-season. That is when there is room to think, assess the team, and change roles before the spring rush.' },
+        { q: 'When is the best time for a dealership to do this work?', a: 'The off-season. That’s when there’s room to think, assess the team, and change roles before the spring rush.' },
         { q: 'Does this apply to small shops as well as larger dealers?', a: 'Yes. In a small shop, one person often covers several stages. Knowing which work drains them helps decide what to hand off first.' },
       ],
     }),
@@ -279,7 +279,7 @@ export default function workingGeniusGuides(site) {
       title: `Working Genius for Churches and Ministries | ${name}`,
       description: 'How The 6 Types of Working Genius helps church staff, leaders, and volunteer teams serve with more energy and less burnout, in person anywhere or live online.',
       headline: 'Working Genius for churches and ministries',
-      lead: 'Church staff and volunteers often carry more than they can sustain. Working Genius helps leaders see who is energized by which work, so people can serve where they thrive.',
+      lead: 'Church staff and volunteers often carry more than they can sustain. Working Genius helps leaders see who’s energized by which work, so people can serve where they thrive.',
       answer: 'In a church or ministry, The 6 Types of Working Genius maps to how ministry work gets done: sensing needs and imagining new ministries (Wonder and Invention), discerning direction and rallying people (Discernment and Galvanizing), and serving and following through (Enablement and Tenacity). It gives staff and volunteer teams a shared language for serving well without burning out.',
       background: `${name} also offers leadership coaching, financial stewardship, and fractional CFO support for churches.`,
       stallsHeading: 'Where work tends to stall',
@@ -307,7 +307,7 @@ export default function workingGeniusGuides(site) {
         { key: 'growTeam', text: 'Grow your team' },
       ],
       faq: [
-        { q: 'Can volunteers take the Working Genius assessment?', a: 'Yes. It works for anyone who does work with others, paid or not, and it is especially useful for matching volunteers to roles they will keep.' },
+        { q: 'Can volunteers take the Working Genius assessment?', a: 'Yes. It works for anyone who does work with others, paid or not, and it’s especially useful for matching volunteers to roles they’ll keep.' },
         { q: 'Is Working Genius a spiritual gifts assessment?', a: 'No. It describes the kinds of work that give people energy, not spiritual gifts. Many churches find the two complement each other.' },
       ],
     }),

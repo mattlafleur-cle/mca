@@ -19,7 +19,7 @@ export default function sellContent(site) {
       'Strongsville', 'Avon', 'Avon Lake', 'North Ridgeville', 'Elyria', 'Lorain',
     ],
     eyebrow: `Selling a business in ${region}`,
-    headline: 'Sell your business on your terms, when it is ready.',
+    headline: 'Sell your business on your terms, when it’s ready.',
     lead:
       'Selling a company is usually the largest financial decision an owner ever makes, and most owners make it once. Josh Muller built and sold a company of his own. Matt LaFleur is a CPA who helps owners get their numbers ready for a buyer. We can help you prepare the business, advise you through a sale, or represent you from the first buyer conversation to the closing table, for owners in Akron, the west side of Cleveland, and across Northeast Ohio.',
 
@@ -105,9 +105,9 @@ export default function sellContent(site) {
     valuesIntro:
       'A sale is more than a transaction. We pay attention to the deal, to the business, and to the owner on the other side of it.',
     values: [
-      { title: 'We have been on your side of the table', body: 'Josh built and sold a company. We know what it feels like to hand over something you spent years building.' },
+      { title: 'We’ve been on your side of the table', body: 'Josh built and sold a company. We know what it feels like to hand over something you spent years building.' },
       { title: 'The numbers come first', body: 'A CPA prepares the financial story before a buyer sees it, so diligence confirms what you said instead of reopening the price.' },
-      { title: 'Value is built before it is sold', body: 'Because we also coach owners and leadership teams, we can help raise what the business is worth, not just find a buyer for it today.' },
+      { title: 'Value is built before it’s sold', body: 'Because we also coach owners and leadership teams, we can help raise what the business is worth, not just find a buyer for it today.' },
       { title: 'Straight talk on value', body: 'We tell you what we think buyers will pay and why, even when it isn’t the number you hoped for, and what it would take to change it.' },
     ],
 
@@ -121,7 +121,7 @@ export default function sellContent(site) {
       { title: 'Close and hand off', body: 'Sign, fund, and lead the transition so the business you built keeps running well.' },
     ],
 
-    peopleHeading: 'Who you would work with',
+    peopleHeading: 'Who you’d work with',
     people: {
       josh:
         'Josh built and sold a construction company before he started coaching owners and leadership teams. He works on the owner and people side of a sale: readiness, the team that stays, and the decisions an owner faces on the way out.',
@@ -156,7 +156,7 @@ export default function sellContent(site) {
       },
       {
         q: 'What if I am not ready to sell yet?',
-        a: 'That is the best time to call. Owners who start early have more choices about timing, buyers, and terms. Exit planning can also make the business stronger to keep, even if you decide not to sell.',
+        a: 'That’s the best time to call. Owners who start early have more choices about timing, buyers, and terms. Exit planning can also make the business stronger to keep, even if you decide not to sell.',
       },
       {
         q: 'Do you help owners in Akron and on the west side of Cleveland?',
@@ -166,6 +166,6 @@ export default function sellContent(site) {
 
     closingHeading: 'Thinking about selling? Start with a confidential conversation.',
     closingBody:
-      'Tell us about the business, your timing, and what you want next. We’ll tell you honestly where you stand and what we would do first.',
+      'Tell us about the business, your timing, and what you want next. We’ll tell you honestly where you stand and what we’d do first.',
   };
 }
