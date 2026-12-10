@@ -245,7 +245,7 @@ main:focus { outline: none; }
 
 /* Home hero -------------------------------------------------------------- */
 .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
-/* The chooser follows the hero directly; keep the gap between them tight. */
+/* The picker follows the hero directly; keep the gap between them tight. */
 .hero + .section { padding-top: clamp(1rem, 0.5rem + 1.5vw, 2rem); }
 .hero-inner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: stretch; }
 .hero-copy { display: grid; gap: 1.5rem; align-content: center; min-width: 0; }
@@ -318,53 +318,79 @@ main:focus { outline: none; }
 .jump a:hover { border-color: var(--evergreen); color: var(--evergreen); }
 
 /* Situations ------------------------------------------------------------- */
-.chooser {
-  list-style: none;
+/* "Which one sounds like you?" picker. Stacked cards without JavaScript; tabs with it (site.js adds .is-tabbed). */
+.picker { display: grid; gap: clamp(0.875rem, 0.5rem + 1vw, 1.25rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.picker-tabs[hidden], .picker-panel[hidden] { display: none; }
+.picker-panel {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.875rem, 0.5rem + 1vw, 1.25rem);
-}
-.chooser li { display: flex; min-width: 0; }
-.chooser-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-  width: 100%;
-  padding: 1.5rem 1.5rem 1.35rem;
+  gap: 0.9rem;
+  align-content: start;
+  min-width: 0;
+  padding: clamp(1.35rem, 1rem + 1.5vw, 2.25rem);
   background: var(--paper-card);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--maple);
+}
+.picker-panel h3 { font-size: var(--step-2); line-height: 1.2; max-width: 22em; }
+.picker-panel p { max-width: 42em; }
+.picker-kicker, .picker-start {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--maple-ink);
+}
+.picker-start { color: var(--ink); margin-top: 0.4rem; }
+.picker-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.picker-links .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.picker-panel .actions { margin-top: 0.4rem; }
+.picker-panel:focus-visible { outline-offset: 4px; }
+.picker-unsure { margin-top: 1.25rem; color: var(--ink-muted); }
+.picker.is-tabbed { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.picker.is-tabbed .picker-kicker { display: none; }
+.picker-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.picker-tab {
+  min-height: 52px;
+  padding: 0.65rem 0.9rem;
+  font: 700 1rem/1.25 var(--font-ui);
   color: var(--ink);
-  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-bottom: 3px solid var(--rule);
+  border-radius: var(--radius);
+  cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
-.chooser-card:hover { border-color: var(--evergreen); border-left-color: var(--maple); background: var(--paper); color: var(--ink); }
-.chooser-text { font-size: var(--step-1); line-height: 1.4; }
-.chooser-path {
-  font-family: var(--font-ui);
-  font-weight: 500;
-  font-size: 1rem;
-  color: var(--evergreen);
+.picker-tab:hover { border-color: var(--evergreen); }
+.picker-tab[aria-selected="true"] { background: var(--evergreen); color: var(--on-dark); border-color: var(--evergreen); border-bottom-color: var(--maple); }
+@media (max-width: 44rem) {
+  .picker { grid-template-columns: minmax(0, 1fr); }
+  .picker-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.chooser-path::after { content: ' \2192'; color: var(--maple-ink); }
-.chooser-label {
-  font-size: var(--step--1);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--maple-ink);
-  margin-right: 0.35rem;
+
+/* "How we work with you" badges (About and Contact). */
+.work-badges-section { padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); border-bottom: 1px solid var(--rule); }
+.work-badges-label { font-family: var(--font-ui); font-size: 0.95rem; font-weight: 700; color: var(--maple-ink); margin-bottom: 1rem; }
+.work-badges { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+.work-badges li {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--maple);
+  border-radius: var(--radius);
 }
-.chooser-card:hover .chooser-path { text-decoration: underline; text-decoration-color: var(--maple); text-underline-offset: 0.3em; }
-.chooser-unsure {
-  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.5rem;
-}
-.chooser-unsure p { color: var(--ink-muted); }
-@media (max-width: 44rem) { .chooser { grid-template-columns: minmax(0, 1fr); } }
+.work-badges strong { font-size: 1.05rem; line-height: 1.3; }
+.work-badges span { font-size: 0.95rem; color: var(--ink-muted); line-height: 1.45; }
+@media (max-width: 60rem) { .work-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) { .work-badges { grid-template-columns: minmax(0, 1fr); } }
 
 /* Pillars ---------------------------------------------------------------- */
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 0.5rem + 1.5vw, 1.75rem); }
@@ -762,10 +788,9 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
   text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.95rem;
 }
 .lane-chip { border: 0; border-radius: 0; padding: 0; }
-.text-link::after, .chooser-path::after { content: none; }
+.text-link::after { content: none; }
 .stage-num { background: var(--paper); color: var(--maple-ink); border-radius: 0; width: auto; padding-right: 0.6rem; font-family: var(--font-ui); font-weight: 700; font-size: 1rem; justify-content: start; }
 .step-num { font-family: var(--font-ui); font-weight: 700; font-size: 1.6rem; }
-.chooser-label { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.95rem; }
 .service-list h4, .stage-questions dt { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.95rem; }
 
 /* Home hero: Cuyahoga Valley photo, dark wash behind the text, brand stripes along the bottom ------

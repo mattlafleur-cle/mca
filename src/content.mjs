@@ -73,19 +73,69 @@ export default function content(site) {
         'We’re Josh Muller and Matt LaFleur, with Greg Snyder. We sit down with owners, figure out what’s actually stuck, and build a plan you’ll use.',
       audience:
         'For owners who feel stuck and want a clear next step, in any industry.',
-      situationsHeading: 'Where does it hurt right now?',
-      chooserIntro: 'Pick the one that sounds like your week. Each one points to where we’d start.',
-      // Each situation links to the Services section where that work usually starts.
-      situations: [
-        { text: 'Your team is growing, but decisions still come back to you.', page: 'coaching', start: 'Business coaching' },
-        { text: 'You have financial reports, but not a clear view of what to do next.', page: 'fractionalCfo', start: 'Fractional CFO support' },
-        { text: 'You’re deciding what to change, what to protect, and who should own the next step.', anchor: 'financial-operations', start: 'Operating support' },
-        { text: 'You want an experienced thinking partner who understands both the people and the numbers.', page: 'advisory', start: 'Business advisory' },
-        { text: 'Good people are in the wrong seats, or work keeps stalling between them.', page: 'workingGenius', start: 'The 6 Types of Working Genius' },
-        { text: 'The business is growing, and so is the chaos.', page: 'growBusiness', start: 'EOS and an operating rhythm' },
+      // "Which one sounds like you?" picker: tabs with JavaScript, stacked cards without it.
+      // Each problem links to the pages where that work usually starts (route keys or a services anchor).
+      pickerHeading: 'Which one sounds like you?',
+      pickerIntro: 'Most owners who call us are dealing with one of these. Pick the closest and we’ll show you where we’d start.',
+      pickerCta: 'This is me. Let’s talk.',
+      pickerStartLabel: 'Where we’d start',
+      problems: [
+        {
+          id: 'people',
+          tab: 'People issues',
+          title: 'Good people, but it isn’t clicking.',
+          body: [
+            'Work stalls between people. Meetings end without decisions. The same frustrations come up every week, and somehow it all comes back to you.',
+            'Usually it isn’t effort. It’s people in seats that drain them, unclear ownership, and no shared language for how the team works best. We fix that with the team in the room.',
+          ],
+          links: [
+            { page: 'workingGenius', text: 'The 6 Types of Working Genius' },
+            { page: 'coaching', text: 'Business coaching' },
+            { page: 'coreValues', text: 'Core values, mission, and vision' },
+          ],
+        },
+        {
+          id: 'profit',
+          tab: 'Not enough profit',
+          title: 'Busy all year, and not much to show for it.',
+          body: [
+            'Sales are up, but cash is tight. You get reports, but they don’t tell you what to do next, and pricing feels like guesswork.',
+            'We sit down with your numbers, find where the money goes, and build forecasting and reporting you can use to make decisions on time.',
+          ],
+          links: [
+            { page: 'fractionalCfo', text: 'Fractional CFO support' },
+            { page: 'profit', text: 'Try the Profit Levers Calculator' },
+          ],
+        },
+        {
+          id: 'time',
+          tab: 'No time',
+          title: 'The business runs on you, and you’re tired.',
+          body: [
+            'Every question finds its way to your desk. You can’t take a week off without your phone. The big priorities keep losing to today’s fires.',
+            'We help you decide what matters most, hand off what others can own, and set a weekly rhythm so the business keeps moving without you in every decision.',
+          ],
+          links: [
+            { page: 'assessment', text: 'Take the Owner Freedom Assessment' },
+            { page: 'timeBack', text: 'Try the Owner Freedom Calculator' },
+            { page: 'coaching', text: 'Business coaching' },
+          ],
+        },
+        {
+          id: 'stuck',
+          tab: 'Stuck',
+          title: 'You’ve tried things. Nothing seems to stick.',
+          body: [
+            'The business is growing, and so is the chaos. Plans get made and then fade. You want someone who understands both the people and the numbers to look at the whole picture with you.',
+            'We start by finding what’s actually stuck, then agree on a plan, an operating rhythm, and who owns each next step.',
+          ],
+          links: [
+            { page: 'growBusiness', text: 'EOS and an operating rhythm' },
+            { page: 'advisory', text: 'Business advisory' },
+          ],
+        },
       ],
-      chooserStartLabel: 'Start with',
-      chooserUnsure: 'Not sure which one fits? That’s what the first call is for.',
+      pickerUnsure: 'Not sure which one fits? That’s what the first call is for.',
       eventsHeading: 'Upcoming events',
       // Route keys; each card uses that event's `home` copy and disappears after its date (src/events-content.mjs).
       events: ['workshop', 'holidayParty'],
@@ -508,6 +558,14 @@ export default function content(site) {
         'Meet business coach Josh Muller, experienced CFO and leader Matt LaFleur, and Certified Working Genius Facilitator Greg Snyder.',
       eyebrow: 'About',
       headline: 'A coach, a CFO, and a culture builder. One conversation about your business.',
+      // "How we work with you" badges, shown on About and Contact. Only facts already stated elsewhere on the site.
+      workBadgesLabel: 'How we work with you',
+      workBadges: [
+        { title: 'In person in Northeast Ohio', text: 'Offices in Cuyahoga Falls, Elyria, and Lakewood.' },
+        { title: 'Live online', text: 'Virtual sessions for remote and hybrid teams, in any time zone.' },
+        { title: 'We travel', text: 'Across the United States and internationally, most recently to Aruba.' },
+        { title: 'Scope agreed up front', text: 'Scope and fees are set before any work starts.' },
+      ],
       togetherHeading: 'Why work with us',
       noAlumniLine: 'Josh, Matt, and Greg also lead No Alumni.',
       noAlumniLink: 'How Maple Creek Advisors and No Alumni fit together',

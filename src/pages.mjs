@@ -41,6 +41,52 @@ function portrait(f, link, { eager = false } = {}) {
 
 // ---------------------------------------------------------------------------
 
+// "Which one sounds like you?" Server-rendered as stacked cards; site.js turns them into tabs.
+function picker(c, link) {
+  if (!c.problems) return '';
+  const href = (l) => (l.page ? link.page(l.page) : link.page('services', l.anchor));
+  return `<section class="section picker-section" aria-labelledby="picker-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="picker-heading" class="section-title">${esc(c.pickerHeading)}</h2>
+      <p>${esc(c.pickerIntro)}</p>
+    </div>
+    <div class="picker" data-picker>
+      <div class="picker-tabs" hidden>${c.problems
+        .map((p, i) => `<button type="button" class="picker-tab" id="pick-tab-${esc(p.id)}" aria-controls="pick-${esc(p.id)}" aria-selected="${i === 0}">${esc(p.tab)}</button>`)
+        .join('')}</div>
+      ${c.problems
+        .map(
+          (p) => `<article class="picker-panel" id="pick-${esc(p.id)}" aria-labelledby="pick-title-${esc(p.id)}">
+        <p class="picker-kicker">${esc(p.tab)}</p>
+        <h3 id="pick-title-${esc(p.id)}">${esc(p.title)}</h3>
+        ${paras(p.body)}
+        <p class="picker-start">${esc(c.pickerStartLabel)}</p>
+        <ul class="picker-links">${p.links
+          .filter((l) => !l.page || link.has(l.page))
+          .map((l) => `<li><a class="text-link" href="${esc(href(l))}">${esc(l.text)}</a></li>`)
+          .join('')}</ul>
+        <div class="actions">${ctaButton(link, { text: c.pickerCta })}</div>
+      </article>`,
+        )
+        .join('')}
+    </div>
+    <p class="picker-unsure">${esc(c.pickerUnsure)}</p>
+  </div>
+</section>`;
+}
+
+// "How we work with you" badges (About and Contact).
+function workBadges(c) {
+  if (!c.workBadges) return '';
+  return `<section class="section work-badges-section" aria-labelledby="work-badges-heading">
+  <div class="wrap">
+    <h2 id="work-badges-heading" class="work-badges-label">${esc(c.workBadgesLabel)}</h2>
+    <ul class="work-badges">${c.workBadges.map((b) => `<li><strong>${esc(b.title)}</strong><span>${esc(b.text)}</span></li>`).join('')}</ul>
+  </div>
+</section>`;
+}
+
 export function home({ site, link, copy }) {
   const c = copy.home;
   const founders = [...site.founders, ...(site.team || [])]
@@ -70,6 +116,7 @@ export function home({ site, link, copy }) {
     </div>
   </div>
 </section>
+${picker(c, link)}
 ${(() => {
   const evs = (c.events || []).filter((k) => link.has(k) && isUpcoming(copy[k]));
   return evs.length
@@ -99,30 +146,6 @@ ${c.proof ? `<section class="section section-dark cs-stats-band home-proof" aria
     ${c.proofQuote ? `<figure class="home-proof-quote"><blockquote><p>\u201c${esc(c.proofQuote.text)}\u201d</p></blockquote><figcaption>${esc(c.proofQuote.source)}</figcaption></figure>` : ''}
   </div>
 </section>` : ''}
-
-<section class="section" aria-labelledby="situations-heading">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="situations-heading" class="section-title">${esc(c.situationsHeading)}</h2>
-      <p>${esc(c.chooserIntro)}</p>
-    </div>
-    <ul class="chooser">
-      ${c.situations
-        .map(
-          (s) => `<li><a class="chooser-card" href="${esc(s.page ? link.page(s.page) : link.page('services', s.anchor))}">
-        <span class="chooser-text">${esc(s.text)}</span>
-        <span class="chooser-path"><span class="chooser-label">${esc(c.chooserStartLabel)}</span> ${esc(s.start)}</span>
-      </a></li>`,
-        )
-        .join('')}
-    </ul>
-    <div class="chooser-unsure">
-      <p>${esc(c.chooserUnsure)}</p>
-      ${ctaButton(link, { variant: 'secondary' })}
-    </div>
-    </ul>
-  </div>
-</section>
 
 <section class="section section-alt" aria-labelledby="pillars-heading">
   <div class="wrap">
@@ -339,6 +362,7 @@ export function about({ site, link, copy }) {
     : '';
 
   return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, seed: 2 })}
+${workBadges(c)}
 <section class="section" aria-label="${esc(people.map((f) => f.name).join(', '))}">
   <div class="wrap bios">${bios}</div>
 </section>
@@ -517,7 +541,8 @@ export function contact({ site, link, copy }) {
       <p class="service-note">${esc(c.privacyNote)}</p>
     </div>
   </div>
-</section>`;
+</section>
+${workBadges(copy.about)}`;
 }
 
 export function notFound({ site, link, copy }) {

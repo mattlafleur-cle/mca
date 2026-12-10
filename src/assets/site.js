@@ -117,4 +117,41 @@
       }
     });
   });
+
+  // "Which one sounds like you?" picker (home page). Without this script, every problem shows as a stacked card.
+  document.querySelectorAll('[data-picker]').forEach(function (picker) {
+    var list = picker.querySelector('.picker-tabs');
+    var tabs = Array.prototype.slice.call(picker.querySelectorAll('.picker-tab'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    if (!list || !tabs.length || panels.indexOf(null) !== -1) return;
+    list.hidden = false;
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', 'Pick the problem closest to yours');
+    picker.classList.add('is-tabbed');
+    var select = function (i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.setAttribute('role', 'tab');
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', t.id);
+      panels[i].tabIndex = 0;
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (event) {
+        var n = tabs.length;
+        var k = event.key;
+        var next = k === 'ArrowRight' || k === 'ArrowDown' ? (i + 1) % n
+          : k === 'ArrowLeft' || k === 'ArrowUp' ? (i - 1 + n) % n
+          : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+        if (next !== -1) { event.preventDefault(); select(next, true); }
+      });
+    });
+    select(0, false);
+  });
 })();
