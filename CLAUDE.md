@@ -26,6 +26,7 @@ Standing instructions for any Claude session working on maplecreekadvisors.com (
 - Anonymous post-session survey comments may be quoted exactly as written, attributed only as "a recent attendee/participant, anonymous post-session survey" (Matt, 2026-12-06). Survey figures only as Matt has confirmed them from his files.
 - No promised outcomes or invented statistics. Keep client information confidential.
 - Offices: Cuyahoga Falls, Elyria, and Lakewood (`site.config.mjs`).
+- Refer to Matt as an experienced CFO and leader, not a CPA (Forest City CPA as a firm name and "not a registered CPA firm" disclaimers stay). His generic title is Integrator-in-Chief (Matt, 2026-12-10).
 - Keep private event details off the pages: workshop capacity (about 50) and the refund policy.
 
 ## Mobile, tablet, and desktop

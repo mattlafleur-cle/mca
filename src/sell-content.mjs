@@ -21,7 +21,7 @@ export default function sellContent(site) {
     eyebrow: `Selling a business in ${region}`,
     headline: 'Sell your business on your terms, when it’s ready.',
     lead:
-      'Selling a company is usually the largest financial decision an owner ever makes, and most owners make it once. Josh Muller built and sold a company of his own. Matt LaFleur is a CPA who helps owners get their numbers ready for a buyer. We can help you prepare the business, advise you through a sale, or represent you from the first buyer conversation to the closing table, for owners in Akron, the west side of Cleveland, and across Northeast Ohio.',
+      'Selling a company is usually the largest financial decision an owner ever makes, and most owners make it once. Josh Muller built and sold a company of his own. Matt LaFleur is an experienced CFO who helps owners get their numbers ready for a buyer. We can help you prepare the business, advise you through a sale, or represent you from the first buyer conversation to the closing table, for owners in Akron, the west side of Cleveland, and across Northeast Ohio.',
 
     situationsHeading: 'Eight questions a buyer will ask you',
     situationsIntro: 'Every serious buyer and lender asks some version of these. The ones that are hard to answer today are the place to start.',
@@ -106,7 +106,7 @@ export default function sellContent(site) {
       'A sale is more than a transaction. We pay attention to the deal, to the business, and to the owner on the other side of it.',
     values: [
       { title: 'We’ve been on your side of the table', body: 'Josh built and sold a company. We know what it feels like to hand over something you spent years building.' },
-      { title: 'The numbers come first', body: 'A CPA prepares the financial story before a buyer sees it, so diligence confirms what you said instead of reopening the price.' },
+      { title: 'The numbers come first', body: 'An experienced CFO prepares the financial story before a buyer sees it, so diligence confirms what you said instead of reopening the price.' },
       { title: 'Value is built before it’s sold', body: 'Because we also coach owners and leadership teams, we can help raise what the business is worth, not just find a buyer for it today.' },
       { title: 'Straight talk on value', body: 'We tell you what we think buyers will pay and why, even when it isn’t the number you hoped for, and what it would take to change it.' },
     ],
@@ -126,7 +126,7 @@ export default function sellContent(site) {
       josh:
         'Josh built and sold a construction company before he started coaching owners and leadership teams. He works on the owner and people side of a sale: readiness, the team that stays, and the decisions an owner faces on the way out.',
       matt:
-        'Matt is a CPA and entrepreneur with more than 14 years in accounting, financial reporting, and advisory work. He leads the financial side of a sale: clean statements, adjusted earnings, valuation analysis, and the buyer’s financial due diligence.',
+        'Matt is an experienced CFO, entrepreneur, and leader with more than 14 years in accounting, financial reporting, and advisory work. He leads the financial side of a sale: clean statements, adjusted earnings, valuation analysis, and the buyer’s financial due diligence.',
     },
 
     faq: [

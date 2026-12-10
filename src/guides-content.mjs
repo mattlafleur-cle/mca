@@ -84,7 +84,7 @@ export default function guidesContent(site) {
           heading: 'When you need more than one',
           paras: [
             'Most growing businesses eventually need all three, but rarely at once. A useful rule: fix the thing that makes every other decision harder. Unreliable numbers make every decision harder, so they often come first. A team that isn’t aligned makes good numbers useless, so EOS or coaching often comes next.',
-            `At ${name}, the three sit in one place: Josh coaches owners and implements EOS, and Matt, a CPA, serves as a fractional CFO. That means one conversation can point you to the right first step instead of three separate sales calls.`,
+            `At ${name}, the three sit in one place: Josh coaches owners and implements EOS, and Matt, an experienced CFO and leader, serves as a fractional CFO. That means one conversation can point you to the right first step instead of three separate sales calls.`,
           ],
         },
       ],

@@ -27,7 +27,7 @@ export default function clientsContent(site) {
     benefitsIntro: 'What our clients get, starting in 2027.',
     benefits: [
       { name: 'Notes and reminders after every session', body: 'After every coaching session, you receive the meeting notes, the actions we agreed on, and follow-up reminders.' },
-      { name: 'Financial analysis of your business', body: 'An analysis of your business or organization by an experienced CPA and CFO.' },
+      { name: 'Financial analysis of your business', body: 'An analysis of your business or organization by an experienced CFO.' },
       { name: 'Coaching and progress dashboard', body: 'A dashboard that keeps your coaching and your progress in one place.' },
       { name: 'Free BUILD event tickets', body: 'Tickets to BUILD events at no cost, to learn alongside other owners.', link: { key: 'build', label: 'About BUILD' } },
     ],

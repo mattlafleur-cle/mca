@@ -57,7 +57,7 @@ export default function noAlumniContent(site) {
       // Titles from noalumni.com/maple-creek/ (2026-11-15) and this site's config.
       people: [
         { id: 'josh', roles: [{ org: name, title: 'Co-founder · Coaching, leadership, and vision' }, { org: 'No Alumni', title: 'Chief Visionary and Business Coach' }] },
-        { id: 'matt', roles: [{ org: name, title: 'Co-founder · Financial clarity, strategy, and operations' }, { org: 'No Alumni', title: 'Co-founder · Chief Integrator and Absolute Financial Clarity' }] },
+        { id: 'matt', roles: [{ org: name, title: 'Co-founder · Financial clarity, strategy, and operations' }, { org: 'No Alumni', title: 'Co-founder · Integrator-in-Chief and Absolute Financial Clarity' }] },
         { id: 'greg', roles: [{ org: name, title: 'Chief Culture and Team-Building Engineer' }, { org: 'No Alumni', title: 'Co-founder · Chief Executive Officer and Facilitation Master' }] },
       ],
 
@@ -65,7 +65,7 @@ export default function noAlumniContent(site) {
       why: [
         { name: 'The owner, the people, and the numbers', body: 'Culture problems show up on the financial statements, and financial pressure shows up in the culture. Across the two rooms, one crew can see the owner, the team, and the numbers, and connect them.' },
         { name: 'Working Genius at every level', body: 'Greg Snyder, a Certified Working Genius Facilitator, leads the work for both: a keynote for a whole association through No Alumni, or a leadership team working session inside a Maple Creek Advisors engagement.' },
-        { name: 'Built by people who have done the work', body: 'Josh built and sold a construction company. Matt is a CPA and fractional CFO. Greg has spent more than 30 years in entrepreneurship, sales, marketing, and leadership. Both rooms rest on that experience.' },
+        { name: 'Built by people who have done the work', body: 'Josh built and sold a construction company. Matt is an experienced CFO and leader. Greg has spent more than 30 years in entrepreneurship, sales, marketing, and leadership. Both rooms rest on that experience.' },
       ],
 
       guideHeading: 'Which one to call',

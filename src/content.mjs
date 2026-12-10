@@ -68,7 +68,7 @@ export default function content(site) {
       description:
         'Business coaching, advisory, and fractional CFO services for owners and entrepreneurs in Akron, Cleveland, Cuyahoga Falls, Elyria, and Northeast Ohio.',
       eyebrow: 'Business coaching, advisory, and absolute financial clarity in Northeast Ohio',
-      headline: 'A coach who’s built and sold a company. A CPA who reads the numbers with you.',
+      headline: 'A coach who’s built and sold a company. A CFO who reads the numbers with you.',
       lead:
         'We’re Josh Muller and Matt LaFleur, with Greg Snyder. We sit down with owners, figure out what’s actually stuck, and build a plan you’ll use.',
       audience:
@@ -428,7 +428,7 @@ export default function content(site) {
         },
         {
           q: 'Who will I work with?',
-          a: `Josh Muller leads coaching, EOS, and leadership work. Matt LaFleur, a CPA licensed in Ohio and California, leads fractional CFO and financial operations work. Greg Snyder, a Certified Working Genius Facilitator, leads team and culture work. When a challenge touches more than one area, they work on it together.`,
+          a: `Josh Muller leads coaching, EOS, and leadership work. Matt LaFleur, an experienced CFO and leader, leads fractional CFO and financial operations work. Greg Snyder, a Certified Working Genius Facilitator, leads team and culture work. When a challenge touches more than one area, they work on it together.`,
         },
         {
           q: 'How do the services fit together?',
@@ -505,9 +505,9 @@ export default function content(site) {
     about: {
       title: `About Josh Muller, Matt LaFleur, and Greg Snyder | ${name}`,
       description:
-        'Meet Josh Muller, business coach and former construction company owner; Matt LaFleur, CPA and fractional CFO; and Greg Snyder, Certified Working Genius Facilitator.',
+        'Meet business coach Josh Muller, experienced CFO and leader Matt LaFleur, and Certified Working Genius Facilitator Greg Snyder.',
       eyebrow: 'About',
-      headline: 'A coach, a CPA, and a culture builder. One conversation about your business.',
+      headline: 'A coach, a CFO, and a culture builder. One conversation about your business.',
       togetherHeading: 'Why work with us',
       noAlumniLine: 'Josh, Matt, and Greg also lead No Alumni.',
       noAlumniLink: 'How Maple Creek Advisors and No Alumni fit together',

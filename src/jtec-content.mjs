@@ -73,7 +73,7 @@ export default function jtecContent(site) {
     teamHeading: 'Josh\u2019s teammates at Maple Creek Advisors',
     leadNotes: {
       josh: 'Today\u2019s presenter. Josh built and sold a construction company before he started coaching owners and facilitating leadership teams. He knows what it takes to hand off the work because he has had to do it himself.',
-      matt: 'Josh\u2019s teammate and partner at Maple Creek Advisors. Matt is a CPA and fractional CFO who connects the people side to the numbers: where time and payroll go, and how a better-fit team shows up in productivity and profit.',
+      matt: 'Josh\u2019s teammate and partner at Maple Creek Advisors. Matt is an experienced CFO and leader who connects the people side to the numbers: where time and payroll go, and how a better-fit team shows up in productivity and profit.',
       greg: 'A Certified Working Genius Facilitator, culture builder, and engaging speaker with more than 30 years in entrepreneurship, sales, marketing, and leadership. Greg helps leaders put their people\u2019s strengths to work.',
     },
 

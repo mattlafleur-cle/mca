@@ -156,18 +156,15 @@ export default {
       // Direct link to Matt's Cal.com page for the About button (2026-11-30); /book-with-matt/ stays hidden for now.
       bookingUrl: 'https://cal.com/mattlafleur',
       name: 'Matt LaFleur',
-      role: 'Chief Integrator',
+      role: 'Integrator-in-Chief',
       knowsAbout: ['Fractional CFO services', 'Financial reporting', 'Cash flow forecasting', 'Nonprofit and church finance', 'The 6 Types of Working Genius', 'Practical AI for small organizations'],
       affiliations: [{ name: 'No Alumni', url: 'https://www.noalumni.com/' }],
-      credentials: [
-        { name: 'Certified Public Accountant (Ohio)', category: 'license', recognizedBy: { name: 'Accountancy Board of Ohio', url: 'https://acc.ohio.gov/' } },
-        { name: 'Certified Public Accountant (California)', category: 'license', recognizedBy: { name: 'California Board of Accountancy', url: 'https://www.dca.ca.gov/cba/' } },
-      ],
+      // CPA license credentials removed from search data at Matt's direction (2026-12-10): refer to him as an experienced CFO and leader.
       photo: { src: 'photos/matt-lafleur.jpg', width: 480, height: 480, alt: 'Matt LaFleur, smiling, in a navy blazer, outdoors' },
       short:
-        'Matt is a CPA, an entrepreneur, and a financial and operating adviser with more than 14 years of experience. He helps owners understand their numbers and use them to make decisions.',
+        'Matt is an experienced CFO, entrepreneur, and leader with more than 14 years of experience. He helps owners understand their numbers and use them to make decisions.',
       bio: [
-        'Matt founded Forest City CPA and works as a financial and operating adviser. He’s a CPA licensed in Ohio and California, with more than 14 years of experience in accounting, financial reporting, and advisory work.',
+        'Matt founded Forest City CPA and works as a financial and operating adviser. He’s an experienced CFO and leader, with more than 14 years of experience in accounting, financial reporting, and advisory work.',
         'He works with owners to understand their numbers, make financial information more useful, and bring structure to consequential decisions. He also facilitates BUILD alongside Josh.',
       ],
     },

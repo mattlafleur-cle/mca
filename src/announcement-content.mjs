@@ -21,7 +21,7 @@ export default function announcementContent(site) {
     whyHeading: 'Why we came together',
     why: [
       'Owners rarely bring us only a people problem or only a numbers problem. A hiring decision is also a cash decision. A growth plan is also a leadership plan. A sale depends on the financials and on whether the team can run the business without the owner.',
-      'Josh built and sold a company of his own and has spent the years since coaching owners and leadership teams. Matt is a CPA and entrepreneur who helps owners understand their numbers and act on them. We’ve already worked side by side through BUILD, which Josh founded and Matt helps facilitate. Joining forces lets us bring both perspectives to every client, in one relationship.',
+      'Josh built and sold a company of his own and has spent the years since coaching owners and leadership teams. Matt is an experienced CFO, entrepreneur, and leader who helps owners understand their numbers and act on them. We’ve already worked side by side through BUILD, which Josh founded and Matt helps facilitate. Joining forces lets us bring both perspectives to every client, in one relationship.',
       'Josh likes to point out that two draft horses pulling together can move far more than either one pulling alone. That’s the idea behind Maple Creek Advisors.',
     ],
 

@@ -1524,3 +1524,7 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 .home-proof .cs-stats li { align-content: start; }
 .home-proof .cs-stats strong { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem); white-space: nowrap; }
 .people .person { align-content: start; }
+/* Standalone text links (not inside a sentence) get a 44 px tap target (2026-12-10). */
+:is(div, section, article, header, aside, figure, nav, form) > a.text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.service-email, .tb-clear, .tb-email-button { min-height: 44px; display: inline-flex; align-items: center; }
+.pl-details > summary { min-height: 44px; padding-block: 0.65rem; cursor: pointer; }

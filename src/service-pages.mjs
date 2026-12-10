@@ -43,7 +43,7 @@ export default function servicePages(site) {
         {
           heading: 'Who leads the work',
           paras: [
-            'Fractional CFO work is led by Matt LaFleur, a CPA licensed in Ohio and California with more than 14 years of experience in accounting, financial reporting, and advisory work. Matt founded Forest City CPA and works with owners to understand their numbers and use them to make consequential decisions.',
+            'Fractional CFO work is led by Matt LaFleur, an experienced CFO and leader with more than 14 years of experience in accounting, financial reporting, and advisory work. Matt founded Forest City CPA and works with owners to understand their numbers and use them to make consequential decisions.',
           ],
         },
         {
@@ -111,7 +111,7 @@ export default function servicePages(site) {
         {
           heading: 'Two advisers, one relationship',
           paras: [
-            'Josh built and sold a construction company and now coaches owners and leadership teams. Matt is a CPA and financial and operating adviser. Together they cover the questions an owner usually has to take to two different people, and they make sure the answers fit together.',
+            'Josh built and sold a construction company and now coaches owners and leadership teams. Matt is an experienced CFO and leader. Together they cover the questions an owner usually has to take to two different people, and they make sure the answers fit together.',
             'You don’t need both from day one. An engagement can start in one lane and bring in the other when the work calls for it.',
           ],
         },

@@ -80,7 +80,7 @@ export default function workingGeniusContent(site) {
       whyHeading: 'Why it works',
       why: [
         { name: 'Built around your real work', body: 'We apply the model to your team, your roles, and the projects on your desk, not a generic workshop.' },
-        { name: 'Ties to your numbers', body: 'With a CPA and fractional CFO on the team, we connect the changes to the measures you already track.' },
+        { name: 'Ties to your numbers', body: 'With an experienced CFO on the team, we connect the changes to the measures you already track.' },
         { name: 'Training your team can use', body: 'Working sessions end with specific changes to who does what.' },
         { name: 'Culture first, at every level', body: 'From the front line to the leadership team, everyone gets a shared language for how work gets done.' },
       ],
@@ -120,7 +120,7 @@ export default function workingGeniusContent(site) {
       leads: ['greg', 'matt', 'josh'],
       // Page-specific lines for the leads, in place of their usual short bio.
       leadNotes: {
-        matt: 'Matt, a CPA and fractional CFO who has completed the Working Genius certification course, connects Working Genius to the numbers: where time and payroll go, and how a better-fit team shows up in productivity and profit.',
+        matt: 'Matt, an experienced CFO and leader who has completed the Working Genius certification course, connects Working Genius to the numbers: where time and payroll go, and how a better-fit team shows up in productivity and profit.',
         josh: 'Josh built and sold his own construction company and coaches owners and leadership teams. He’s an EOS Implementer and brings Working Genius into the conversations owners have about seats, trust, and follow-through.',
       },
 
@@ -135,7 +135,7 @@ export default function workingGeniusContent(site) {
         },
         {
           q: 'Who leads your Working Genius sessions?',
-          a: 'Sessions are led by Greg Snyder, a Certified Working Genius Facilitator, with Matt LaFleur, a CPA and fractional CFO, and business coach Josh Muller.',
+          a: 'Sessions are led by Greg Snyder, a Certified Working Genius Facilitator, with Matt LaFleur, an experienced CFO and leader, and business coach Josh Muller.',
         },
         {
           q: 'What is the Working Genius assessment?',
@@ -183,7 +183,7 @@ export default function workingGeniusContent(site) {
         },
         {
           q: 'Is Working Genius worth the investment?',
-          a: 'For most teams, the larger cost is the one already being paid: time lost in stalled handoffs, good people burning out on the wrong work, and hires that don’t fill the real gap. Working Genius makes those costs visible and gives you specific changes to address them. Because Matt is a CPA and fractional CFO, we can tie those changes to the numbers you already track.',
+          a: 'For most teams, the larger cost is the one already being paid: time lost in stalled handoffs, good people burning out on the wrong work, and hires that don’t fill the real gap. Working Genius makes those costs visible and gives you specific changes to address them. Because Matt is an experienced CFO, we can tie those changes to the numbers you already track.',
         },
         {
           q: 'How does it fit with the rest of your work?',

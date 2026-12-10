@@ -129,10 +129,10 @@ export default function growContent(site) {
     growFinance: {
       step: 3,
       title: `Grow Your Financial Ops: Books, Cash, and Monthly Numbers | ${name}`,
-      description: `Clean books, reliable cash planning, and monthly numbers you can act on, led by a CPA and fractional CFO, for owner-led businesses in ${region}.`,
+      description: `Clean books, reliable cash planning, and monthly numbers you can act on, led by an experienced CFO, for owner-led businesses in ${region}.`,
       serviceType: 'Financial operations and fractional CFO services',
       eyebrow: 'Grow your financial ops',
-      answer: 'Financial operations are the books, cash planning, and monthly reporting that keep a growing business on solid ground. Maple Creek Advisors closes and reconciles the books monthly, plans cash around uneven sales, and reviews the numbers with you each month, led by a CPA and fractional CFO.',
+      answer: 'Financial operations are the books, cash planning, and monthly reporting that keep a growing business on solid ground. Maple Creek Advisors closes and reconciles the books monthly, plans cash around uneven sales, and reviews the numbers with you each month, led by an experienced CFO.',
       // Dated automatically from content changes (src/page-dates.json); shown in search data only, not on the page.
       dated: true,
       hideDate: true,
@@ -142,7 +142,7 @@ export default function growContent(site) {
         {
           tag: 'Finance',
           heading: 'Financial ops you can trust',
-          body: 'Clean books, reliable cash planning, and monthly numbers that tell you what to do next, led by a CPA and fractional CFO.',
+          body: 'Clean books, reliable cash planning, and monthly numbers that tell you what to do next, led by an experienced CFO.',
           list: [
             'Books closed and reconciled on time, every month',
             'Cash planning that smooths out uneven sales and seasonal swings',

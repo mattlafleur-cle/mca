@@ -83,7 +83,7 @@ export default function wgServicesContent(site) {
         { q: 'Can attendees take the Working Genius assessment before the keynote?', a: 'Yes. We set up the assessment for attendees before the event and give them a private page with their results, so the session is about them, not theory.' },
         { q: 'Do you speak outside Ohio?', a: 'Yes. We’re based in Northeast Ohio and speak in person across the United States and internationally, including the Private Physicians Alliance 2026 Annual Meeting in St. Petersburg, Florida.' },
         { q: 'Can the keynote be virtual?', a: 'Yes. We deliver the same interactive session live online for virtual and hybrid events.' },
-        { q: 'Who are the speakers?', a: 'Greg Snyder, a Certified Working Genius Facilitator; Matt LaFleur, a CPA and fractional CFO; and Josh Muller, a business coach and EOS Implementer. We match the speakers to your audience.' },
+        { q: 'Who are the speakers?', a: 'Greg Snyder, a Certified Working Genius Facilitator; Matt LaFleur, an experienced CFO and leader; and Josh Muller, a business coach and EOS Implementer. We match the speakers to your audience.' },
         { q: 'Do you offer a free session for chambers and business groups?', a: 'Yes. We offer free Working Genius lunch-and-learns for chambers of commerce, BNI chapters, business associations, and peer groups.' },
       ],
       button: 'Ask about a keynote',
@@ -133,7 +133,7 @@ export default function wgServicesContent(site) {
           cards: [
             { name: 'Certified and practical', body: 'Greg Snyder is a Certified Working Genius Facilitator, and the firm is Working Genius certified.' },
             { name: 'Tied to how you run', body: 'Josh Muller is an EOS Implementer, so the session connects to seats, priorities, and meetings.' },
-            { name: 'Tied to your numbers', body: 'Matt LaFleur is a CPA and fractional CFO who connects team changes to the measures you track.' },
+            { name: 'Tied to your numbers', body: 'Matt LaFleur is an experienced CFO and leader who connects team changes to the measures you track.' },
           ],
         },
         {
@@ -302,7 +302,7 @@ export default function wgServicesContent(site) {
           heading: 'Why work with us',
           cards: [
             { name: 'A certified firm', body: 'Maple Creek Advisors is Working Genius certified, with Greg Snyder, a Certified Working Genius Facilitator.' },
-            { name: 'Coaching, not just a report', body: 'Josh Muller built and sold his own company and coaches owners. Matt LaFleur, a CPA and fractional CFO, ties changes to your numbers.' },
+            { name: 'Coaching, not just a report', body: 'Josh Muller built and sold his own company and coaches owners. Matt LaFleur, an experienced CFO and leader, ties changes to your numbers.' },
             { name: 'Virtual, any time zone', body: 'Sessions by video wherever you are, or in person when we’re already with your team.' },
           ],
         },

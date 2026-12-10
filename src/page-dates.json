@@ -1,6 +1,6 @@
 {
   "services": {
-    "hash": "6d88c8cdba8d",
+    "hash": "6b996ae4c528",
     "date": "2026-12-10"
   },
   "growTeam": {
@@ -12,11 +12,11 @@
     "date": "2026-12-10"
   },
   "growFinance": {
-    "hash": "8444bf9ea063",
-    "date": "2026-11-10"
+    "hash": "9b650b3b8390",
+    "date": "2026-12-10"
   },
   "workingGenius": {
-    "hash": "11f385a3a5b2",
+    "hash": "53c555458c0b",
     "date": "2026-12-10"
   },
   "wg-wonder": {
@@ -56,11 +56,11 @@
     "date": "2026-12-10"
   },
   "speaking": {
-    "hash": "7d21cd497071",
+    "hash": "d8c8c3695f6d",
     "date": "2026-12-10"
   },
   "noAlumni": {
-    "hash": "9c58600074b9",
+    "hash": "11d60e186656",
     "date": "2026-12-10"
   },
   "assessment": {
@@ -68,7 +68,7 @@
     "date": "2026-12-10"
   },
   "physicianPractices": {
-    "hash": "e55e08f263ab",
+    "hash": "5d5c886c3b2d",
     "date": "2026-12-10"
   },
   "guides": {
@@ -76,7 +76,7 @@
     "date": "2026-11-17"
   },
   "guide-coach-eos-implementer-or-fractional-cfo": {
-    "hash": "5c2c5fd3657d",
+    "hash": "b03f98120c5a",
     "date": "2026-12-10"
   },
   "guide-stop-being-the-bottleneck": {
@@ -96,12 +96,12 @@
     "date": "2026-12-10"
   },
   "wgs-keynote-speaker": {
-    "hash": "a55adeb04a92",
+    "hash": "90b254174400",
     "date": "2026-12-10"
   },
   "wgs-leadership-retreats": {
-    "hash": "fa09b5415706",
-    "date": "2026-12-09"
+    "hash": "c1cf9630c779",
+    "date": "2026-12-10"
   },
   "wgs-virtual-workshops": {
     "hash": "49c45b9e190b",
@@ -124,7 +124,7 @@
     "date": "2026-12-10"
   },
   "wgs-coach": {
-    "hash": "edae3576f244",
+    "hash": "e612636e9d6e",
     "date": "2026-12-10"
   },
   "wgs-cost": {

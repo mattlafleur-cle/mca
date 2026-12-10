@@ -37,7 +37,7 @@ export default function bookingContent(site) {
     bookMatt: {
       person: 'matt',
       title: `Book Time with Matt LaFleur | ${name}`,
-      description: 'Book a discovery session, a working session, or a 30-minute call with Matt LaFleur, CPA and fractional CFO at Maple Creek Advisors.',
+      description: 'Book a discovery session, a working session, or a 30-minute call with Matt LaFleur, an experienced CFO and leader at Maple Creek Advisors.',
       eyebrow: 'Book with Matt',
       headline: 'Book time with Matt LaFleur.',
       lead: 'Pick the kind of time you need and choose an open time. You get a confirmation email with a calendar invite, and you can reschedule or cancel from that email.',
@@ -57,7 +57,7 @@ export default function bookingContent(site) {
       fallback: 'Don’t see a time that works?',
       fallbackLink: 'Email us',
       fallbackSubject: 'Booking time with Matt',
-      personLine: 'CPA and fractional CFO who helps owners get clear on their numbers and make decisions with confidence.',
+      personLine: 'Experienced CFO and leader who helps owners get clear on their numbers and make decisions with confidence.',
       aboutLink: 'More about Matt',
     },
   };

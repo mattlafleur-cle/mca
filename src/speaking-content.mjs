@@ -53,7 +53,7 @@ export default function speakingContent(site) {
           title: 'What Really Drives Your Profit',
           speakers: ['matt'],
           topic: 'Profit and financial clarity',
-          body: 'A plain-language look at the numbers that matter most to an owner-led business, from a CPA and fractional CFO. How pricing, direct costs, and overhead work together, and why profit isn’t the same as cash.',
+          body: 'A plain-language look at the numbers that matter most to an owner-led business, from an experienced CFO. How pricing, direct costs, and overhead work together, and why profit isn’t the same as cash.',
           takeaways: [
             'Reading your numbers without an accounting degree',
             'The small changes that move profit most',
@@ -144,7 +144,7 @@ export default function speakingContent(site) {
       speakersHeading: 'Our speakers',
       speakerNotes: {
         josh: 'Josh built and sold a construction company before coaching owners. An EOS Implementer, he speaks on building a good team, owner freedom, and running on a clear operating system, and has presented to the Akron Executives Association, NCBI, and the Greater Akron Chamber.',
-        matt: 'Matt is a CPA licensed in Ohio and California and a fractional CFO. He speaks on profit, pricing, cash, and making the numbers useful to owners, and presented Working Genius with Greg at the Private Physicians Alliance 2026 Annual Meeting.',
+        matt: 'Matt is an experienced CFO and leader. He speaks on profit, pricing, cash, and making the numbers useful to owners, and presented Working Genius with Greg at the Private Physicians Alliance 2026 Annual Meeting.',
         greg: 'Greg is a Certified Working Genius Facilitator and engaging speaker with more than 30 years in entrepreneurship, sales, marketing, and leadership. He speaks on Working Genius, culture, and teams, most recently with Matt at the Private Physicians Alliance 2026 Annual Meeting.',
       },
 
@@ -172,7 +172,7 @@ export default function speakingContent(site) {
         },
         {
           q: 'Who are your speakers?',
-          a: 'Josh Muller, an EOS Implementer who built and sold a construction company and has presented to groups including the Akron Executives Association, the Northcoast Business Initiative, and the Greater Akron Chamber; Matt LaFleur, a CPA and fractional CFO; and Greg Snyder, a Certified Working Genius Facilitator. Matt and Greg presented Working Genius at the Private Physicians Alliance 2026 Annual Meeting.',
+          a: 'Josh Muller, an EOS Implementer who built and sold a construction company and has presented to groups including the Akron Executives Association, the Northcoast Business Initiative, and the Greater Akron Chamber; Matt LaFleur, an experienced CFO and leader; and Greg Snyder, a Certified Working Genius Facilitator. Matt and Greg presented Working Genius at the Private Physicians Alliance 2026 Annual Meeting.',
         },
         {
           q: 'Do attendees take the Working Genius assessment?',

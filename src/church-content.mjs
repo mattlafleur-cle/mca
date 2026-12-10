@@ -112,7 +112,7 @@ export default function churchContent(site) {
     peopleHeading: 'Who you’d work with',
     people: {
       josh: 'Josh has served as a pastor and today serves in lay leadership at his church. He also built and sold a construction company, so he understands both the calling of ministry and the weight of leading an organization.',
-      matt: 'Matt is a CPA and former church CFO. For more than 20 years he has been involved in professional and lay ministry, including work alongside church leaders. He helps churches see their finances clearly and steward them well.',
+      matt: 'Matt is an experienced CFO and leader, and a former church CFO. For more than 20 years he has been involved in professional and lay ministry, including work alongside church leaders. He helps churches see their finances clearly and steward them well.',
     },
 
     faq: [
