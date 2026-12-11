@@ -463,6 +463,7 @@ export default function content(site) {
         },
       ],
       emailPrompt: 'Prefer to write? Email us',
+      cardsCta: 'Not sure which one fits? A 20-minute conversation is usually enough to find the right starting point.',
       scopeHeading: 'We agree on scope before we start',
       scope:
         'The right starting point depends on your business. We’ll agree on the people, questions, and work involved before an engagement begins.',

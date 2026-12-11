@@ -254,40 +254,42 @@ export function services({ site, link, copy }) {
 </section>`
     : '';
 
-  const sections = c.sections
-    .map(
-      (s, i) => `<section id="${esc(s.id)}" class="service${i % 2 ? ' service-alt' : ''}${s.id === 'integrated' ? ' service-integrated' : ''}" aria-labelledby="${esc(s.id)}-heading">
-  <div class="wrap service-inner">
-    <div class="service-main">
+  // Services as compact cards (2026-12-11, less text on screen). Every word stays in the page for search and AI
+  // answers: each "Work can include" list sits in a <details> that opens on tap. One call to action follows the cards.
+  const external = (s) => (s.externalLink === 'retreat' ? site.build.retreatUrl || site.build.url : '');
+  const sections = `<section class="section svc-section" aria-label="Services in detail">
+  <div class="wrap">
+    <div class="svc-cards">${c.sections
+      .map(
+        (s) => `<article id="${esc(s.id)}" class="svc-card${s.id === 'integrated' ? ' svc-card-together' : ''}" aria-labelledby="${esc(s.id)}-heading">
       ${s.lane ? `<p class="lane-chip">${esc(s.lane)}</p>` : ''}
       <h2 id="${esc(s.id)}-heading">${esc(s.title)}</h2>
       ${paras(s.body)}
-      ${s.note ? `<p class="service-note">${esc(s.note)}</p>` : ''}
-      <div class="service-actions">
-        ${ctaButton(link, { variant: s.id === 'integrated' ? 'light' : 'primary', text: s.cta })}
-        <a class="service-email" href="${esc(mailtoHref(site, s.emailSubject))}">${esc(c.emailPrompt)}</a>
+      <details class="svc-more"><summary>${esc(s.listHeading)}</summary><ul>${s.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul></details>
+      <div class="svc-links">
+        ${s.page ? `<a class="text-link" href="${esc(link.page(s.page))}">${esc(s.pageLinkText)}</a>` : ''}
+        ${(s.moreLinks || []).filter((m) => link.has(m.page)).map((m) => `<a class="text-link" href="${esc(link.page(m.page))}">${esc(m.text)}</a>`).join('')}
+        ${external(s) ? `<a class="text-link" href="${esc(external(s))}" rel="noopener">${esc(s.externalLinkText)}</a>` : ''}
       </div>
-      ${s.page ? `<a class="text-link${s.id === 'integrated' ? ' text-link-light' : ''}" href="${esc(link.page(s.page))}">${esc(s.pageLinkText)}</a>` : ''}
-      ${(s.moreLinks || []).filter((m) => link.has(m.page)).map((m) => `<a class="text-link" href="${esc(link.page(m.page))}">${esc(m.text)}</a>`).join('')}
-      ${s.externalLink === 'retreat' && (site.build.retreatUrl || site.build.url) ? `<a class="text-link" href="${esc(site.build.retreatUrl || site.build.url)}" rel="noopener">${esc(s.externalLinkText)}</a>` : ''}
-    </div>
-    <div class="service-list">
-      <h3>${esc(s.listHeading)}</h3>
-      <ul>${s.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
+      ${s.note ? `<p class="service-note">${esc(s.note)}</p>` : ''}
+    </article>`,
+      )
+      .join('')}</div>
+    <div class="svc-cta">
+      <p>${esc(c.cardsCta)}</p>
+      <div class="actions">${ctaButton(link)}<a class="service-email" href="${esc(mailtoHref(site, 'Services question'))}">${esc(c.emailPrompt)}</a></div>
     </div>
   </div>
-</section>`,
-    )
-    .join('\n');
+</section>`;
 
   return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 4 })}
 ${answerBlock(site, c)}
 ${glance}
 ${sections}
-${c.faq?.length ? `<section class="section section-dark" aria-labelledby="services-faq">
-  <div class="wrap faq-wrap">
+${c.faq?.length ? `<section class="section section-alt" aria-labelledby="services-faq">
+  <div class="wrap pp-faq">
     <h2 id="services-faq" class="section-title">${esc(c.faqHeading)}</h2>
-    <div class="faq">${c.faq.map((f) => `<div class="faq-item"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('')}</div>
+    ${c.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
   </div>
 </section>` : ''}
 <section class="section" aria-labelledby="scope-heading">
