@@ -102,7 +102,9 @@ export function home({ site, link, copy }) {
     )
     .join('');
 
-  return `<section class="hero hero-photo">
+  const bannerKey = (c.events || []).find((k) => link.has(k) && isUpcoming(copy[k]) && copy[k].topBanner && copy[k].topBanner.homeText);
+  const banner = bannerKey ? topBanner(copy[bannerKey].topBanner.homeText, copy[bannerKey].topBanner.homeCta, link.page(bannerKey), copy[bannerKey].topBanner.until, false) : '';
+  return `${banner}<section class="hero hero-photo">
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="eyebrow">${esc(c.eyebrow)}</p>
@@ -2061,6 +2063,13 @@ ${closing(link, c.closingHeading, c.closingBody)}
 <section class="section" aria-label="Trademarks"><div class="wrap"><p class="service-note">${esc(c.credit)}</p></div></section>`;
 }
 
+// Slim gold event banner above a hero. Dropped at build after `until`; site.js also hides it in the browser
+// after that date, because the site only rebuilds when it is pushed.
+function topBanner(text, cta, href, until, external) {
+  if (until && todayEastern > until) return '';
+  return `<p class="ev-top-banner"${until ? ` data-until="${esc(until)}"` : ''}>${esc(text)} <a href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(cta)}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>`;
+}
+
 // Events: is today (Eastern time, at build) on or before the event's last day? Past events drop off the home page
 // and related pages at the next build. The event pages themselves stay until they are retired by hand.
 const todayEastern = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
@@ -2109,7 +2118,7 @@ export function eventPage({ site, link, copy, route }) {
     : c.photo
       ? `<figure class="ev-hero-media"><picture><source type="image/webp" srcset="${esc(link.asset(c.photo.small))} 800w, ${esc(link.asset(c.photo.webp))} 1600w" sizes="(min-width: 56rem) 34rem, 100vw"><img src="${esc(link.asset(c.photo.src))}" width="${c.photo.width}" height="${c.photo.height}" alt="${esc(c.photo.alt)}" fetchpriority="high" decoding="async"></picture><figcaption>${esc(c.photo.caption)}</figcaption></figure>`
       : '';
-  return `${c.topBanner && c.registerUrl ? `<p class="ev-top-banner">${esc(c.topBanner.text)} <a href="${esc(c.registerUrl)}" target="_blank" rel="noopener">${esc(c.topBanner.cta)}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>` : ''}
+  return `${c.topBanner && c.registerUrl ? topBanner(c.topBanner.text, c.topBanner.cta, c.registerUrl, c.topBanner.until, true) : ''}
 <section class="page-hero ev-hero">
   <div class="wrap ev-hero-inner">
     <div class="ev-hero-copy">

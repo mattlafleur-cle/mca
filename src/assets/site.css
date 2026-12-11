@@ -1558,3 +1558,13 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 :is(div, section, article, header, aside, figure, nav, form) > a.text-link { display: inline-flex; align-items: center; min-height: 44px; }
 .service-email, .tb-clear, .tb-email-button { min-height: 44px; display: inline-flex; align-items: center; }
 .pl-details > summary { min-height: 44px; padding-block: 0.65rem; cursor: pointer; }
+
+/* Phones: center the "headline" parts of each page (heroes, section headings, closing call to action).
+   Body text, lists, cards, FAQs, and forms stay left-aligned for easier reading. */
+@media (max-width: 44rem) {
+  .hero-copy, .page-hero-inner, .ev-hero-copy, .section-head, .closing-inner { text-align: center; justify-items: center; }
+  .hero-copy > *, .page-hero-inner > *, .section-head > *, .section-title { margin-inline: auto; }
+  .hero-copy .actions, .page-hero-inner .actions, .ev-hero-copy .actions, .closing-inner .actions, .section-head .actions { justify-content: center; }
+  .ev-hero-copy .ev-badge { justify-self: center; }
+  .section-head-row { flex-direction: column; align-items: center; text-align: center; }
+}

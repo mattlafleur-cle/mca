@@ -154,4 +154,12 @@
     });
     select(0, false);
   });
+
+  // Event banners carry data-until (YYYY-MM-DD, Eastern). Hide them after that day even if the site hasn't rebuilt.
+  try {
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    document.querySelectorAll('[data-until]').forEach(function (el) {
+      if (today > el.getAttribute('data-until')) el.hidden = true;
+    });
+  } catch (e) { /* older browsers: the banner simply stays */ }
 })();

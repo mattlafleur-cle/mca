@@ -44,7 +44,15 @@ export default function eventsContent(site) {
       hubLink: { key: 'workingGenius', text: 'See all Working Genius workshops, keynotes, and coaching' },
       badge: 'Last few seats · Register by Sunday, December 14',
       // Slim banner above the hero; links to registerUrl (added at Matt's request).
-      topBanner: { text: 'Last few seats for Dec 15 · Registration now open through Sunday, Dec 14 ·', cta: 'Register now' },
+      // The home page shows its own version (homeText, linking to this page). Both hide after `until` (Eastern),
+      // in the browser too, since the site only rebuilds when it is pushed.
+      topBanner: {
+        text: 'Last few seats for Dec 15 · Registration now open through Sunday, Dec 14 ·',
+        cta: 'Register now',
+        homeText: 'Working Genius Workshop, Tuesday, Dec 15 · Last few seats · Register by Sunday, Dec 14 ·',
+        homeCta: 'Details and registration',
+        until: '2026-12-14',
+      },
       dated: true,
       hideDate: true,
       upcomingUntil: '2026-12-15',
