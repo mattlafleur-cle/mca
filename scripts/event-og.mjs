@@ -27,7 +27,7 @@ h1{font-size:62px;line-height:1.05;margin:18px 0 22px;font-weight:800}
 .bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:#f0b323}
 </style><div class="bg"></div><div class="shade"></div><div class="bar"></div>
 <div class="c"><div class="eb">Working Genius Workshop</div><h1>Discover your Working Genius, and your team’s.</h1>
-<div class="m">Tuesday, December 15 · 9:00 AM to noon<br>The Business Commons of Cuyahoga Falls</div><div class="pill">Limited seats · Register by Dec 11</div></div>
+<div class="m">Tuesday, December 15 · 9:00 AM to noon<br>The Business Commons of Cuyahoga Falls</div><div class="pill">Limited seats · Register by Dec 14</div></div>
 <div class="logo"><img src="${a('logo-header.png')}" alt="">Maple Creek Advisors</div>`;
 
 const party = `<style>${base}

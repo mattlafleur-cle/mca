@@ -1393,6 +1393,11 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
   .event-card { grid-template-columns: 1fr; gap: 0.5rem; }
   .ev-register { grid-template-columns: 1fr; }
 }
+/* Slim urgency banner above an event hero, in the site accent (maple). */
+.ev-top-banner { margin: 0; padding: 0.75rem var(--gutter); background: var(--maple); color: var(--ink); text-align: center; font-weight: 600; font-size: var(--step--1); line-height: 1.4; text-wrap: balance; }
+.ev-top-banner a { display: inline; padding-block: 0.85rem; color: var(--ink); font-weight: 800; text-decoration: underline; text-underline-offset: 0.2em; }
+.ev-top-banner a:hover { color: var(--maple-ink); }
+.ev-top-banner a:focus-visible { outline-color: var(--ink); }
 .ev-badge { display: inline-block; width: fit-content; justify-self: start; align-self: flex-start; margin: 0.75rem 0 0; padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--brand-red); color: var(--on-dark); font-weight: 700; font-size: var(--step--1); }
 .ev-photo { margin: 1.75rem 0 0; }
 .ev-photo img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: cover; border-radius: var(--radius); }

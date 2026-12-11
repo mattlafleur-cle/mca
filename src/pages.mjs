@@ -2109,7 +2109,8 @@ export function eventPage({ site, link, copy, route }) {
     : c.photo
       ? `<figure class="ev-hero-media"><picture><source type="image/webp" srcset="${esc(link.asset(c.photo.small))} 800w, ${esc(link.asset(c.photo.webp))} 1600w" sizes="(min-width: 56rem) 34rem, 100vw"><img src="${esc(link.asset(c.photo.src))}" width="${c.photo.width}" height="${c.photo.height}" alt="${esc(c.photo.alt)}" fetchpriority="high" decoding="async"></picture><figcaption>${esc(c.photo.caption)}</figcaption></figure>`
       : '';
-  return `<section class="page-hero ev-hero">
+  return `${c.topBanner && c.registerUrl ? `<p class="ev-top-banner">${esc(c.topBanner.text)} <a href="${esc(c.registerUrl)}" target="_blank" rel="noopener">${esc(c.topBanner.cta)}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>` : ''}
+<section class="page-hero ev-hero">
   <div class="wrap ev-hero-inner">
     <div class="ev-hero-copy">
       <p class="eyebrow">${esc(c.eyebrow)}</p>
