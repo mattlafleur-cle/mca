@@ -233,59 +233,46 @@ ${closing(link, c.closingHeading, c.closingBody)}`;
 
 export function services({ site, link, copy }) {
   const c = copy.services;
-  // At a glance: every offer grouped by need, linking to a detail page or to its section on this page.
-  const glanceHref = (it) => (it.key && link.has(it.key) ? link.page(it.key) : it.anchor ? `#${it.anchor}` : '');
-  const glance = c.glance?.length
-    ? `<section class="section" aria-labelledby="glance-heading">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="glance-heading" class="section-title">${esc(c.glanceHeading)}</h2>
-      <p>${esc(c.glanceIntro)}</p>
-    </div>
-    <ul class="glance">${c.glance
-      .map((g) => `<li class="glance-group">
-        <h3>${esc(g.need)}</h3>
-        <p>${esc(g.line)}</p>
-        <ul>${g.items.filter(glanceHref).map((it) => `<li><a href="${esc(glanceHref(it))}">${esc(it.text)}</a></li>`).join('')}</ul>
-      </li>`)
-      .join('')}</ul>
-    ${c.toolsLinks?.some((t) => link.has(t.key)) ? `<p class="glance-tools">${esc(c.toolsLine)} ${c.toolsLinks.filter((t) => link.has(t.key)).map((t) => `<a class="text-link" href="${esc(link.page(t.key))}">${esc(t.text)}</a>`).join(' <span aria-hidden="true">&middot;</span> ')}</p>` : ''}
-  </div>
-</section>`
-    : '';
-
-  // Services as compact cards (2026-12-11, less text on screen). Every word stays in the page for search and AI
-  // answers: each "Work can include" list sits in a <details> that opens on tap. One call to action follows the cards.
-  const external = (s) => (s.externalLink === 'retreat' ? site.build.retreatUrl || site.build.url : '');
-  const sections = `<section class="section svc-section" aria-label="Services in detail">
-  <div class="wrap">
-    <div class="svc-cards">${c.sections
-      .map(
-        (s) => `<article id="${esc(s.id)}" class="svc-card${s.id === 'integrated' ? ' svc-card-together' : ''}" aria-labelledby="${esc(s.id)}-heading">
-      ${s.lane ? `<p class="lane-chip">${esc(s.lane)}</p>` : ''}
-      <h2 id="${esc(s.id)}-heading">${esc(s.title)}</h2>
-      ${paras(s.body)}
-      <details class="svc-more"><summary>${esc(s.listHeading)}</summary><ul>${s.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul></details>
-      <div class="svc-links">
-        ${s.page ? `<a class="text-link" href="${esc(link.page(s.page))}">${esc(s.pageLinkText)}</a>` : ''}
-        ${(s.moreLinks || []).filter((m) => link.has(m.page)).map((m) => `<a class="text-link" href="${esc(link.page(m.page))}">${esc(m.text)}</a>`).join('')}
-        ${external(s) ? `<a class="text-link" href="${esc(external(s))}" rel="noopener">${esc(s.externalLinkText)}</a>` : ''}
-      </div>
-      ${s.note ? `<p class="service-note">${esc(s.note)}</p>` : ''}
+  // Six tiles replace the old "at a glance" grid and the eight service cards (2026-12-12). The `glance` data still
+  // feeds the OfferCatalog structured data; every item in it is linked from a tile or the line under the tiles.
+  const people = [...site.founders, ...(site.team || [])];
+  const face = (id) => people.find((p) => p.id === id);
+  const href = (l) => (l.external === 'retreat' ? site.build.retreatUrl || site.build.url : l.page && link.has(l.page) ? link.page(l.page) : '');
+  const tiles = c.tiles
+    .map(
+      (t) => `<article id="${esc(t.id)}" class="svc-tile${t.together ? ' svc-tile-together' : ''}" aria-labelledby="${esc(t.id)}-heading">
+      ${(t.anchors || []).map((a) => `<span id="${esc(a)}" class="svc-anchor" aria-hidden="true"></span>`).join('')}
+      ${t.together
+        ? `<div class="svc-tile-art">${lanesDiagram({ owner: true })}</div>`
+        : `<div class="svc-faces">${(t.leads || []).map(face).filter((f) => f && f.photo).map((f) => `<img src="${esc(link.asset(f.photo.src))}" width="48" height="48" alt="${esc(f.name)}" loading="lazy" decoding="async">`).join('')}</div>`}
+      <p class="lane-chip">${esc(t.lane)}</p>
+      <h2 id="${esc(t.id)}-heading">${esc(t.title)}</h2>
+      <p class="svc-line">${esc(t.line)}</p>
+      <ul class="svc-tile-links">${t.links
+        .filter(href)
+        .map((l) => `<li><a href="${esc(href(l))}"${l.external ? ' rel="noopener"' : ''}>${esc(l.text)}</a></li>`)
+        .join('')}</ul>
     </article>`,
-      )
-      .join('')}</div>
+    )
+    .join('');
+  const physician = (c.physicianLinks || []).filter((l) => link.has(l.key));
+  const tools = (c.toolsLinks || []).filter((t) => link.has(t.key));
+  const linkList = (list) => list.map((l) => `<a class="text-link" href="${esc(link.page(l.key))}">${esc(l.text)}</a>`).join(' <span aria-hidden="true">&middot;</span> ');
+
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.answer, seed: 4 })}
+<section class="section svc-section" aria-label="Services">
+  <div class="wrap">
+    <div class="svc-tiles">${tiles}</div>
+    <div class="svc-also">
+      ${physician.length ? `<p>${esc(c.physicianLine)} ${linkList(physician)}</p>` : ''}
+      ${tools.length ? `<p>${esc(c.toolsLine)} ${linkList(tools)}</p>` : ''}
+    </div>
     <div class="svc-cta">
       <p>${esc(c.cardsCta)}</p>
       <div class="actions">${ctaButton(link)}<a class="service-email" href="${esc(mailtoHref(site, 'Services question'))}">${esc(c.emailPrompt)}</a></div>
     </div>
   </div>
-</section>`;
-
-  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, seed: 4 })}
-${answerBlock(site, c)}
-${glance}
-${sections}
+</section>
 ${c.faq?.length ? `<section class="section section-alt" aria-labelledby="services-faq">
   <div class="wrap pp-faq">
     <h2 id="services-faq" class="section-title">${esc(c.faqHeading)}</h2>
@@ -298,7 +285,8 @@ ${c.faq?.length ? `<section class="section section-alt" aria-labelledby="service
     <p>${esc(c.scope)}</p>
     <div class="actions">${ctaButton(link)}<a class="button button-secondary" href="${esc(link.page('howWeWork'))}">See how we work</a></div>
   </div>
-</section>`;
+</section>
+${c.trademarkNote ? `<section class="section svc-tm" aria-label="Trademarks"><div class="wrap"><p class="service-note">${esc(c.trademarkNote)}</p></div></section>` : ''}`;
 }
 
 export function howWeWork({ site, link, copy }) {

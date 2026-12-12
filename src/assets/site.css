@@ -1569,38 +1569,53 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
   .section-head-row { flex-direction: column; align-items: center; text-align: center; }
 }
 
-/* Services page: compact service cards. Lists open on tap; text stays in the page for search. */
-.svc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.875rem, 0.5rem + 1vw, 1.25rem); }
-.svc-card {
+/* Services page: six tiles (2026-12-12). Faces show who leads each one; the last tile carries the lanes diagram. */
+.svc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.875rem, 0.5rem + 1vw, 1.25rem); }
+.svc-tile {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.6rem;
   align-content: start;
   min-width: 0;
-  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.6rem);
   background: var(--paper-card);
   border: 1px solid var(--rule);
   border-top: 3px solid var(--maple);
   scroll-margin-top: 6rem;
 }
-.svc-card:nth-child(4n + 2) { border-top-color: var(--brand-orange); }
-.svc-card:nth-child(4n + 3) { border-top-color: var(--brand-red); }
-.svc-card:nth-child(4n + 4) { border-top-color: var(--ink); }
-.svc-card-together { border-top-color: var(--evergreen); }
-.svc-card h2 { font-size: calc(1.35rem * var(--ds)); line-height: 1.25; }
-.svc-card > p:not(.lane-chip):not(.service-note) { color: var(--ink-muted); }
-.svc-more { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.svc-more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-family: var(--font-ui); font-weight: 600; font-size: 0.98rem; list-style: none; }
-.svc-more summary::-webkit-details-marker { display: none; }
-.svc-more summary::after { content: '+'; font-weight: 400; color: var(--brand-orange); font-size: 1.4rem; line-height: 1; }
-.svc-more[open] summary::after { content: '\2212'; }
-.svc-more ul { margin: 0 0 0.9rem; padding-left: 1.15rem; display: grid; gap: 0.35rem; color: var(--ink-muted); }
-.svc-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.svc-card .service-note { font-size: 0.85rem; }
-.svc-cta { margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); display: grid; gap: 0.9rem; justify-items: start; }
+.svc-tile:nth-child(2) { border-top-color: var(--brand-orange); }
+.svc-tile:nth-child(3) { border-top-color: var(--brand-red); }
+.svc-tile:nth-child(5) { border-top-color: var(--brand-orange); }
+.svc-anchor { display: block; height: 0; scroll-margin-top: 6rem; }
+.svc-faces { display: flex; margin-bottom: 0.2rem; }
+.svc-faces img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--paper-card); background: var(--paper-deep); }
+.svc-faces img + img { margin-left: -10px; }
+.svc-tile h2 { font-size: calc(1.3rem * var(--ds)); line-height: 1.25; }
+.svc-line { color: var(--ink-muted); }
+.svc-tile-links { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; }
+.svc-tile-links a { display: inline-block; padding-block: 0.65rem; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--maple); text-underline-offset: 0.22em; }
+.svc-tile-links a::after { content: ' \2192'; color: var(--maple-ink); }
+.svc-tile-together { background: var(--evergreen); color: var(--on-dark); border-color: var(--evergreen); border-top-color: var(--maple); }
+.svc-tile-together .lane-chip { color: var(--maple); }
+.svc-tile-together .svc-line { color: var(--on-dark-muted); }
+.svc-tile-together .svc-tile-links a { color: var(--on-dark); }
+.svc-tile-together .svc-tile-links a::after { color: var(--maple); }
+.svc-tile-together :focus-visible { outline-color: var(--maple); }
+.svc-tile-art .lanes { max-width: 15rem; }
+.svc-also { margin-top: clamp(1.25rem, 1rem + 1vw, 1.75rem); display: grid; gap: 0.25rem; color: var(--ink-muted); }
+.svc-also .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.svc-cta { margin-top: clamp(1rem, 0.75rem + 1vw, 1.5rem); display: grid; gap: 0.9rem; justify-items: start; }
 .svc-cta p { color: var(--ink-muted); max-width: 40rem; }
 .svc-cta .actions { gap: 0.75rem 1.5rem; }
-@media (max-width: 52rem) { .svc-cards { grid-template-columns: minmax(0, 1fr); } }
+.svc-tm { padding-block: 1.25rem 2rem; }
+@media (max-width: 64rem) { .svc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .svc-tiles { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 44rem) { .svc-cta { justify-items: center; text-align: center; } .svc-cta .actions { justify-content: center; } }
 .glance-group ul { gap: 0; }
 .glance-group li a { display: inline-block; padding-block: 0.7rem; }
 .glance-tools .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.svc-tile { position: relative; }
+.svc-anchor { position: absolute; top: 0; left: 0; }
+.svc-tile-art .lanes { max-width: none; }
+.svc-tile-art .lane-label { font-size: 28px; }
+/* The Services intro is a long summary paragraph: keep it left-aligned on phones for easier reading. */
+@media (max-width: 44rem) { .page-hero:has(+ .svc-section) .lead { text-align: left; } }
