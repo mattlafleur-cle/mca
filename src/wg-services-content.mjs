@@ -7,7 +7,7 @@
 
 // team-workshop, coach, and cost added 2026-12-07 from Matt's "content batch 1" (BizDev draft), kept to confirmed facts:
 // unconfirmed items in that draft (formats, durations, deliverable timing, coaching packages, discounts) are left out.
-// Prices on the cost page: the December 15 public workshop ($99, includes the assessment) and free lunch-and-learns.
+// Prices on the cost page: public workshops are announced with each workshop (the Dec 15, 2026 $99 price was removed 2026-12-16); free lunch-and-learns.
 // Matt does not want The Table Group's assessment price quoted (2026-12-07). Keynote and other fees stay "quoted up front" per Matt (2026-12-06).
 export const wgServiceSlugs = ['team-workshop', 'keynote-speaker', 'leadership-retreats', 'virtual-workshops', 'coach', 'cost', 'physician-practices'];
 
@@ -338,7 +338,7 @@ export default function wgServicesContent(site) {
       eyebrow: 'Working Genius pricing',
       headline: 'How much does a Working Genius workshop cost?',
       lead: 'What each format costs, what drives the price, and how travel works. We confirm everything in writing before you book.',
-      answer: 'Our December 15, 2026 public workshop is $99 per person, including the Working Genius assessment and report. Team workshops, keynotes, retreats, and coaching are quoted up front based on group size, length, format, and travel. Free lunch-and-learns are available for chambers and peer groups.',
+      answer: 'Public Working Genius workshops are priced and announced with each workshop, and the ticket includes the Working Genius assessment and report. Team workshops, keynotes, retreats, and coaching are quoted up front based on group size, length, format, and travel. Free lunch-and-learns are available for chambers and peer groups.',
       credential,
       dated: true,
       reviewedBy: ['matt'],
@@ -349,7 +349,7 @@ export default function wgServicesContent(site) {
             columns: ['Format', 'Who it’s for', 'Price', 'Included'],
             rows: [
               ['Working Genius assessment (official, from The Table Group)', 'Everyone who attends', 'Included in our public workshop; quoted with team sessions', 'Your personal report'],
-              ['Public workshop', 'Owners and leaders, open enrollment', '$99 per person (December 15, 2026)', 'Your assessment and report, the session, breakfast and refreshments'],
+              ['Public workshop', 'Owners and leaders, open enrollment', 'Announced with each workshop', 'Your assessment and report, the session, breakfast and refreshments'],
               ['Lunch-and-learn', 'Chambers, BNI chapters, associations, peer groups', 'Free', 'A first look at the model, not a full workshop'],
               ['Keynote or conference session', 'Associations, annual meetings, company events', 'Quoted up front, plus travel at cost', 'An interactive session, with attendee assessments available'],
               ['Team workshop', 'Intact teams, departments, leadership teams', 'Quoted up front', 'Assessments, team map, working session, commitments'],
