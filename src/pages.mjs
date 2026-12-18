@@ -2331,6 +2331,7 @@ ${c.sections
   <div class="wrap svc-block">
     <h2 id="${route.key}-s${i}" class="section-title">${esc(s.heading)}</h2>
     ${paras(s.paras)}
+    ${s.quotes ? `<div class="quotes">${s.quotes.map((q) => `<figure class="quote"><blockquote><p>\u201c${esc(q.text)}\u201d</p></blockquote><figcaption>${esc(q.source)}</figcaption></figure>`).join('')}</div>` : ''}
     ${s.link ? `<p><a class="text-link" href="${esc(s.link.href)}" rel="noopener">${esc(s.link.text)}</a></p>` : ''}
   </div>
 </section>`)

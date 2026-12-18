@@ -10,9 +10,14 @@
 // - Aruba leadership retreat (Matt, 2026-12-09/10): happened December 2026; client unnamed, described as a growth-stage,
 //   world-class concierge medical care company; two days on site, more than 12 hours; Working Genius day one, core values
 //   day two; took home their six types, greater team alignment, and a first draft of core values. Photos to come.
+// - Greater Akron Chamber workshop (Matt, 2026-12-18): December 15, 2026, Cuyahoga Falls (The Business Commons of
+//   Cuyahoga Falls, a co-working space owned and operated by the Greater Akron Chamber); a public Working Genius workshop
+//   co-hosted by No Alumni and Maple Creek Advisors for interested Greater Akron Chamber members; morning format and
+//   facilitators as published on the workshop page. No survey data. Liz W. quoted with written permission, generic title.
+//   Photos to come.
 // Next: Third Rock MD (December 14, 2026).
 
-export const caseStudySlugs = ['aruba-leadership-retreat', 'private-physicians-alliance', 'rush-enterprises'];
+export const caseStudySlugs = ['greater-akron-chamber-workshop', 'aruba-leadership-retreat', 'private-physicians-alliance', 'rush-enterprises'];
 
 export default function caseStudiesContent(site) {
   const name = site.siteName;
@@ -20,7 +25,7 @@ export default function caseStudiesContent(site) {
   return {
     caseStudies: {
       title: `Case Studies: Working Genius and Leadership Work | ${name}`,
-      description: 'Working Genius keynotes and team workshops from Maple Creek Advisors, including the Private Physicians Alliance, Rush Enterprises, and a leadership retreat in Aruba.',
+      description: 'Working Genius keynotes and team workshops from Maple Creek Advisors, including the Private Physicians Alliance, Rush Enterprises, a leadership retreat in Aruba, and a workshop for Greater Akron Chamber members.',
       eyebrow: 'Case studies',
       headline: 'Our work, in the room.',
       lead: 'From a Fortune 500 headquarters to a national physician conference to a leadership retreat in Aruba, here’s who we worked with, what they needed, and what we did.',
@@ -40,6 +45,39 @@ export default function caseStudiesContent(site) {
         { when: 'December 2026', name: 'A physician practice team session', line: 'Working Genius for a practice team, from the owner to the front desk.' },
       ],
       nextNote: 'Want your team to be the next story?',
+    },
+
+    'cs-greater-akron-chamber-workshop': {
+      label: 'Working Genius workshop for Greater Akron Chamber members',
+      cardLine: 'A public Working Genius morning in Cuyahoga Falls for owners and leaders from the Greater Akron Chamber, co-hosted with No Alumni.',
+      cardFacts: ['December 2026', 'Cuyahoga Falls, Ohio', 'With No Alumni'],
+      title: `Case Study: Working Genius Workshop for Greater Akron Chamber Members | ${name}`,
+      description: 'A public Working Genius workshop in Cuyahoga Falls, Ohio, for interested Greater Akron Chamber members, co-hosted by No Alumni and Maple Creek Advisors on December 15, 2026.',
+      eyebrow: 'Case study · Public workshop',
+      headline: 'A Working Genius workshop for Greater Akron Chamber members',
+      lead: 'A hands-on morning in Cuyahoga Falls for small business owners and leaders, co-hosted by No Alumni and Maple Creek Advisors.',
+      answer: 'On December 15, 2026, No Alumni and Maple Creek Advisors co-hosted a public workshop on The 6 Types of Working Genius in Cuyahoga Falls, Ohio, for interested members of the Greater Akron Chamber. Each attendee received the Working Genius assessment and a personal report, learned the six types of work, and worked through how to put their own people on the work that gives them energy.',
+      dated: true,
+      reviewedBy: ['matt'],
+      glance: [
+        ['Hosts', 'No Alumni and Maple Creek Advisors'],
+        ['Audience', 'Interested members of the Greater Akron Chamber: small business owners and leaders'],
+        ['Where', 'The Business Commons of Cuyahoga Falls, Ohio'],
+        ['When', 'December 15, 2026, 9:00 AM to noon'],
+        ['Format', 'Public, in-person morning workshop'],
+        ['Included', 'Each attendee’s Working Genius assessment and personal report'],
+      ],
+      sections: [
+        { heading: 'The morning', paras: ['Each attendee’s Working Genius assessment and personal report were included. After coffee and a light breakfast, the workshop opened with why fit matters and what it costs a business when it’s missing, then moved into the six types of work, hands on, and closed with what each person’s results mean and how to apply them with their own team.'] },
+        { heading: 'What one attendee took away', paras: ['Liz W., a consultant, wrote about the workshop afterward and gave us permission to share her words.'], quotes: [{ text: 'It shifts the conversation from who people are to how people naturally contribute.', source: 'Liz W., consultant, Working Genius workshop for Greater Akron Chamber members, Cuyahoga Falls, December 2026' }, { text: 'What impressed me most was its practical application to leadership, organizational development, workforce planning, and recruitment.', source: 'Liz W., consultant, Working Genius workshop for Greater Akron Chamber members, Cuyahoga Falls, December 2026' }] },
+        { heading: 'A joint workshop', paras: ['This workshop was co-hosted with No Alumni, our partner firm. The same people lead Working Genius work for both companies.'], link: { href: 'https://www.noalumni.com/', text: 'Visit No Alumni' } },
+      ],
+      related: [
+        { key: 'workingGenius', text: 'Working Genius workshops, keynotes, and coaching' },
+        { key: 'wgs-team-workshop', text: 'Working Genius team workshops' },
+        { key: 'noAlumni', text: 'Maple Creek Advisors and No Alumni' },
+      ],
+      credit,
     },
 
     'cs-aruba-leadership-retreat': {
