@@ -1619,3 +1619,10 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 .svc-tile-art .lane-label { font-size: 28px; }
 /* The Services intro is a long summary paragraph: keep it left-aligned on phones for easier reading. */
 @media (max-width: 44rem) { .page-hero:has(+ .svc-section) .lead { text-align: left; } }
+
+/* Case study photos */
+.cs-photos { margin-top: clamp(1rem, 0.75rem + 1vw, 1.5rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.cs-photos figure { margin: 0; }
+.cs-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--paper-deep); }
+@media (max-width: 52rem) { .cs-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-photos figure:first-child { grid-column: 1 / -1; } }
+@media (max-width: 34rem) { .cs-photos { grid-template-columns: 1fr; } .cs-photos figure:first-child { grid-column: auto; } }

@@ -9,7 +9,8 @@
 //   The teams told us it was the best training workshop they had ever had (reported by Matt; not a quote).
 // - Aruba leadership retreat (Matt, 2026-12-09/10): happened December 2026; client unnamed, described as a growth-stage,
 //   world-class concierge medical care company; two days on site, more than 12 hours; Working Genius day one, core values
-//   day two; took home their six types, greater team alignment, and a first draft of core values. Photos to come.
+//   day two; took home their six types, greater team alignment, and a first draft of core values. Photos supplied by Matt
+//   2026-12-18 (three used, metadata stripped; one with a branded screen and one close-up left out).
 // - Greater Akron Chamber workshop (Matt, 2026-12-18): December 15, 2026, Cuyahoga Falls (The Business Commons of
 //   Cuyahoga Falls, a co-working space owned and operated by the Greater Akron Chamber); a public Working Genius workshop
 //   co-hosted by No Alumni and Maple Creek Advisors for interested Greater Akron Chamber members; morning format and
@@ -141,6 +142,11 @@ export default function caseStudiesContent(site) {
         ['Audience', 'The leadership team'],
         ['Format', 'Two days, more than 12 hours together'],
         ['Focus', 'The 6 Types of Working Genius, then core values'],
+      ],
+      photos: [
+        { src: 'photos/aruba-retreat-1.jpg', width: 640, height: 480, alt: 'A Maple Creek Advisors facilitator speaks to the leadership team, gathered on sofas and stools in a bright retreat villa in Aruba.' },
+        { src: 'photos/aruba-retreat-2.jpg', width: 640, height: 480, alt: 'The facilitator stands beside a large screen showing a hamster wheel slide as the leadership team listens.' },
+        { src: 'photos/aruba-retreat-3.jpg', width: 640, height: 480, alt: 'The leadership team settled in on white sofas and at a high table during the retreat session.' },
       ],
       sections: [
         { heading: 'Day one: Working Genius', paras: ['Every leader took the Working Genius assessment before the retreat. On site, we read the team map together: who’s energized by which kind of work, where work stalls between ideas, decisions, and follow-through, and who should own what.'] },

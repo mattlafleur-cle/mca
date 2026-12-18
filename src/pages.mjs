@@ -2326,7 +2326,13 @@ ${answerBlock(site, c)}
     <dl class="cs-glance">${c.glance.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </div>
 </section>
-${c.sections
+${c.photos?.length ? `<section class="section" aria-labelledby="${route.key}-photos">
+  <div class="wrap">
+    <h2 id="${route.key}-photos" class="section-title">${esc(c.photosHeading || 'In the room')}</h2>
+    <div class="cs-photos">${c.photos.map((ph) => `<figure><img src="${esc(link.asset(ph.src))}" width="${esc(ph.width)}" height="${esc(ph.height)}" alt="${esc(ph.alt)}" loading="lazy" decoding="async"></figure>`).join('')}</div>
+  </div>
+</section>
+` : ''}${c.sections
   .map((s, i) => `<section class="section${i % 2 ? '' : ' section-alt'}" aria-labelledby="${route.key}-s${i}">
   <div class="wrap svc-block">
     <h2 id="${route.key}-s${i}" class="section-title">${esc(s.heading)}</h2>
