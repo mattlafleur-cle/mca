@@ -2354,26 +2354,33 @@ ${closing(link, copy.home.closingHeading, copy.home.closingBody)}`;
 }
 
 // Unlisted proposal page for the Greater Akron Chamber leadership retreat (/gac-leaders-working-genius/).
-// Hero with key facts, why us, why Working Genius, agenda, investment and logistics, next steps, proof, team.
+// Full-bleed photo hero with key facts, then why us, why Working Genius, agenda, investment, proof, team.
 export function gacLeaders({ site, link, copy }) {
   const c = copy.gacLeaders;
   const inbox = site.contact.recipients[0];
   const mail = `mailto:${inbox}?subject=${encodeURIComponent(c.emailSubject)}`;
   const emailBtn = (variant = 'secondary') => `<a class="button button-${variant}" href="${esc(mail)}">${esc(c.emailLabel)}</a>`;
   const quote = (q) => `<figure class="quote"><blockquote><p>${esc(q.text)}</p></blockquote><figcaption>${esc(q.source)}</figcaption></figure>`;
-  const facts = `<dl class="gac-facts">${c.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd><dd class="gac-fact-note">${esc(f.note)}</dd></div>`).join('')}</dl>
-    <p class="gac-status">${esc(c.status)}</p>
-    <div class="actions">${ctaButton(link)}${emailBtn()}</div>`;
-  const head = (id, eyebrow, heading, intro = '') => `<div class="section-head">
-      <p class="eyebrow">${esc(eyebrow)}</p>
+  const head = (id, eyebrow, heading, intro = '', light = false) => `<div class="section-head gac-head">
+      <p class="eyebrow${light ? ' eyebrow-light' : ''}">${esc(eyebrow)}</p>
       <h2 id="${id}" class="section-title">${esc(heading)}</h2>
       ${intro ? `<p>${esc(intro)}</p>` : ''}
     </div>`;
-  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: facts, seed: c.seed })}
+  return `<section class="gac-hero" aria-labelledby="gac-title">
+  <div class="wrap gac-hero-inner">
+    <img class="gac-badge" src="${esc(link.asset('logo.svg'))}" width="88" height="88" alt="Maple Creek Advisors">
+    <p class="gac-kicker">${esc(c.eyebrow)}</p>
+    <h1 id="gac-title"><span>${esc(c.headlineTop)}</span> <span class="gac-accent">${esc(c.headlineBottom)}</span></h1>
+    <p class="gac-lead">${esc(c.lead)}</p>
+    <ul class="gac-chips">${c.chips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    <dl class="gac-facts">${c.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd><dd class="gac-fact-note">${esc(f.note)}</dd></div>`).join('')}</dl>
+    <div class="actions gac-hero-actions">${ctaButton(link)}${emailBtn()}</div>
+  </div>
+</section>
 <section class="section" aria-labelledby="gac-why-us">
-  <div class="wrap svc-block">
+  <div class="wrap gac-narrow">
     ${head('gac-why-us', c.whyUsEyebrow, c.whyUsHeading)}
-    ${c.whyUs.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
+    <p class="gac-body">${esc(c.whyUs)}</p>
     <div class="quotes">${quote(c.whyUsQuote)}</div>
   </div>
 </section>
@@ -2381,11 +2388,6 @@ export function gacLeaders({ site, link, copy }) {
   <div class="wrap">
     ${head('gac-why-wg', c.whyWgEyebrow, c.whyWgHeading, c.whyWgIntro)}
     <ol class="gac-benefits">${c.benefits.map((b, i) => `<li><span class="gac-num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(b.name)}</h3><p>${esc(b.body)}</p></li>`).join('')}</ol>
-    <aside class="gac-example" aria-label="${esc(c.example.label)}">
-      <p class="eyebrow">${esc(c.example.label)}</p>
-      <p>${esc(c.example.body)}</p>
-      <p class="gac-example-note">${esc(c.example.note)}</p>
-    </aside>
   </div>
 </section>
 <section class="section" aria-labelledby="gac-agenda">
@@ -2396,20 +2398,10 @@ export function gacLeaders({ site, link, copy }) {
   </div>
 </section>
 <section class="section section-dark" aria-labelledby="gac-invest">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow eyebrow-light">${esc(c.investEyebrow)}</p>
-      <h2 id="gac-invest" class="section-title">${esc(c.investHeading)}</h2>
-      <p>${esc(c.investBody)}</p>
-    </div>
-    <dl class="gac-logistics">${c.logistics.map((l) => `<div><dt>${esc(l.label)}</dt><dd>${esc(l.value)}</dd></div>`).join('')}</dl>
-  </div>
-</section>
-<section class="section section-alt" aria-labelledby="gac-next">
-  <div class="wrap">
-    ${head('gac-next', c.nextEyebrow, c.nextHeading)}
-    <ul class="departments" style="--cols:3">${c.next.map((n) => `<li><h3>${esc(n.name)}</h3><p>${esc(n.body)}</p></li>`).join('')}</ul>
-    <p class="situations-note">${esc(c.nextNote)}</p>
+  <div class="wrap gac-narrow">
+    ${head('gac-invest', c.investEyebrow, c.investHeading, c.investBody, true)}
+    <p class="eyebrow eyebrow-light gac-next-label">${esc(c.nextEyebrow)}</p>
+    <ul class="gac-chips gac-next">${c.next.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
   </div>
 </section>
 <section class="section" aria-labelledby="gac-proof">
@@ -2417,8 +2409,8 @@ export function gacLeaders({ site, link, copy }) {
     ${head('gac-proof', c.proofEyebrow, c.proofHeading)}
     <ul class="gac-stats">${c.stats.map((s) => `<li><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></li>`).join('')}</ul>
     <p class="situations-note">${esc(c.statsNote)}</p>
-    <div class="quotes">${c.quotes.map(quote).join('')}</div>
-    ${link.has('caseStudies') ? `<p><a class="text-link" href="${esc(link.page('caseStudies'))}">${esc(c.caseStudiesLink)}</a></p>` : ''}
+    <div class="quotes">${quote(c.quote)}</div>
+    ${link.has('caseStudies') ? `<p class="gac-more"><a class="text-link" href="${esc(link.page('caseStudies'))}">${esc(c.caseStudiesLink)}</a></p>` : ''}
   </div>
 </section>
 ${leadsSection({ site, link, id: 'gac-team', heading: c.teamHeading, ids: ['greg', 'matt', 'josh'], notes: c.teamNotes, alt: true })}

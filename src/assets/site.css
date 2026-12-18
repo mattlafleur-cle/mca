@@ -1628,40 +1628,62 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 @media (max-width: 34rem) { .cs-photos { grid-template-columns: 1fr; } .cs-photos figure:first-child { grid-column: auto; } }
 .cs-card-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--paper-deep); }
 
-/* Greater Akron Chamber proposal (/gac-leaders-working-genius/): facts row, numbered benefits, agenda, logistics, stats. */
-.gac-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: clamp(1.5rem, 1rem + 1.5vw, 2.25rem) 0 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-.gac-facts dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--maple-ink); }
-.gac-facts dd { margin: 0.2rem 0 0; font-weight: 700; font-size: calc(1.2rem * var(--ds)); color: var(--ink); }
-.gac-facts dd.gac-fact-note { font-weight: 400; font-size: 0.9rem; color: var(--ink-muted); }
-.gac-status { font-size: 0.95rem; color: var(--ink-muted); margin-bottom: 1rem; }
+/* Greater Akron Chamber proposal (/gac-leaders-working-genius/): full-bleed photo hero, numbered benefits, agenda, stats.
+   Hero photo: the home page's Cuyahoga Valley image (Unsplash License), under a heavier wash. */
+.gac-hero {
+  position: relative; overflow-x: clip; text-align: center; color: var(--on-dark);
+  background: linear-gradient(rgba(22, 19, 20, 0.84), rgba(22, 19, 20, 0.92)), url('photos/cuyahoga-river.jpg') center / cover;
+  background-image: linear-gradient(rgba(22, 19, 20, 0.84), rgba(22, 19, 20, 0.92)), image-set(url('photos/cuyahoga-river.webp') type('image/webp'), url('photos/cuyahoga-river.jpg') type('image/jpeg'));
+  padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) 0 calc(clamp(2rem, 1.5rem + 2vw, 3.5rem) + 46px);
+}
+.gac-hero::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46px;
+  background: linear-gradient(to bottom, var(--maple) 0 12px, var(--evergreen-deep) 12px 17px, var(--brand-orange) 17px 29px, var(--evergreen-deep) 29px 34px, var(--brand-red) 34px 46px);
+}
+.gac-hero-inner { display: grid; justify-items: center; gap: 0; }
+.gac-badge { width: clamp(64px, 50px + 3vw, 88px); height: auto; border-radius: 50%; background: var(--paper); padding: 4px; }
+.gac-kicker { margin-top: 1rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--maple); }
+.gac-hero h1 { margin-top: 0.75rem; max-width: 18ch; font-size: clamp(2.4rem, 1.2rem + 5.4vw, 5.6rem); line-height: 0.98; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: var(--on-dark); overflow-wrap: break-word; }
+.gac-hero h1 span { display: block; }
+.gac-hero h1 .gac-accent { color: var(--maple); font-size: 0.62em; line-height: 1.05; margin-top: 0.15em; }
+.gac-lead { margin-top: 1.25rem; max-width: 36rem; font-size: var(--step-1); line-height: 1.45; color: var(--on-dark-muted); }
+.gac-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.25rem; }
+.gac-chips li { padding: 0.35rem 0.85rem; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark); }
+.gac-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; width: 100%; max-width: 62rem; margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.25); }
+.gac-facts dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--maple); }
+.gac-facts dd { margin: 0.25rem 0 0; font-weight: 800; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.15; color: var(--on-dark); }
+.gac-facts dd.gac-fact-note { font-weight: 400; font-size: 0.9rem; color: var(--on-dark-muted); }
+.gac-hero-actions { justify-content: center; margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
+.gac-hero .button-primary { background: var(--maple); color: var(--ink); border-color: var(--maple); }
+.gac-hero .button-primary:hover { background: var(--paper); color: var(--ink); }
+.gac-hero .button-secondary { color: var(--on-dark); border-color: var(--on-dark); }
+.gac-hero .button-secondary:hover { background: var(--on-dark); color: var(--ink); }
+.gac-hero :focus-visible { outline-color: var(--maple); }
+.gac-narrow { max-width: 50rem; }
+.gac-body { font-size: var(--step-0); }
 .gac-benefits { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 0.75rem + 1vw, 1.75rem); margin-top: 1.5rem; }
 .gac-benefits li { border-top: 3px solid var(--maple); padding-top: 0.9rem; min-width: 0; }
 .gac-num { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; color: var(--brand-orange); }
-.gac-benefits h3 { font-size: calc(1.15rem * var(--ds)); margin: 0.35rem 0 0.4rem; }
+.gac-benefits h3 { font-size: calc(1.15rem * var(--ds)); margin: 0.35rem 0 0.35rem; }
 .gac-benefits p { color: var(--ink-muted); font-size: 0.98rem; line-height: 1.5; }
-.gac-example { margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); padding: clamp(1.1rem, 1rem + 1vw, 1.75rem); background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--brand-orange); }
-.gac-example p { max-width: 52rem; }
-.gac-example-note { margin-top: 0.6rem; font-size: 0.92rem; color: var(--ink-muted); }
-.gac-agenda { list-style: none; display: grid; gap: 0.85rem; margin-top: 1.5rem; }
-.gac-agenda li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem 1.25rem; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; }
+.gac-agenda { list-style: none; display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.gac-agenda li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: 1rem 1.25rem; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; }
 .gac-when { font-weight: 700; color: var(--brand-orange); }
-.gac-agenda h3 { font-size: calc(1.15rem * var(--ds)); margin-bottom: 0.3rem; }
+.gac-agenda h3 { font-size: calc(1.1rem * var(--ds)); margin-bottom: 0.2rem; }
 .gac-agenda p { color: var(--ink-muted); }
-.gac-agenda li .gac-when { color: var(--brand-orange); }
-.gac-logistics { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.gac-logistics div { padding: 1rem 1.1rem; border: 1px solid var(--evergreen-soft); border-top: 3px solid var(--maple); background: var(--evergreen-deep); }
-.gac-logistics dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--maple); }
-.gac-logistics dd { margin: 0.3rem 0 0; color: var(--on-dark); }
+.gac-next-label { margin-top: 1.75rem; }
+.gac-chips.gac-next { justify-content: flex-start; margin-top: 0.6rem; }
 .gac-stats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .gac-stats li { display: grid; gap: 0.3rem; padding: 1.1rem; border-top: 3px solid var(--maple); background: var(--paper-card); }
 .gac-stats strong { font-size: var(--step-2); line-height: 1.1; }
 .gac-stats span { color: var(--ink-muted); }
+.gac-agenda + .situations-note, .gac-stats + .situations-note { margin-top: 0.85rem; }
+.gac-more { margin-top: 1rem; }
 @media (max-width: 52rem) {
-  .gac-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gac-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
   .gac-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gac-agenda li { grid-template-columns: 1fr; gap: 0.35rem; }
+  .gac-agenda li { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 @media (max-width: 34rem) {
   .gac-benefits, .gac-stats { grid-template-columns: 1fr; }
 }
-.gac-agenda + .situations-note, .gac-stats + .situations-note, #gac-next ~ .departments + .situations-note { margin-top: 0.85rem; }
