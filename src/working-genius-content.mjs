@@ -111,7 +111,10 @@ export default function workingGeniusContent(site) {
       // quoted exactly, without names.
       proofHeading: 'What teams tell us',
       proofLead: 'At our two most recent events, nearly 90% of participants rated their session 5 out of 5 for usefulness (4.9 out of 5 average; 100% rated it a 4 or 5), from anonymous post-session surveys.',
+      // Liz W. (Matt, 2026-12-18): written permission on file; generic title; Dec 15, 2026 workshop in Cuyahoga Falls
+      // co-hosted by No Alumni and Maple Creek Advisors for interested Greater Akron Chamber members. Quoted exactly.
       quotes: [
+        { text: 'It shifts the conversation from who people are to how people naturally contribute.', source: 'Liz W., consultant, Working Genius workshop for Greater Akron Chamber members, Cuyahoga Falls, December 2026' },
         { text: 'It was so insightful to see where we had overlap and gaps. It will help us in our search as we hire for fit and areas where we need different strengths.', source: 'A recent keynote attendee, anonymous post-session survey' },
         { text: 'Think about people\u2019s geniuses when deciding who to include in a specific meeting.', source: 'A recent workshop participant, anonymous post-session survey' },
       ],
@@ -144,6 +147,10 @@ export default function workingGeniusContent(site) {
         {
           q: 'Is Working Genius a personality test?',
           a: 'No. It’s a productivity model about how work gets done. It shows which kinds of work give each person energy and which wear them down, so you can put people where they do their best work.',
+        },
+        {
+          q: 'How is Working Genius different from DiSC?',
+          a: 'DiSC describes behavioral tendencies and communication styles. Working Genius looks at the work itself: which of the six kinds of work give each person energy, which wear them down, and where a team’s work tends to stall. Liz W., a consultant who attended our December 2026 workshop, put it this way: “While traditional DiSC assessments provide valuable insight into behavioral tendencies and communication styles, I found the Working Genius model considerably less cumbersome and more actionable in understanding how individuals contribute to the actual progression of work.”',
         },
         {
           q: 'Who’s it for?',

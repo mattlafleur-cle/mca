@@ -20,6 +20,9 @@ export default function wgServicesContent(site) {
     lead: 'At our two most recent events, nearly 90% of participants rated their session 5 out of 5 for usefulness (4.9 out of 5 average; 100% rated it a 4 or 5), from anonymous post-session surveys.',
   };
   const keynoteQuote = { text: 'It was so insightful to see where we had overlap and gaps. It will help us in our search as we hire for fit and areas where we need different strengths.', source: 'A recent keynote attendee, anonymous post-session survey' };
+  // Liz W. (Matt, 2026-12-18): written permission, generic title, quoted exactly.
+  const lizHiringQuote = { text: 'Imagine recruiting not simply to fill a vacancy, but to fulfill a missing functional strength within your organization.', source: 'Liz W., consultant, Working Genius workshop for Greater Akron Chamber members, Cuyahoga Falls, December 2026' };
+  const lizLeadershipQuote = { text: 'What impressed me most was its practical application to leadership, organizational development, workforce planning, and recruitment.', source: 'Liz W., consultant, Working Genius workshop for Greater Akron Chamber members, Cuyahoga Falls, December 2026' };
   const workshopQuote = { text: 'Think about people’s geniuses when deciding who to include in a specific meeting.', source: 'A recent workshop participant, anonymous post-session survey' };
   const ppa = 'A 90-minute general session, Unlocking Team Performance Through the Six Types of Working Genius, for about 250 practices, their physicians and office operators, at the Private Physicians Alliance 2026 Annual Meeting at The Vinoy in St. Petersburg, Florida, led by Matt LaFleur and Greg Snyder.';
 
@@ -142,7 +145,7 @@ export default function wgServicesContent(site) {
         },
       ],
       featured: { heading: 'Recent work with senior teams', body: 'In July 2025, Maple Creek Advisors and No Alumni led a Working Genius workshop for two high-level teams at the Texas headquarters of Rush Enterprises, a Fortune 500 company. The teams told us it was the best training workshop they had ever had.', link: { key: 'cs-rush-enterprises', text: 'Read the case study' } },
-      proof: { ...proof, quotes: [workshopQuote] },
+      proof: { ...proof, quotes: [lizLeadershipQuote, workshopQuote] },
       leads: ['greg', 'josh', 'matt'],
       faq: [
         { q: 'How long is a Working Genius retreat session?', a: 'We design the length around your retreat agenda and goals. We agree on the format on a short planning call.' },
@@ -254,7 +257,7 @@ export default function wgServicesContent(site) {
         },
       ],
       featured: { heading: 'Recent team workshops', body: 'Rush Enterprises, a Fortune 500 company: a Working Genius workshop for two high-level teams at its Texas headquarters, delivered with No Alumni in July 2025. The teams told us it was the best training workshop they had ever had.', link: { key: 'cs-rush-enterprises', text: 'Read the Rush Enterprises case study' } },
-      proof: { ...proof, quotes: [workshopQuote] },
+      proof: { ...proof, quotes: [lizHiringQuote, workshopQuote] },
       leads: ['greg', 'matt', 'josh'],
       faq: [
         { q: 'How long is a Working Genius team workshop?', a: 'We design the length around your goals, from a short introduction to a full-day session for a leadership team, in person or live online. We agree on the format on a short planning call.' },
