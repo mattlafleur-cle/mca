@@ -15,13 +15,13 @@
 //   co-hosted by No Alumni and Maple Creek Advisors for interested Greater Akron Chamber members; morning format and
 //   facilitators as published on the workshop page. No survey data. Liz W. quoted with written permission, generic title.
 //   Photos to come.
-// - Third Rock MD (DRAFT, from the session transcript Matt supplied 2026-12-18): December 14, 2026; live online
-//   (Microsoft Teams), about two hours; the Third Rock MD team; led by Greg Snyder, Matt LaFleur, and Josh Muller as
-//   a Maple Creek Advisors and No Alumni collaboration; their leader met us at the PPA 2026 Annual Meeting. Each
-//   person took the assessment beforehand. Individual results and internal team details stay private.
-//   Pending Matt: permission to name, headcount, quotes.
+// - Concierge medicine team workshop (Matt, 2026-12-18): client unnamed at Matt's direction, described as a premier
+//   concierge medicine company serving clients, partners, family offices, and more around the world (not the Aruba
+//   client). December 14, 2026; live online, about two hours; 12 people; led by Greg Snyder, Matt LaFleur, and Josh
+//   Muller with No Alumni; their leader heard our PPA session. Two participant quotes approved by Matt, attributed to a
+//   generic session participant. Individual results and internal team details stay private.
 
-export const caseStudySlugs = ['greater-akron-chamber-workshop', 'third-rock-md', 'aruba-leadership-retreat', 'private-physicians-alliance', 'rush-enterprises'];
+export const caseStudySlugs = ['greater-akron-chamber-workshop', 'concierge-medicine-team-workshop', 'aruba-leadership-retreat', 'private-physicians-alliance', 'rush-enterprises'];
 
 export default function caseStudiesContent(site) {
   const name = site.siteName;
@@ -84,37 +84,40 @@ export default function caseStudiesContent(site) {
       credit,
     },
 
-    'cs-third-rock-md': {
-      label: 'Third Rock MD',
-      cardLine: 'A live online Working Genius workshop for the Third Rock MD team, after its leader heard our Private Physicians Alliance keynote.',
-      cardFacts: ['December 2026', 'Live online', 'With No Alumni'],
-      title: `Case Study: Working Genius Workshop for Third Rock MD | ${name}`,
-      description: 'A live online Working Genius team workshop for Third Rock MD, led by Greg Snyder, Matt LaFleur, and Josh Muller of Maple Creek Advisors and No Alumni.',
+    'cs-concierge-medicine-team-workshop': {
+      label: 'Team workshop for a concierge medicine company',
+      cardLine: 'A live online Working Genius workshop for the 12-person team of a premier concierge medicine company, after its leader heard our Private Physicians Alliance session.',
+      cardFacts: ['December 2026', 'Live online', '12 people'],
+      title: `Case Study: Working Genius Team Workshop for a Concierge Medicine Company | ${name}`,
+      description: 'A live online Working Genius team workshop for a premier concierge medicine company serving clients and family offices around the world, led by Maple Creek Advisors and No Alumni.',
       eyebrow: 'Case study · Team workshop',
-      headline: 'Third Rock MD',
-      lead: 'A Working Genius team workshop, live online, for a team that runs around the clock.',
-      answer: 'On December 14, 2026, Greg Snyder, Matt LaFleur, and Josh Muller led a two-hour, live online Working Genius workshop for the Third Rock MD team. Every team member took the assessment beforehand. Together they learned the six types of work, heard each person’s genius pairing, and worked through their team map to see where the team has strength to spare and where work is more likely to stall.',
+      headline: 'A team workshop for a concierge medicine company',
+      lead: 'A Working Genius workshop, live online, for a team that supports its clients around the clock.',
+      answer: 'On December 14, 2026, Greg Snyder, Matt LaFleur, and Josh Muller led a two-hour, live online Working Genius workshop for the 12-person team of a premier concierge medicine company that serves clients, partners, family offices, and more around the world. Every team member took the assessment beforehand. Together they learned the six types of work, heard each person’s genius pairing, and worked through their team map to see where the team has strength to spare and where work is more likely to stall.',
       dated: true,
       reviewedBy: ['matt'],
       glance: [
-        ['Client', 'Third Rock MD'],
+        ['Client', 'A premier concierge medicine company serving clients, partners, and family offices around the world'],
         ['When', 'December 14, 2026'],
         ['Format', 'Live online team workshop, about two hours'],
-        ['Audience', 'The Third Rock MD team'],
+        ['Audience', 'The company’s team, 12 people'],
         ['Led by', 'Greg Snyder, Matt LaFleur, and Josh Muller'],
         ['Delivered by', 'Maple Creek Advisors and No Alumni, together'],
       ],
       sections: [
-        { heading: 'How it started', paras: ['Third Rock MD’s leader heard our Working Genius general session at the Private Physicians Alliance 2026 Annual Meeting and asked us to bring the model to the whole team.'], link: { href: '/case-studies/private-physicians-alliance/', text: 'Read the Private Physicians Alliance case study' } },
+        { heading: 'How it started', paras: ['The company’s leader heard our Working Genius general session at the Private Physicians Alliance 2026 Annual Meeting and asked us to bring the model to the whole team.'], link: { href: '/case-studies/private-physicians-alliance/', text: 'Read the Private Physicians Alliance case study' } },
         { heading: 'The need', paras: ['The team supports clients around the clock, with competing priorities that can change in minutes. Hiring for fit is hard when a role is unlike anything a candidate has done before. The team wanted a shared language for how each person contributes, and a clearer view of who should carry which part of the work.'] },
         { heading: 'What we did', paras: ['We walked through the six types of work and the three phases of work, then revealed each person’s genius pairing to the group and asked colleagues whether it fit. We talked through how strengths can come across to others, and how each person’s top competency shapes the way their work shows up. We closed with the team map: where the team’s geniuses and frustrations sit across ideation, activation, and implementation.'] },
-        { heading: 'What they took home', paras: ['Each person’s results, the team’s maps, and a lens for matching people to roles and responsibilities. The team plans to bring the maps into its role and responsibility planning in the new year, and we’re preparing updated maps to support it.'] },
+        { heading: 'What they took home', paras: ['Each person’s results, the team’s maps, and a lens for matching people to roles and responsibilities. The team plans to bring the maps into its role and responsibility planning in the new year, and we’re preparing updated maps to support it.'], quotes: [
+          { text: 'Their approach to understanding how we each contribute, how we complement one another, and how we can work more effectively together really resonated with me.', source: 'A session participant, live online team workshop, December 2026' },
+          { text: 'Feeling like they have permission is a very liberating thing, and it gives people permission to be energized rather than depleted from the work that they do.', source: 'A session participant, live online team workshop, December 2026' },
+        ] },
         { heading: 'A joint engagement', paras: ['This workshop was delivered with No Alumni, our partner firm. The same people lead Working Genius work for both companies.'], link: { href: 'https://www.noalumni.com/', text: 'Visit No Alumni' } },
       ],
       related: [
         { key: 'wgs-team-workshop', text: 'Working Genius team workshops' },
         { key: 'wgs-virtual-workshops', text: 'Virtual Working Genius workshops' },
-        { key: 'noAlumni', text: 'Maple Creek Advisors and No Alumni' },
+        { key: 'wgs-physician-practices', text: 'Working Genius for physician practices' },
       ],
       credit,
     },
