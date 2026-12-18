@@ -127,6 +127,7 @@ export default function caseStudiesContent(site) {
       label: 'Leadership retreat in Aruba',
       cardLine: 'Two days on site with the leadership team of a growth-stage, world-class concierge medical care company: Working Genius, then their core values.',
       cardFacts: ['December 2026', 'Aruba', 'More than 12 hours'],
+      cardPhoto: { src: 'photos/aruba-retreat-1.jpg', width: 640, height: 480, alt: 'A Maple Creek Advisors facilitator speaks to the leadership team in a bright retreat villa in Aruba.' },
       title: `Case Study: Leadership Team Retreat in Aruba | ${name}`,
       description: 'A two-day leadership offsite in Aruba for a concierge medical care company: The 6 Types of Working Genius, then a first draft of core values.',
       eyebrow: 'Case study · Leadership retreat',

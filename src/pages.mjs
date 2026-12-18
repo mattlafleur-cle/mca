@@ -2291,6 +2291,7 @@ ${c.stats ? `<section class="section section-dark cs-stats-band" aria-label="By 
     <h2 id="cs-list" class="section-title">Case studies</h2>
     <ul class="cs-cards">${items
       .map((k) => `<li class="cs-card">
+        ${copy[k].cardPhoto ? `<img class="cs-card-photo" src="${esc(link.asset(copy[k].cardPhoto.src))}" width="${esc(copy[k].cardPhoto.width)}" height="${esc(copy[k].cardPhoto.height)}" alt="${esc(copy[k].cardPhoto.alt)}" loading="lazy" decoding="async">` : ''}
         <p class="cs-kind">${esc(copy[k].eyebrow.replace(/^Case study · /, ''))}</p>
         <h3>${esc(copy[k].label)}</h3>
         <p>${esc(copy[k].cardLine)}</p>

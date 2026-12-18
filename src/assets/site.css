@@ -1626,3 +1626,4 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 .cs-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--paper-deep); }
 @media (max-width: 52rem) { .cs-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-photos figure:first-child { grid-column: 1 / -1; } }
 @media (max-width: 34rem) { .cs-photos { grid-template-columns: 1fr; } .cs-photos figure:first-child { grid-column: auto; } }
+.cs-card-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--paper-deep); }
