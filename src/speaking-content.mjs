@@ -114,6 +114,18 @@ export default function speakingContent(site) {
       // agenda at ppa.health/events/annual-meeting/ (read 2026-11-18), added at Matt's direction.
       recent: [
         {
+          title: 'Discover your Working Genius, and your team’s',
+          event: 'Public Working Genius workshop for Greater Akron Chamber members, co-hosted with No Alumni',
+          place: 'Cuyahoga Falls, Ohio',
+          date: 'December 15, 2026',
+          isoDate: '2026-12-15T09:00:00-05:00',
+          isoEnd: '2026-12-15T12:00:00-05:00',
+          venue: 'The Business Commons of Cuyahoga Falls',
+          speaker: 'Greg Snyder, Josh Muller, and Matt LaFleur',
+          speakerIds: ['greg', 'josh', 'matt'],
+          detail: 'A hands-on morning for small business owners and leaders, with each attendee’s Working Genius assessment and personal report: why fit matters, the six types of work, and how to apply each person’s results with their own team.',
+        },
+        {
           title: 'Building a Good Team',
           event: 'J-TEC Speaker Series business training, presented by Famous Supply',
           place: 'Maple Heights, Ohio',

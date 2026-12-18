@@ -119,10 +119,8 @@ export function routes(site) {
     // Working Genius guides: one page per type and per industry, under /working-genius/. Indexed and in the
     // sitemap; reached from the Working Genius page. `template` names the shared renderer in src/pages.mjs.
     ...guideRoutes(site),
-    // December 2026 events. Indexed and linked from the home page; retire after the events (drop the routes and the
-    // home cards, or mark them hidden) so past events do not linger.
-    { key: 'workshop', label: 'Working Genius Workshop', path: '/working-genius-workshop/', file: 'working-genius-workshop.html', out: 'working-genius-workshop/index.html', standalone: true, template: 'eventPage' },
-    { key: 'holidayParty', label: 'Holiday Party', path: '/holiday-party/', file: 'holiday-party.html', out: 'holiday-party/index.html', standalone: true, template: 'eventPage' },
+    // December 2026 event pages (/working-genius-workshop/, /holiday-party/) retired 2026-12-18; their old URLs
+    // forward via alias pages in scripts/build.mjs. The eventPage template stays for future events.
     // Physician practice page and owner guides (published 2026-11-18). Indexed, in the sitemap, and in the footer.
     { key: 'physicianPractices', label: 'Physician practices', path: '/physician-practices/', file: 'physician-practices.html', out: 'physician-practices/index.html', standalone: true, footer: true },
     { key: 'bookJosh', label: 'Book with Josh', path: '/book-with-josh/', file: 'book-with-josh.html', out: 'book-with-josh/index.html', standalone: true, template: 'bookingPage' },

@@ -104,6 +104,9 @@ async function main() {
     // External short links (Matt, 2026-12-04): /cose/ forwards to the COSE session outline on results.noalumni.com.
     const aliases = [
       { out: 'JTEC/index.html', to: '/jtec/' },
+      // Retired December 2026 event pages (2026-12-18) forward to their closest live pages.
+      { out: 'working-genius-workshop/index.html', to: '/working-genius/' },
+      { out: 'holiday-party/index.html', to: '/build/' },
       { out: 'cose/index.html', to: 'https://results.noalumni.com/cose/', title: 'Working Genius for COSE Members | Maple Creek Advisors and No Alumni', description: 'A 60 to 90 minute Working Genius session outline for COSE members.' },
     ];
     for (const a of aliases) {

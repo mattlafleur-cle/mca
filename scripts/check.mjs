@@ -125,7 +125,7 @@ for (const file of files) {
   // our services, so the price rule does not apply to that one page. Every other rule still does.
   // The Working Genius workshop page shows its ticket price (an event fee, not a service price).
   // The Working Genius pricing page shows the December 15 public workshop ticket (2026-12-07).
-  const pricesAllowed = rel === 'profit-levers-calculator/index.html' || rel === 'working-genius-workshop/index.html' || rel === 'working-genius/cost/index.html';
+  const pricesAllowed = rel === 'profit-levers-calculator/index.html' || rel === 'working-genius/cost/index.html';
   for (const [re, name] of banned) {
     if (pricesAllowed && name === 'a price') continue;
     if (re.test(text)) errors.push(`${rel}: contains ${name}: "${text.match(re)[0]}"`);

@@ -25,12 +25,8 @@ export default function eventsContent(site) {
 
   return {
     // Which pages show a callout for which event (route keys), while the event is upcoming.
-    eventCallouts: {
-      workingGenius: ['workshop'],
-      speaking: ['workshop'],
-      growTeam: ['workshop'],
-      build: ['holidayParty'],
-    },
+    // Emptied 2026-12-18 when the December events were retired; their copy below is kept for reference only.
+    eventCallouts: {},
 
     workshop: {
       title: `Working Genius Workshop in Cuyahoga Falls, December 15 | ${name}`,

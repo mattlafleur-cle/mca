@@ -140,8 +140,8 @@ export default function content(site) {
       pickerUnsure: 'Not sure which one fits? That’s what the first call is for.',
       eventsHeading: 'Upcoming events',
       // Route keys; each card uses that event's `home` copy and disappears after its date (src/events-content.mjs).
-      events: ['workshop', 'holidayParty'],
-      eventsPlace: 'Both at The Business Commons of Cuyahoga Falls',
+      // Empty since the December 2026 events were retired (2026-12-18).
+      events: [],
       toolsHeading: 'Three free tools. A few minutes each.',
       toolsIntro: 'They run in your browser, and we never see your answers.',
       tools: [
