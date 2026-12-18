@@ -2352,3 +2352,85 @@ ${c.photos?.length ? `<section class="section" aria-labelledby="${route.key}-pho
 </section>
 ${closing(link, copy.home.closingHeading, copy.home.closingBody)}`;
 }
+
+// Unlisted proposal page for the Greater Akron Chamber leadership retreat (/gac-leaders-working-genius/).
+// Hero with key facts, why us, why Working Genius, agenda, investment and logistics, next steps, proof, team.
+export function gacLeaders({ site, link, copy }) {
+  const c = copy.gacLeaders;
+  const inbox = site.contact.recipients[0];
+  const mail = `mailto:${inbox}?subject=${encodeURIComponent(c.emailSubject)}`;
+  const emailBtn = (variant = 'secondary') => `<a class="button button-${variant}" href="${esc(mail)}">${esc(c.emailLabel)}</a>`;
+  const quote = (q) => `<figure class="quote"><blockquote><p>${esc(q.text)}</p></blockquote><figcaption>${esc(q.source)}</figcaption></figure>`;
+  const facts = `<dl class="gac-facts">${c.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd><dd class="gac-fact-note">${esc(f.note)}</dd></div>`).join('')}</dl>
+    <p class="gac-status">${esc(c.status)}</p>
+    <div class="actions">${ctaButton(link)}${emailBtn()}</div>`;
+  const head = (id, eyebrow, heading, intro = '') => `<div class="section-head">
+      <p class="eyebrow">${esc(eyebrow)}</p>
+      <h2 id="${id}" class="section-title">${esc(heading)}</h2>
+      ${intro ? `<p>${esc(intro)}</p>` : ''}
+    </div>`;
+  return `${pageHero({ eyebrow: c.eyebrow, headline: c.headline, lead: c.lead, extra: facts, seed: c.seed })}
+<section class="section" aria-labelledby="gac-why-us">
+  <div class="wrap svc-block">
+    ${head('gac-why-us', c.whyUsEyebrow, c.whyUsHeading)}
+    ${c.whyUs.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
+    <div class="quotes">${quote(c.whyUsQuote)}</div>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="gac-why-wg">
+  <div class="wrap">
+    ${head('gac-why-wg', c.whyWgEyebrow, c.whyWgHeading, c.whyWgIntro)}
+    <ol class="gac-benefits">${c.benefits.map((b, i) => `<li><span class="gac-num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(b.name)}</h3><p>${esc(b.body)}</p></li>`).join('')}</ol>
+    <aside class="gac-example" aria-label="${esc(c.example.label)}">
+      <p class="eyebrow">${esc(c.example.label)}</p>
+      <p>${esc(c.example.body)}</p>
+      <p class="gac-example-note">${esc(c.example.note)}</p>
+    </aside>
+  </div>
+</section>
+<section class="section" aria-labelledby="gac-agenda">
+  <div class="wrap">
+    ${head('gac-agenda', c.agendaEyebrow, c.agendaHeading)}
+    <ol class="gac-agenda">${c.agenda.map((a) => `<li><p class="gac-when">${esc(a.when)}</p><div><h3>${esc(a.name)}</h3><p>${esc(a.body)}</p></div></li>`).join('')}</ol>
+    <p class="situations-note">${esc(c.agendaNote)}</p>
+  </div>
+</section>
+<section class="section section-dark" aria-labelledby="gac-invest">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow eyebrow-light">${esc(c.investEyebrow)}</p>
+      <h2 id="gac-invest" class="section-title">${esc(c.investHeading)}</h2>
+      <p>${esc(c.investBody)}</p>
+    </div>
+    <dl class="gac-logistics">${c.logistics.map((l) => `<div><dt>${esc(l.label)}</dt><dd>${esc(l.value)}</dd></div>`).join('')}</dl>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="gac-next">
+  <div class="wrap">
+    ${head('gac-next', c.nextEyebrow, c.nextHeading)}
+    <ul class="departments" style="--cols:3">${c.next.map((n) => `<li><h3>${esc(n.name)}</h3><p>${esc(n.body)}</p></li>`).join('')}</ul>
+    <p class="situations-note">${esc(c.nextNote)}</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="gac-proof">
+  <div class="wrap">
+    ${head('gac-proof', c.proofEyebrow, c.proofHeading)}
+    <ul class="gac-stats">${c.stats.map((s) => `<li><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></li>`).join('')}</ul>
+    <p class="situations-note">${esc(c.statsNote)}</p>
+    <div class="quotes">${c.quotes.map(quote).join('')}</div>
+    ${link.has('caseStudies') ? `<p><a class="text-link" href="${esc(link.page('caseStudies'))}">${esc(c.caseStudiesLink)}</a></p>` : ''}
+  </div>
+</section>
+${leadsSection({ site, link, id: 'gac-team', heading: c.teamHeading, ids: ['greg', 'matt', 'josh'], notes: c.teamNotes, alt: true })}
+<section class="closing" aria-labelledby="closing-heading">
+  <div class="wrap closing-inner">
+    <h2 id="closing-heading">${esc(c.closingHeading)}</h2>
+    <p>${esc(c.closingBody)}</p>
+    <div class="actions">${ctaButton(link, { variant: 'light' })}${emailBtn('light')}</div>
+  </div>
+  ${contourSvg({ width: 1200, height: 360, lines: 9, seed: 11, className: 'contours contours-closing' })}
+</section>
+<section class="section" aria-label="Trademarks">
+  <div class="wrap"><p class="service-note">${esc(c.trademark)}</p></div>
+</section>`;
+}

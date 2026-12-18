@@ -15,6 +15,7 @@ import growContent from './grow-content.mjs';
 import workingGeniusContent from './working-genius-content.mjs';
 import workingGeniusGuides from './working-genius-guides-content.mjs';
 import jtecContent from './jtec-content.mjs';
+import gacLeadersContent from './gac-leaders-content.mjs';
 import timeBackContent from './time-back-content.mjs';
 import speakingContent from './speaking-content.mjs';
 import noAlumniContent from './no-alumni-content.mjs';
@@ -54,6 +55,7 @@ export default function content(site) {
     announcement: announcementContent(site),
     brands: brandsContent(site),
     jtec: jtecContent(site),
+    gacLeaders: gacLeadersContent(site),
     onboarding: {
       title: `Client Onboarding | ${name}`,
       description: `Onboarding questions for new ${name} clients. It takes about four minutes, and only Josh and Matt see the answers.`,
