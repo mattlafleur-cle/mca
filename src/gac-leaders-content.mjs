@@ -25,8 +25,15 @@ export default function gacLeadersContent(site) {
     ],
 
     whyUsEyebrow: 'Why the Chamber matters to us',
-    whyUsHeading: 'We have already been in the room with your members.',
-    whyUs: 'On December 15, we led a Working Genius workshop in Cuyahoga Falls for Greater Akron Chamber members. Our Cuyahoga Falls office makes Summit County home ground. Helping the people who lead the Chamber is work we want to be part of.',
+    whyUsHeading: 'This is our community, too.',
+    whyUs: 'Greater Akron is not a market we visit. It is a community we are part of. Greg and Josh especially are woven into this community, and many of the people who make it run are people they know well.',
+    roots: [
+      { name: 'Deep local roots', body: 'Greg and Josh know many, many people across Greater Akron, built over years of business, leadership, and friendship here.' },
+      { name: 'Chamber members and sponsors', body: 'Greg and Josh have been members and sponsors of the Greater Akron Chamber itself. We have a stake in its success.' },
+      { name: 'A habit of giving back', body: 'Our team has spent years helping other owners, leaders, and organizations here grow and succeed.' },
+      { name: 'Already in the room', body: 'On December 15, we led a Working Genius workshop in Cuyahoga Falls for Chamber members. Our Cuyahoga Falls office keeps us close.' },
+    ],
+    whyUsClose: 'Helping the people who lead the Chamber is personal for us. When your leaders thrive, the whole community feels it.',
     whyUsQuote: { text: 'It shifts the conversation from who people are to how people naturally contribute.', source: liz },
 
     whyWgEyebrow: 'Why Working Genius',

@@ -2378,9 +2378,15 @@ export function gacLeaders({ site, link, copy }) {
   </div>
 </section>
 <section class="section" aria-labelledby="gac-why-us">
-  <div class="wrap gac-narrow">
+  <div class="wrap">
     ${head('gac-why-us', c.whyUsEyebrow, c.whyUsHeading)}
     <p class="gac-body">${esc(c.whyUs)}</p>
+  </div>
+  <div class="wrap">
+    <ul class="gac-roots">${c.roots.map((r) => `<li><h3>${esc(r.name)}</h3><p>${esc(r.body)}</p></li>`).join('')}</ul>
+  </div>
+  <div class="wrap">
+    <p class="gac-body gac-close">${esc(c.whyUsClose)}</p>
     <div class="quotes">${quote(c.whyUsQuote)}</div>
   </div>
 </section>

@@ -1687,3 +1687,12 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 @media (max-width: 34rem) {
   .gac-benefits, .gac-stats { grid-template-columns: 1fr; }
 }
+
+.gac-roots { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem); margin: 1.75rem 0; }
+.gac-roots li { padding: 1.2rem 1.1rem; background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--brand-orange); min-width: 0; }
+.gac-roots h3 { font-size: calc(1.1rem * var(--ds)); margin-bottom: 0.4rem; }
+.gac-roots p { color: var(--ink-muted); font-size: 0.98rem; line-height: 1.5; }
+.gac-close { font-weight: 600; color: var(--ink); }
+@media (max-width: 64rem) { .gac-roots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .gac-roots { grid-template-columns: 1fr; } }
+.gac-body { max-width: 46rem; }
