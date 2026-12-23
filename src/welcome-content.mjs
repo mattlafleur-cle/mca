@@ -26,20 +26,23 @@ export default function welcomeContent(site) {
       evergreen: `Welcome to ${name}.`,
     },
 
-    // Josh's note. `holiday` is exactly as Josh wrote it.
+    // Josh's note. The second paragraph is from Josh's 2027 client letter draft (added 2026-12-23).
     note: {
       holiday: [
         'Thank you for trusting me with the questions that are hard to answer on your own. I especially appreciate the conversations that start with, “I’ve been thinking about this for a while.”',
+        'My favorite part of working together is hearing what happened after our meetings. I love seeing you have the tough conversation, make a change stick, or get some of your time back.',
         'I hope you get some time over the holidays to put work down and enjoy the people you’re building all this for.',
         'Maple Creek Coaching is now Maple Creek Advisors. You and I will keep working together. When a decision calls for a closer look at your team, your systems or your numbers, I’ll have more people at the table to help.',
       ],
       newyear: [
         'Thank you for trusting me with the questions that are hard to answer on your own. I especially appreciate the conversations that start with, “I’ve been thinking about this for a while.”',
+        'My favorite part of working together is hearing what happened after our meetings. I love seeing you have the tough conversation, make a change stick, or get some of your time back.',
         'I hope you got some time over the holidays to put work down and enjoy the people you’re building all this for.',
         'Maple Creek Coaching is now Maple Creek Advisors. You and I keep working together. When a decision calls for a closer look at your team, your systems or your numbers, I have more people at the table to help.',
       ],
       evergreen: [
         'Thank you for trusting me with the questions that are hard to answer on your own. I especially appreciate the conversations that start with, “I’ve been thinking about this for a while.”',
+        'My favorite part of working together is hearing what happened after our meetings. I love seeing you have the tough conversation, make a change stick, or get some of your time back.',
         'Maple Creek Coaching is now Maple Creek Advisors. Coaching continues, and you and I keep working together. When a decision calls for a closer look at your team, your systems or your numbers, I have more people at the table to help.',
       ],
     },
@@ -52,11 +55,60 @@ export default function welcomeContent(site) {
     example: [
       { who: 'josh', step: 'What should come off your plate?', body: 'Josh Muller, who built and sold a company of his own before he started coaching owners, starts there. Together they list the work only the owner should keep, and the work that keeps pulling the owner away from it.' },
       { who: 'greg', step: 'Who should own the work?', body: 'Greg Snyder, a Certified Working Genius Facilitator, helps the team see what kind of work is on that list, who already gets energy from it, and what a new role would need to cover.' },
-      { who: 'matt', step: 'Can the business carry the cost?', body: 'Matt LaFleur, an experienced CFO and leader, tests the cost of the role against a forward forecast, so the owner can see what the hire needs to free up or bring in.' },
+      { who: 'matt', step: 'Can the business carry the cost?', body: 'Matt LaFleur, an experienced CFO and leader, tests the cost of the role against a forward forecast, so the owner can see when the role pays for itself, and whether a better process or a practical use of AI could free up that time instead.' },
     ],
+    pathsLabel: 'The paths on the table',
+    paths: ['Hire for the role', 'Fix a process first', 'Free up the time with AI'],
+    chart: {
+      title: 'When does the role pay for itself?',
+      cost: 'Cost of the role',
+      value: 'Value of the time freed up',
+      mark: 'Break-even',
+      axis: 'Months after the hire',
+      note: 'Illustrative shape, not real data.',
+    },
     decisionLabel: 'The decision',
     decision: 'Hire a part-time operations coordinator this quarter. The owner leads the search, and we check progress together in 90 days.',
     exampleNote: 'Illustrative only. Not a real client.',
+
+    // Survey figures and quote as confirmed by Matt (two November 2026 events). Quote exactly as written, anonymous.
+    proof: {
+      eyebrow: 'From the room',
+      heading: 'What owners and teams told us.',
+      stats: [
+        { value: '4.9', of: '5', share: 0.98, label: 'average usefulness rating' },
+        { value: '100%', share: 1, label: 'rated their session a 4 or 5' },
+      ],
+      quote: 'It was so insightful to see where we had overlap and gaps. It will help us in our search as we hire for fit and areas where we need different strengths.',
+      source: 'A recent keynote attendee, anonymous post-session survey',
+      note: 'Ratings from anonymous post-session surveys at two of our November 2026 events.',
+    },
+
+    // From Josh's letter: the operating system and the one-page dashboard. Every row below is fictional.
+    build: {
+      eyebrow: 'What we’ll build together',
+      heading: 'A simple operating system, on one page.',
+      body: [
+        'Together we put a simple operating system in place for your business: clear roles, repeatable processes, and a steady meeting routine.',
+        'You get a one-page web dashboard you own and control. It shows the numbers that matter, who’s responsible for what, and where work is getting stuck. We update it together as your priorities change.',
+      ],
+      mock: {
+        label: 'A sample dashboard, illustrative only',
+        company: 'Sample Company',
+        tiles: [
+          { name: 'Proposals sent', trend: [4, 6, 5, 7, 8, 9], note: 'Up over six months' },
+          { name: 'Days to invoice', trend: [12, 11, 11, 9, 8, 7], note: 'Down over six months' },
+          { name: 'Open hiring roles', trend: [0, 0, 1, 1, 1, 1], note: 'One open role' },
+        ],
+        cols: ['Priority', 'Owner', 'Status', 'Next step'],
+        rows: [
+          ['Follow up on open quotes', 'Sales lead', 'ok', 'Three calls by Friday'],
+          ['Hire an operations coordinator', 'Owner', 'ok', 'Second interviews next week'],
+          ['Approve the new job-costing sheet', 'Owner', 'stuck', 'Waiting on approval'],
+        ],
+        status: { ok: 'On track', stuck: 'Stuck' },
+      },
+    },
 
     workEyebrow: 'What you can work on with us',
     workHeading: 'Start with the question on your mind.',
@@ -73,18 +125,13 @@ export default function welcomeContent(site) {
           {
             q: 'Is the right person doing the right work?',
             lead: 'Greg Snyder · team development, role definition, and The 6 Types of Working Genius',
-            body: 'Workshops for your team, then follow-up in coaching. A common place to start is the handoff between the people who come up with ideas and the people who carry them through.',
+            body: 'Workshops for your team, then follow-up in coaching, so you keep applying what you learn. A common place to start is the handoff between the people who come up with ideas and the people who carry them through.',
             links: [{ key: 'workingGenius', text: 'Working Genius' }, { key: 'growTeam', text: 'Grow your team' }],
           },
           {
             q: 'Why does everything still run through me?',
             lead: 'Matt LaFleur · operations, systems, practical AI training, and financial education',
-            body: 'We help your team build a simple operating system: clear roles, repeatable processes, and a meeting routine. Your company gets a one-page web dashboard it owns and controls, tailored over time to your people, priorities, key measures, and processes.',
-            dashboard: {
-              caption: 'A sample dashboard row (illustrative)',
-              cols: ['Measure', 'Owner', 'Next step'],
-              row: ['Proposals sent this month', 'Sales lead', 'Follow up on the three open quotes by Friday'],
-            },
+            body: 'We help your team build a simple operating system and the one-page dashboard above, tailored over time to your people, priorities, key measures, and processes.',
             ai: 'For AI, we start with one repeatable task, such as turning approved meeting notes into a draft action list that a person checks before anyone acts on it.',
             links: [{ key: 'growBusiness', text: 'Grow your business' }],
           },
@@ -96,7 +143,7 @@ export default function welcomeContent(site) {
           {
             q: 'Can we afford this, and when?',
             lead: 'CFO-level financial coaching, by agreement',
-            body: 'We connect your P&L and a forward forecast to a decision like hiring, in a twice-yearly or quarterly conversation. This is coaching, not tax preparation, bookkeeping, audit, or assurance work.',
+            body: 'A twice-yearly or quarterly conversation with Matt. He helps you read your P&L, build a working forecast, and use both to make decisions like hiring with more confidence. This is coaching, not tax preparation, bookkeeping, audit, or assurance work.',
             links: [{ key: 'profit', text: 'Profit Levers Calculator' }],
           },
           {
@@ -113,6 +160,7 @@ export default function welcomeContent(site) {
           {
             q: 'Where can I learn alongside other owners?',
             lead: 'BUILD',
+            logo: 'build',
             body: 'BUILD is a separate peer community for business owners, with no pitch. Joining is voluntary, and BUILD meetings never require working with us.',
             links: [{ key: 'build', text: 'About BUILD' }],
           },

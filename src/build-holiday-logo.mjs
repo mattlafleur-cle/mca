@@ -1,7 +1,7 @@
 // A holiday version of the BUILD logo for the December 2026 party page and its link preview. Redrawn from the
 // logo on buildowners.com (wordmark, gold, orange, and red stripes, white mountains), with the sun turned into a
 // gold star and holly, evergreens, and snow added. Inline SVG with real text, so it stays sharp and readable.
-export function buildHolidayLogo({ title = 'BUILD, Business United in Leadership Development, holiday edition', idPrefix = 'bh' } = {}) {
+export function buildHolidayLogo({ title = 'BUILD, Business United in Leadership Development, holiday edition', idPrefix = 'bh', caption = 'Holiday Party 2026' } = {}) {
   // Deterministic snowfall so builds are repeatable.
   let seed = 7;
   const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
@@ -51,6 +51,6 @@ export function buildHolidayLogo({ title = 'BUILD, Business United in Leadership
   </g>
   <text x="44" y="240" font-family="'Libre Franklin', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#cfc8c1" letter-spacing="1.6">BUSINESS UNITED IN LEADERSHIP DEVELOPMENT</text>
   <line x1="44" y1="262" x2="104" y2="262" stroke="#f0b323" stroke-width="2"/>
-  <text x="44" y="302" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="36" fill="#f0b323">Holiday Party 2026</text>
+  <text x="44" y="302" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="36" fill="#f0b323">${caption}</text>
 </svg>`;
 }

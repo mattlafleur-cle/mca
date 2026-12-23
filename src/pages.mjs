@@ -2499,12 +2499,15 @@ export function welcome({ site, link, copy }) {
     </div>
     <ol class="welcome-story">${c.example.map((e, i) => {
       const p = person(e.who);
-      return `<li>${p?.photo ? `<img class="welcome-face" src="${esc(link.asset(p.photo.src))}" width="72" height="72" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}<div><p class="welcome-step">${String(i + 1).padStart(2, '0')}</p><h3>${esc(e.step)}</h3><p>${esc(e.body)}</p></div></li>`;
+      return `<li>${p?.photo ? `<img class="welcome-face" src="${esc(link.asset(p.photo.src))}" width="72" height="72" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}<div><p class="welcome-step">${String(i + 1).padStart(2, '0')}</p><h3>${esc(e.step)}</h3><p>${esc(e.body)}</p>${e.who === 'matt' ? breakEvenChart(c.chart) : ''}</div></li>`;
     }).join('')}</ol>
+    <div class="welcome-paths"><p class="welcome-paths-label">${esc(c.pathsLabel)}</p><ol>${c.paths.map((t, i) => `<li${i === 0 ? ' class="is-chosen"' : ''}><span class="welcome-path-num" aria-hidden="true">${String.fromCharCode(65 + i)}</span>${esc(t)}</li>`).join('')}</ol></div>
     <div class="welcome-decision"><p class="welcome-decision-label">${esc(c.decisionLabel)}</p><p>${esc(c.decision)}</p></div>
     <p class="situations-note">${esc(c.exampleNote)}</p>
   </div>
 </section>
+${welcomeProof(c.proof)}
+${welcomeBuild(c.build)}
 <section class="section" aria-labelledby="welcome-work">
   <div class="wrap">
     <div class="section-head">
@@ -2515,6 +2518,7 @@ export function welcome({ site, link, copy }) {
       <h3 class="welcome-group-title">${esc(g.heading)}</h3>
       <ul class="welcome-items">${g.items.map((it) => `<li>
         <h4>${esc(it.q)}</h4>
+        ${it.logo === 'build' ? seasonal({ holiday: ['h', 'Happy holidays'], newyear: ['n', 'Happy New Year'] }, ([id, cap]) => buildHolidayLogo({ idPrefix: `wbuild${id}`, caption: esc(cap) }), 'div', 'welcome-build-logo') : ''}
         <p class="welcome-lead">${esc(it.lead)}</p>
         <p>${esc(it.body)}</p>
         ${it.dashboard ? `<div class="welcome-dash"><table><caption>${esc(it.dashboard.caption)}</caption><thead><tr>${it.dashboard.cols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody><tr>${it.dashboard.row.map((d) => `<td>${esc(d)}</td>`).join('')}</tr></tbody></table></div>` : ''}
@@ -2534,5 +2538,79 @@ export function welcome({ site, link, copy }) {
 </section>
 <section class="section" aria-label="Trademarks">
   <div class="wrap"><p class="service-note">${esc(c.trademark)}</p></div>
+</section>`;
+}
+
+
+// Illustrative break-even sketch for the hiring story: cumulative cost of a role (straight line) against the
+// cumulative value of the time it frees up (a curve), crossing at month 8. No figures: it shows a shape, not data.
+// Colors validated with the dataviz palette script (#1f74b3 and #d86018 on white, all checks pass).
+function breakEvenChart(ch) {
+  const W = 320, H = 178, L = 14, R = 306, T = 14, B = 140, months = 12, max = 180;
+  const x = (t) => L + ((R - L) * t) / months;
+  const y = (v) => B - ((B - T) * v) / max;
+  const pts = (f) => Array.from({ length: 25 }, (_, k) => k / 2).map((t) => `${x(t).toFixed(1)},${y(f(t)).toFixed(1)}`).join(' ');
+  const cost = (t) => 10 * t, value = (t) => 1.25 * t * t;
+  const bx = x(8), by = y(80);
+  return `<figure class="welcome-chart">
+  <figcaption>${esc(ch.title)}</figcaption>
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${ch.title} An illustrative chart: the ${ch.cost.toLowerCase()} rises steadily, the ${ch.value.toLowerCase()} starts slowly and climbs faster, and the two lines cross at the break-even point. ${ch.note}`)}">
+    <line x1="${L}" y1="${B}" x2="${R}" y2="${B}" class="wc-axis"/>
+    <line x1="${bx.toFixed(1)}" y1="${T}" x2="${bx.toFixed(1)}" y2="${B}" class="wc-mark"/>
+    <text x="${(bx - 4).toFixed(1)}" y="${T + 8}" class="wc-mark-label" text-anchor="end">${esc(ch.mark)}</text>
+    <polyline points="${pts(cost)}" class="wc-cost"><title>${esc(ch.cost)}</title></polyline>
+    <polyline points="${pts(value)}" class="wc-value"><title>${esc(ch.value)}</title></polyline>
+    <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5" class="wc-dot"><title>${esc(ch.mark)}</title></circle>
+    <text x="${L}" y="${B + 18}" class="wc-axis-label">${esc(ch.axis)}</text>
+  </svg>
+  <ul class="welcome-chart-key"><li><span class="key-cost" aria-hidden="true"></span>${esc(ch.cost)}</li><li><span class="key-value" aria-hidden="true"></span>${esc(ch.value)}</li></ul>
+  <p class="welcome-chart-note">${esc(ch.note)}</p>
+</figure>`;
+}
+
+// Survey proof: two confirmed figures as meters, and one anonymous quote exactly as written.
+function welcomeProof(pr) {
+  if (!pr) return '';
+  const meter = (st) => `<li class="welcome-stat"><p class="welcome-stat-value">${esc(st.value)}${st.of ? `<span> / ${esc(st.of)}</span>` : ''}</p><div class="welcome-meter" aria-hidden="true"><span style="width:${Math.round(st.share * 100)}%"></span></div><p class="welcome-stat-label">${esc(st.label)}</p></li>`;
+  return `<section class="section welcome-proof" aria-labelledby="welcome-proof">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">${esc(pr.eyebrow)}</p><h2 id="welcome-proof" class="section-title">${esc(pr.heading)}</h2></div>
+    <div class="welcome-proof-grid">
+      <ul class="welcome-stats">${pr.stats.map(meter).join('')}</ul>
+      <blockquote class="welcome-quote"><p>“${esc(pr.quote)}”</p><footer>${esc(pr.source)}</footer></blockquote>
+    </div>
+    <p class="situations-note">${esc(pr.note)}</p>
+  </div>
+</section>`;
+}
+
+// What we'll build together: copy beside a fictional one-page dashboard.
+function welcomeBuild(b) {
+  if (!b) return '';
+  const m = b.mock;
+  const spark = (vals) => {
+    const max = Math.max(...vals, 1), min = Math.min(...vals, 0), w = 120, h = 36;
+    const p = vals.map((v, i) => `${((w - 8) * i / (vals.length - 1) + 4).toFixed(1)},${(h - 4 - ((h - 8) * (v - min)) / (max - min || 1)).toFixed(1)}`);
+    const last = p[p.length - 1].split(',');
+    return `<svg class="dash-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${p.join(' ')}"/><circle cx="${last[0]}" cy="${last[1]}" r="4"/></svg>`;
+  };
+  const icon = (k) => (k === 'ok' ? '&#10003;' : '!');
+  return `<section class="section section-alt welcome-build" aria-labelledby="welcome-build">
+  <div class="wrap welcome-build-grid">
+    <div class="welcome-build-copy">
+      <p class="eyebrow">${esc(b.eyebrow)}</p>
+      <h2 id="welcome-build" class="section-title">${esc(b.heading)}</h2>
+      ${b.body.map((t) => `<p>${esc(t)}</p>`).join('')}
+    </div>
+    <figure class="dash" aria-label="${esc(m.label)}">
+      <div class="dash-bar"><span class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(m.company)} · one-page dashboard</span></div>
+      <ul class="dash-tiles">${m.tiles.map((t) => `<li><p class="dash-tile-name">${esc(t.name)}</p>${spark(t.trend)}<p class="dash-tile-note">${esc(t.note)}</p></li>`).join('')}</ul>
+      <div class="dash-table"><table>
+        <thead><tr>${m.cols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+        <tbody>${m.rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="dash-status dash-${r[2]}"><span aria-hidden="true">${icon(r[2])}</span> ${esc(m.status[r[2]])}</span></td><td>${esc(r[3])}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <figcaption>${esc(m.label)}</figcaption>
+    </figure>
+  </div>
 </section>`;
 }
