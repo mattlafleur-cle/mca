@@ -56,7 +56,7 @@ export default function noAlumniContent(site) {
       peopleHeading: 'Same faces, multiple solutions',
       // Titles from noalumni.com/maple-creek/ (2026-11-15) and this site's config.
       people: [
-        { id: 'josh', roles: [{ org: name, title: 'Co-founder · Coaching, leadership, and vision' }, { org: 'No Alumni', title: 'Chief Visionary and Business Coach' }] },
+        { id: 'josh', roles: [{ org: name, title: 'Co-founder · Visionary, Facilitator, Speaker, and Coach' }, { org: 'No Alumni', title: 'Chief Visionary and Business Coach' }] },
         { id: 'matt', roles: [{ org: name, title: 'Co-founder · Financial clarity, strategy, and operations' }, { org: 'No Alumni', title: 'Co-founder · Integrator-in-Chief and Absolute Financial Clarity' }] },
         { id: 'greg', roles: [{ org: name, title: 'Chief Culture and Team-Building Engineer' }, { org: 'No Alumni', title: 'Co-founder · Chief Executive Officer and Facilitation Master' }] },
       ],

@@ -137,7 +137,7 @@ export default {
       id: 'josh',
       email: 'josh@maplecreekadvisors.com',
       name: 'Josh Muller',
-      role: 'Coaching, leadership, and vision',
+      role: 'Visionary, Facilitator, Speaker, and Coach',
       // Structured data only (search and AI answers): expertise and credentials.
       knowsAbout: ['Business coaching', 'Entrepreneurial Operating System (EOS)', 'Leadership team facilitation', 'Strategic planning', 'BUILD peer groups for business owners'],
       affiliations: [{ name: 'No Alumni', url: 'https://www.noalumni.com/' }],
