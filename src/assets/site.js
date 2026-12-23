@@ -162,4 +162,57 @@
       if (today > el.getAttribute('data-until')) el.hidden = true;
     });
   } catch (e) { /* older browsers: the banner simply stays */ }
+
+  // Holiday and New Year 2027 (src/season.mjs holds the same boundaries; the page carries them as data attributes).
+  // Re-checked on load, every 30 seconds, and when a tab comes back into view, so cached pages and open tabs
+  // change on time without a rebuild. Tests replace the clock with Playwright's page.clock.
+  (function () {
+    var root = document.querySelector('[data-season-root]');
+    var promos = document.querySelectorAll('[data-promo], [data-promo-after]');
+    if (!root && !promos.length) return;
+    var newYear = root ? Date.parse(root.getAttribute('data-new-year')) : NaN;
+    var retire = root ? Date.parse(root.getAttribute('data-retire')) : NaN;
+    var key = function (state) { return 'mca-season-dismissed-' + state; };
+    var state = function (now) {
+      if (!isFinite(newYear) || !isFinite(retire)) return 'evergreen';
+      return now < newYear ? 'holiday' : now < retire ? 'newyear' : 'evergreen';
+    };
+    var apply = function () {
+      var now = Date.now();
+      var st = state(now);
+      document.querySelectorAll('[data-season-show]').forEach(function (el) {
+        el.hidden = (' ' + el.getAttribute('data-season-show') + ' ').indexOf(' ' + st + ' ') === -1;
+      });
+      document.querySelectorAll('[data-season-banner]').forEach(function (el) {
+        var dismissed = false;
+        try { dismissed = window.localStorage.getItem(key(st)) === '1'; } catch (e) { /* storage blocked: keep showing */ }
+        if (st === 'evergreen') el.remove();
+        else el.hidden = dismissed;
+      });
+      // Offers: shown only while the clock reads before their cutoff; removed outright after it, text and all.
+      document.querySelectorAll('[data-promo]').forEach(function (el) {
+        var until = Date.parse(el.getAttribute('data-promo-until'));
+        if (isFinite(until) && now < until) el.hidden = false; else el.remove();
+      });
+      document.querySelectorAll('[data-promo-after]').forEach(function (el) {
+        var until = Date.parse(el.getAttribute('data-promo-until'));
+        el.hidden = !(isFinite(until) && now >= until);
+      });
+      document.querySelectorAll('[data-promo-box]').forEach(function (box) {
+        box.hidden = !box.querySelector('[data-promo]:not([hidden]), [data-promo-after]:not([hidden])');
+      });
+    };
+    document.addEventListener('click', function (event) {
+      var btn = event.target.closest && event.target.closest('[data-season-dismiss]');
+      if (!btn) return;
+      var banner = btn.closest('[data-season-banner]');
+      try { window.localStorage.setItem(key(state(Date.now())), '1'); } catch (e) { /* storage blocked: hide for this view */ }
+      if (banner) banner.hidden = true;
+      var main = document.getElementById('main');
+      if (main && main.focus) main.focus();
+    });
+    apply();
+    setInterval(apply, 30000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) apply(); });
+  })();
 })();

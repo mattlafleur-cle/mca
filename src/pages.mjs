@@ -3,6 +3,7 @@ import { esc, ctaButton, contourSvg, lanesDiagram, mailtoHref } from './layout.m
 import { typeSlugs, industrySlugs } from './working-genius-guides-content.mjs';
 import { guideSlugs } from './guides-content.mjs';
 import { buildHolidayLogo } from './build-holiday-logo.mjs';
+import { NEW_YEAR, RETIRE, promotion, seasonNow, seasonState, promotionLive } from './season.mjs';
 
 const paras = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('');
 
@@ -104,7 +105,7 @@ export function home({ site, link, copy }) {
 
   const bannerKey = (c.events || []).find((k) => link.has(k) && isUpcoming(copy[k]) && copy[k].topBanner && copy[k].topBanner.homeText);
   const banner = bannerKey ? topBanner(copy[bannerKey].topBanner.homeText, copy[bannerKey].topBanner.homeCta, link.page(bannerKey), copy[bannerKey].topBanner.until, false) : '';
-  return `${banner}<section class="hero hero-photo">
+  return `${banner}${seasonBanner({ link, copy })}<section class="hero hero-photo">
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="eyebrow">${esc(c.eyebrow)}</p>
@@ -2425,6 +2426,125 @@ ${leadsSection({ site, link, id: 'gac-team', heading: c.teamHeading, ids: ['greg
     <h2 id="closing-heading">${esc(c.closingHeading)}</h2>
     <p>${esc(c.closingBody)}</p>
     <div class="actions">${ctaButton(link, { variant: 'light' })}${emailBtn('light')}</div>
+  </div>
+  ${contourSvg({ width: 1200, height: 360, lines: 9, seed: 11, className: 'contours contours-closing' })}
+</section>
+<section class="section" aria-label="Trademarks">
+  <div class="wrap"><p class="service-note">${esc(c.trademark)}</p></div>
+</section>`;
+}
+
+
+// Holiday and New Year 2027 (src/season.mjs). Each block names the states it belongs to in data-season-show;
+// the build hides the ones that don't match the build time, and assets/site.js re-checks in the browser.
+const SEASONS = ['holiday', 'newyear', 'evergreen'];
+const seasonAttrs = `data-season-root data-new-year="${NEW_YEAR}" data-retire="${RETIRE}"`;
+// Render one block per distinct value of a { holiday, newyear, evergreen } map (missing states share nothing).
+function seasonal(map, render, tag = 'div', cls = '') {
+  const now = seasonState(seasonNow());
+  const groups = [];
+  for (const st of SEASONS) {
+    if (!(st in map)) continue;
+    const html = render(map[st]);
+    const g = groups.find((x) => x.html === html);
+    if (g) g.states.push(st); else groups.push({ html, states: [st] });
+  }
+  return groups.map((g) => `<${tag}${cls ? ` class="${cls}"` : ''} data-season-show="${g.states.join(' ')}"${g.states.includes(now) ? '' : ' hidden'}>${g.html}</${tag}>`).join('');
+}
+
+// Slim, dismissible home invitation. Not rendered at all once the build runs on or after the retire date.
+function seasonBanner({ link, copy }) {
+  const c = copy.welcome;
+  if (!c || !link.has('welcome') || seasonState(seasonNow()) === 'evergreen') return '';
+  const text = (b) => `${esc(b.text)} <a href="${esc(link.page('welcome'))}">${esc(b.link)}</a>`;
+  return `<aside class="season-banner" aria-label="Seasonal message" data-season-banner ${seasonAttrs}>
+  <div class="wrap season-banner-inner">
+    <img class="season-mark" src="${esc(link.asset('logo.svg'))}" width="28" height="28" alt="Maple Creek Advisors">
+    <p>${seasonal({ holiday: c.banner.holiday, newyear: c.banner.newyear }, text, 'span')}</p>
+    <button type="button" class="season-dismiss" data-season-dismiss aria-label="${esc(c.banner.dismiss)}"><span aria-hidden="true">&times;</span></button>
+  </div>
+</aside>`;
+}
+
+// /welcome/: Josh's note, an illustrative hiring story, what owners can work on with us, the client offer (flagged),
+// and the next step. The same URL becomes an evergreen introduction on January 16, 2027.
+export function welcome({ site, link, copy }) {
+  const c = copy.welcome;
+  const inbox = site.contact.recipients[0];
+  const mail = `mailto:${inbox}?subject=${encodeURIComponent(c.emailSubject)}`;
+  const people = [...site.founders, ...(site.team || [])];
+  const person = (id) => people.find((p) => p.id === id);
+  const linkList = (links = []) => {
+    const ok = links.filter((l) => link.has(l.key));
+    return ok.length ? `<p class="welcome-links">${ok.map((l) => `<a class="text-link" href="${esc(link.page(l.key, l.anchor))}">${esc(l.text)}</a>`).join('')}</p>` : '';
+  };
+  const now = seasonNow();
+  const until = promotion.until;
+  const promoBuild = promotion.approved === true;
+  const clientBox = promoBuild
+    ? `<section class="section" aria-labelledby="welcome-clients">
+  <div class="wrap">
+    <aside class="welcome-clients" data-promo-box hidden>
+      <h2 id="welcome-clients" class="welcome-clients-title">${esc(c.clients.heading)}</h2>
+      ${promotionLive(now) ? `<div data-promo data-promo-until="${until}" hidden><p>${esc(c.clients.offer)}</p><p>${esc(c.clients.gift)}</p></div>` : ''}
+      <div data-promo-after data-promo-until="${until}" hidden><p>${esc(c.clients.after)}</p></div>
+    </aside>
+  </div>
+</section>`
+    : '';
+  const book = link.has('bookJosh') ? link.page('bookJosh') : site.bookingUrl;
+  const closingBtn = (label) => `<a class="button button-light" href="${esc(book)}">${esc(label)}</a>`;
+  return `<section class="welcome-hero" aria-labelledby="welcome-title" ${seasonAttrs}>
+  <div class="wrap welcome-hero-inner">
+    <img class="welcome-badge" src="${esc(link.asset('logo.svg'))}" width="96" height="96" alt="Maple Creek Advisors">
+    ${seasonal(c.eyebrow, (t) => esc(t), 'p', 'eyebrow welcome-eyebrow')}
+    <h1 id="welcome-title">${seasonal(c.headline, (t) => esc(t), 'span')}</h1>
+    <div class="welcome-letter">
+      ${seasonal(c.note, (ps) => ps.map((p) => `<p>${esc(p)}</p>`).join(''))}
+      <p class="welcome-sign"><strong>${esc(c.signature)}</strong><span>${esc(c.signatureRole)}</span></p>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="welcome-example">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">${esc(c.exampleEyebrow)}</p>
+      <h2 id="welcome-example" class="section-title">${esc(c.exampleHeading)}</h2>
+      <p>${esc(c.exampleIntro)}</p>
+    </div>
+    <ol class="welcome-story">${c.example.map((e, i) => {
+      const p = person(e.who);
+      return `<li>${p?.photo ? `<img class="welcome-face" src="${esc(link.asset(p.photo.src))}" width="72" height="72" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}<div><p class="welcome-step">${String(i + 1).padStart(2, '0')}</p><h3>${esc(e.step)}</h3><p>${esc(e.body)}</p></div></li>`;
+    }).join('')}</ol>
+    <div class="welcome-decision"><p class="welcome-decision-label">${esc(c.decisionLabel)}</p><p>${esc(c.decision)}</p></div>
+    <p class="situations-note">${esc(c.exampleNote)}</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="welcome-work">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">${esc(c.workEyebrow)}</p>
+      <h2 id="welcome-work" class="section-title">${esc(c.workHeading)}</h2>
+    </div>
+    ${c.groups.map((g) => `<div class="welcome-group">
+      <h3 class="welcome-group-title">${esc(g.heading)}</h3>
+      <ul class="welcome-items">${g.items.map((it) => `<li>
+        <h4>${esc(it.q)}</h4>
+        <p class="welcome-lead">${esc(it.lead)}</p>
+        <p>${esc(it.body)}</p>
+        ${it.dashboard ? `<div class="welcome-dash"><table><caption>${esc(it.dashboard.caption)}</caption><thead><tr>${it.dashboard.cols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody><tr>${it.dashboard.row.map((d) => `<td>${esc(d)}</td>`).join('')}</tr></tbody></table></div>` : ''}
+        ${it.ai ? `<p>${esc(it.ai)}</p>` : ''}
+        ${linkList(it.links)}
+      </li>`).join('')}</ul>
+    </div>`).join('')}
+  </div>
+</section>
+${clientBox}
+<section class="closing" aria-labelledby="closing-heading" ${seasonAttrs}>
+  <div class="wrap closing-inner">
+    <h2 id="closing-heading">${seasonal(c.closingHeading, (t) => esc(t), 'span')}</h2>
+    <p>${esc(c.closingBody)}</p>
+    <div class="actions">${seasonal(c.closingHeading, (t) => closingBtn(t.replace(/\.$/, '')), 'span', 'welcome-cta')}<a class="button button-light" href="${esc(mail)}">${esc(c.emailLabel)}</a></div>
   </div>
   ${contourSvg({ width: 1200, height: 360, lines: 9, seed: 11, className: 'contours contours-closing' })}
 </section>

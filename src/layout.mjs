@@ -114,6 +114,9 @@ export function routes(site) {
     { key: 'brands', label: 'Family of brands', path: '/brands/', file: 'brands.html', out: 'brands/index.html', hidden: true, noindex: true },
     // Event page for Josh's J-TEC session (2026-11-11). Unlisted and noindex; /JTEC/ redirects here (see scripts/build.mjs).
     { key: 'jtec', label: 'J-TEC', path: '/jtec/', file: 'jtec.html', out: 'jtec/index.html', hidden: true, noindex: true },
+    // Holiday and New Year 2027 note from Josh (src/welcome-content.mjs, timing in src/season.mjs). Linked from the home
+    // invitation through January 15, 2027, then an evergreen introduction at the same URL.
+    { key: 'welcome', label: 'Welcome', path: '/welcome/', file: 'welcome.html', out: 'welcome/index.html', standalone: true },
     // Proposal for the Greater Akron Chamber leadership retreat (January 2027). Unlisted and noindex; share the link directly.
     { key: 'gacLeaders', label: 'Working Genius for Greater Akron Chamber leaders', path: '/gac-leaders-working-genius/', file: 'gac-leaders-working-genius.html', out: 'gac-leaders-working-genius/index.html', hidden: true, noindex: true },
     // Working Genius guides: one page per type and per industry, under /working-genius/. Indexed and in the
