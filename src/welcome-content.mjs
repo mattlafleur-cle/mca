@@ -183,6 +183,7 @@ export default function welcomeContent(site) {
       },
       {
         heading: 'Community and resources',
+        center: true,
         items: [
           {
             q: 'Where can I learn alongside other owners?',

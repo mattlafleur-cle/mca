@@ -1908,3 +1908,6 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
   .welcome-build .dash-table tr { padding: 0.65rem 0.7rem; border-bottom: 1px solid #eef1f4; }
   .welcome-build .dash-table td { padding: 0; border: 0; }
 }
+.welcome-group-center .welcome-items li { text-align: center; justify-items: center; }
+.welcome-group-center .welcome-links { justify-content: center; }
+.welcome-group-center .welcome-build-logo { margin-inline: auto; }

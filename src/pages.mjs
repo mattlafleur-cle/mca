@@ -2514,7 +2514,7 @@ ${welcomeBuild(c.build)}
       <p class="eyebrow">${esc(c.workEyebrow)}</p>
       <h2 id="welcome-work" class="section-title">${esc(c.workHeading)}</h2>
     </div>
-    ${c.groups.map((g) => `<div class="welcome-group">
+    ${c.groups.map((g) => `<div class="welcome-group${g.center ? ' welcome-group-center' : ''}">
       <h3 class="welcome-group-title">${esc(g.heading)}</h3>
       <ul class="welcome-items">${g.items.map((it) => `<li>
         <h4>${esc(it.q)}</h4>
