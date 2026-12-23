@@ -47,7 +47,7 @@ export default function welcomeContent(site) {
       ],
     },
     signature: 'Josh Muller',
-    signatureRole: 'Coaching, leadership, and vision',
+    signatureRole: 'Visionary, Facilitator, Speaker, and Coach',
 
     exampleEyebrow: 'An illustrative example',
     exampleHeading: 'Is it time to hire?',
