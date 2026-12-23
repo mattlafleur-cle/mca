@@ -1832,3 +1832,23 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
   .dash-table td:nth-child(2), .dash-table td:nth-child(4) { color: var(--ink-muted); font-size: 0.82rem; }
 }
 .welcome-story .welcome-chart-key li { display: inline-flex; padding: 0; background: none; border: 0; gap: 0.4rem; }
+.wc-keep { fill: var(--chart-a); }
+.wc-hand { fill: var(--chart-b); }
+.welcome-story .welcome-plate-list { list-style: none; display: grid; gap: 0.2rem; margin-top: 0.5rem; font-size: 0.85rem; color: var(--ink); }
+.welcome-story .welcome-plate-list li, .welcome-story .welcome-owners li { display: flex; align-items: center; gap: 0.45rem; padding: 0; background: none; border: 0; }
+.dot-keep, .dot-hand { flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.dot-keep { background: var(--chart-a); }
+.dot-hand { background: var(--chart-b); }
+.welcome-owners table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 0.25rem; }
+.welcome-owners th, .welcome-owners td { padding: 0.35rem 0.25rem; text-align: center; border-bottom: 1px solid var(--rule); }
+.welcome-owners thead th { font-weight: 700; color: var(--ink-muted); font-size: 0.75rem; line-height: 1.2; vertical-align: bottom; }
+.welcome-owners tbody th { text-align: left; font-weight: 600; color: var(--ink); }
+.welcome-owners .is-new { background: var(--winter); }
+.welcome-owners thead th.is-new { color: var(--winter-ink); }
+.fit { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--chart-a); vertical-align: middle; flex: none; }
+.fit-2 { background: var(--chart-a); }
+.fit-1 { background: linear-gradient(90deg, var(--chart-a) 50%, transparent 50%); }
+.fit-0 { background: transparent; border-color: var(--ink-muted); }
+.welcome-chart-key span.fit { width: 14px; height: 14px; border-radius: 50%; }
+.welcome-plate-group { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.55rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink) !important; }
+.welcome-story .welcome-plate-list { margin-top: 0.2rem; padding-left: 1.4rem; gap: 0.1rem; }

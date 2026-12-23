@@ -2499,7 +2499,7 @@ export function welcome({ site, link, copy }) {
     </div>
     <ol class="welcome-story">${c.example.map((e, i) => {
       const p = person(e.who);
-      return `<li>${p?.photo ? `<img class="welcome-face" src="${esc(link.asset(p.photo.src))}" width="72" height="72" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}<div><p class="welcome-step">${String(i + 1).padStart(2, '0')}</p><h3>${esc(e.step)}</h3><p>${esc(e.body)}</p>${e.who === 'matt' ? breakEvenChart(c.chart) : ''}</div></li>`;
+      return `<li>${p?.photo ? `<img class="welcome-face" src="${esc(link.asset(p.photo.src))}" width="72" height="72" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}<div><p class="welcome-step">${String(i + 1).padStart(2, '0')}</p><h3>${esc(e.step)}</h3><p>${esc(e.body)}</p>${e.who === 'josh' ? plateChart(c.plate) : e.who === 'greg' ? ownersGrid(c.owners) : e.who === 'matt' ? breakEvenChart(c.chart) : ''}</div></li>`;
     }).join('')}</ol>
     <div class="welcome-paths"><p class="welcome-paths-label">${esc(c.pathsLabel)}</p><ol>${c.paths.map((t, i) => `<li${i === 0 ? ' class="is-chosen"' : ''}><span class="welcome-path-num" aria-hidden="true">${String.fromCharCode(65 + i)}</span>${esc(t)}</li>`).join('')}</ol></div>
     <div class="welcome-decision"><p class="welcome-decision-label">${esc(c.decisionLabel)}</p><p>${esc(c.decision)}</p></div>
@@ -2613,4 +2613,40 @@ function welcomeBuild(b) {
     </figure>
   </div>
 </section>`;
+}
+
+
+// Josh's step: one 100% bar of an owner's week, split into work only the owner should keep (blue) and work that
+// could be handed off (orange), with each part named in a list beside its swatch. Fictional shares.
+function plateChart(pl) {
+  const W = 300, H = 34;
+  let x = 0;
+  const segs = pl.parts.map((p) => {
+    const w = (W * p.share) / 100;
+    const r = `<rect x="${(x + 1).toFixed(1)}" y="0" width="${Math.max(w - 2, 1).toFixed(1)}" height="${H}" rx="4" class="${p.keep ? 'wc-keep' : 'wc-hand'}"><title>${esc(`${p.name}: ${p.keep ? pl.keep : pl.hand}`)}</title></rect>`;
+    x += w;
+    return r;
+  }).join('');
+  const label = `${pl.title}. ${pl.parts.map((p) => `${p.name}, ${p.keep ? pl.keep.toLowerCase() : pl.hand.toLowerCase()}`).join('; ')}. ${pl.note}`;
+  return `<figure class="welcome-chart">
+  <figcaption>${esc(pl.title)}</figcaption>
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${segs}</svg>
+  ${[[true, pl.keep, 'dot-keep'], [false, pl.hand, 'dot-hand']].map(([k, t, cls]) => `<p class="welcome-plate-group"><span class="${cls}" aria-hidden="true"></span>${esc(t)}</p><ul class="welcome-plate-list">${pl.parts.filter((p) => Boolean(p.keep) === k).map((p) => `<li>${esc(p.name)}</li>`).join('')}</ul>`).join('')}
+  <p class="welcome-chart-note">${esc(pl.note)}</p>
+</figure>`;
+}
+
+// Greg's step: a small grid of tasks by person. Filled dot, half dot, and open ring, each also named in the key
+// and in the cell's accessible label, so the pattern never depends on color alone. Fictional.
+function ownersGrid(o) {
+  const mark = (v) => `<span class="fit fit-${v}" aria-hidden="true"></span><span class="visually-hidden">${esc(o.key[v])}</span>`;
+  return `<figure class="welcome-chart welcome-owners">
+  <figcaption>${esc(o.title)}</figcaption>
+  <table>
+    <thead><tr><td></td>${o.people.map((p, i) => `<th scope="col"${i === o.people.length - 1 ? ' class="is-new"' : ''}>${esc(p)}</th>`).join('')}</tr></thead>
+    <tbody>${o.tasks.map((t) => `<tr><th scope="row">${esc(t.name)}</th>${t.fit.map((v, i) => `<td${i === t.fit.length - 1 ? ' class="is-new"' : ''}>${mark(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>
+  <ul class="welcome-chart-key">${[2, 1, 0].map((v) => `<li><span class="fit fit-${v}" aria-hidden="true"></span>${esc(o.key[v])}</li>`).join('')}</ul>
+  <p class="welcome-chart-note">${esc(o.note)}</p>
+</figure>`;
 }

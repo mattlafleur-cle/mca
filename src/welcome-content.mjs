@@ -57,6 +57,30 @@ export default function welcomeContent(site) {
       { who: 'greg', step: 'Who should own the work?', body: 'Greg Snyder, a Certified Working Genius Facilitator, helps the team see what kind of work is on that list, who already gets energy from it, and what a new role would need to cover.' },
       { who: 'matt', step: 'Can the business carry the cost?', body: 'Matt LaFleur, an experienced CFO and leader, tests the cost of the role against a forward forecast, so the owner can see when the role pays for itself, and whether a better process or a practical use of AI could free up that time instead.' },
     ],
+    // Illustrative visuals for Josh's and Greg's steps (fictional, no real client).
+    plate: {
+      title: 'Where the owner’s week goes',
+      keep: 'Only the owner',
+      hand: 'Could be handed off',
+      parts: [
+        { name: 'Vision and key relationships', share: 30, keep: true },
+        { name: 'Sales follow-up', share: 25 },
+        { name: 'Scheduling and admin', share: 25 },
+        { name: 'Invoicing', share: 20 },
+      ],
+      note: 'Illustrative split, not real data.',
+    },
+    owners: {
+      title: 'Who gets energy from the work?',
+      people: ['Owner', 'Office manager', 'New role'],
+      tasks: [
+        { name: 'Sales follow-up', fit: [1, 0, 2] },
+        { name: 'Scheduling', fit: [0, 2, 1] },
+        { name: 'Invoicing', fit: [0, 1, 2] },
+      ],
+      key: { 2: 'Gets energy from it', 1: 'Can do it', 0: 'Drains them' },
+      note: 'Illustrative, not a Working Genius report.',
+    },
     pathsLabel: 'The paths on the table',
     paths: ['Hire for the role', 'Fix a process first', 'Free up the time with AI'],
     chart: {
