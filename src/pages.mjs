@@ -2584,33 +2584,51 @@ function welcomeProof(pr) {
 </section>`;
 }
 
-// What we'll build together: copy beside a fictional one-page dashboard.
+// What we'll build together: copy beside a fictional one-page dashboard, styled like a product preview.
+// Big figures with trend arrows, shaded sparklines, a priorities ring, weekly bars, and a priorities table.
+// Each status carries an icon and a word, never color alone. Every figure is fictional and labeled so.
 function welcomeBuild(b) {
   if (!b) return '';
   const m = b.mock;
+  let gid = 0;
   const spark = (vals) => {
-    const max = Math.max(...vals, 1), min = Math.min(...vals, 0), w = 120, h = 36;
-    const p = vals.map((v, i) => `${((w - 8) * i / (vals.length - 1) + 4).toFixed(1)},${(h - 4 - ((h - 8) * (v - min)) / (max - min || 1)).toFixed(1)}`);
-    const last = p[p.length - 1].split(',');
-    return `<svg class="dash-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${p.join(' ')}"/><circle cx="${last[0]}" cy="${last[1]}" r="4"/></svg>`;
+    const id = `dsg${gid++}`;
+    const max = Math.max(...vals), min = Math.min(...vals), w = 160, h = 48;
+    const pts = vals.map((v, i) => [((w - 8) * i) / (vals.length - 1) + 4, h - 6 - ((h - 14) * (v - min)) / (max - min || 1)]);
+    const line = pts.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ');
+    const area = `4,${h} ${line} ${w - 4},${h}`;
+    const [lx, ly] = pts[pts.length - 1];
+    return `<svg class="dash-spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f74b3" stop-opacity="0.28"/><stop offset="1" stop-color="#1f74b3" stop-opacity="0"/></linearGradient></defs><polygon points="${area}" fill="url(#${id})"/><polyline points="${line}"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4.5"/></svg>`;
   };
+  const arrow = (d) => (d === 'up' ? '&#9650;' : d === 'down' ? '&#9660;' : '&#9679;');
+  const R = 34, C = 2 * Math.PI * R, frac = m.ring.done / m.ring.total;
+  const ring = `<svg class="dash-ring" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="${R}" class="ring-track"/><circle cx="44" cy="44" r="${R}" class="ring-fill" stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 44 44)"/><text x="44" y="50" text-anchor="middle" class="ring-text">${m.ring.done}/${m.ring.total}</text></svg>`;
+  const bars = `<svg class="dash-weeks" viewBox="0 0 ${m.weeks.values.length * 18} 44" aria-hidden="true">${m.weeks.values.map((v, i) => `<rect x="${i * 18 + 2}" y="${v ? 4 : 32}" width="14" height="${v ? 40 : 12}" rx="3" class="${v ? (i === m.weeks.values.length - 1 ? 'wk-now' : 'wk-on') : 'wk-off'}"/>`).join('')}</svg>`;
   const icon = (k) => (k === 'ok' ? '&#10003;' : '!');
-  return `<section class="section section-alt welcome-build" aria-labelledby="welcome-build">
+  return `<section class="section welcome-build" aria-labelledby="welcome-build">
   <div class="wrap welcome-build-grid">
     <div class="welcome-build-copy">
       <p class="eyebrow">${esc(b.eyebrow)}</p>
       <h2 id="welcome-build" class="section-title">${esc(b.heading)}</h2>
       ${b.body.map((t) => `<p>${esc(t)}</p>`).join('')}
     </div>
-    <figure class="dash" aria-label="${esc(m.label)}">
-      <div class="dash-bar"><span class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(m.company)} · one-page dashboard</span></div>
-      <ul class="dash-tiles">${m.tiles.map((t) => `<li><p class="dash-tile-name">${esc(t.name)}</p>${spark(t.trend)}<p class="dash-tile-note">${esc(t.note)}</p></li>`).join('')}</ul>
-      <div class="dash-table"><table>
-        <thead><tr>${m.cols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>${m.rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="dash-status dash-${r[2]}"><span aria-hidden="true">${icon(r[2])}</span> ${esc(m.status[r[2]])}</span></td><td>${esc(r[3])}</td></tr>`).join('')}</tbody>
-      </table></div>
-      <figcaption>${esc(m.label)}</figcaption>
-    </figure>
+    <div class="dash-stage">
+      <figure class="dash">
+        <div class="dash-bar"><span class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-title">${esc(m.company)}</span><span class="dash-view">${esc(m.view)}</span></div>
+        <div class="dash-body">
+          <ul class="dash-tiles">${m.tiles.map((t) => `<li><p class="dash-tile-name">${esc(t.name)}</p><p class="dash-num">${esc(t.value)} <span>${esc(t.unit)}</span></p><p class="dash-delta dash-delta-${t.good ? 'good' : 'bad'}"><span aria-hidden="true">${arrow(t.dir)}</span> ${esc(t.delta)}</p>${spark(t.trend)}</li>`).join('')}</ul>
+          <div class="dash-pair">
+            <div class="dash-panel"><div>${ring}</div><div><p class="dash-tile-name">${esc(m.ring.title)}</p><p class="dash-panel-big">${m.ring.done} of ${m.ring.total} <span>${esc(m.ring.label)}</span></p></div></div>
+            <div class="dash-panel dash-panel-weeks"><div><p class="dash-tile-name">${esc(m.weeks.title)}</p><p class="dash-panel-big"><span>${esc(m.weeks.label)}</span></p></div>${bars}</div>
+          </div>
+          <div class="dash-table"><table>
+            <thead><tr>${m.cols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+            <tbody>${m.rows.map((r) => `<tr><td>${esc(r[0])}</td><td><span class="dash-who"><span class="dash-avatar" aria-hidden="true">${esc(r[2])}</span>${esc(r[1])}</span></td><td><span class="dash-status dash-${r[3]}"><span aria-hidden="true">${icon(r[3])}</span> ${esc(m.status[r[3]])}</span></td><td>${esc(r[4])}</td></tr>`).join('')}</tbody>
+          </table></div>
+        </div>
+      </figure>
+      <p class="dash-caption">${esc(m.label)}</p>
+    </div>
   </div>
 </section>`;
 }
