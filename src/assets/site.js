@@ -168,10 +168,9 @@
   // change on time without a rebuild. Tests replace the clock with Playwright's page.clock.
   (function () {
     var root = document.querySelector('[data-season-root]');
-    var promos = document.querySelectorAll('[data-promo], [data-promo-after]');
-    if (!root && !promos.length) return;
-    var newYear = root ? Date.parse(root.getAttribute('data-new-year')) : NaN;
-    var retire = root ? Date.parse(root.getAttribute('data-retire')) : NaN;
+    if (!root) return;
+    var newYear = Date.parse(root.getAttribute('data-new-year'));
+    var retire = Date.parse(root.getAttribute('data-retire'));
     var key = function (state) { return 'mca-season-dismissed-' + state; };
     var state = function (now) {
       if (!isFinite(newYear) || !isFinite(retire)) return 'evergreen';
@@ -188,18 +187,6 @@
         try { dismissed = window.localStorage.getItem(key(st)) === '1'; } catch (e) { /* storage blocked: keep showing */ }
         if (st === 'evergreen') el.remove();
         else el.hidden = dismissed;
-      });
-      // Offers: shown only while the clock reads before their cutoff; removed outright after it, text and all.
-      document.querySelectorAll('[data-promo]').forEach(function (el) {
-        var until = Date.parse(el.getAttribute('data-promo-until'));
-        if (isFinite(until) && now < until) el.hidden = false; else el.remove();
-      });
-      document.querySelectorAll('[data-promo-after]').forEach(function (el) {
-        var until = Date.parse(el.getAttribute('data-promo-until'));
-        el.hidden = !(isFinite(until) && now >= until);
-      });
-      document.querySelectorAll('[data-promo-box]').forEach(function (box) {
-        box.hidden = !box.querySelector('[data-promo]:not([hidden]), [data-promo-after]:not([hidden])');
       });
     };
     document.addEventListener('click', function (event) {

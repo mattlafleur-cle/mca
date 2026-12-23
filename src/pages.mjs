@@ -3,7 +3,7 @@ import { esc, ctaButton, contourSvg, lanesDiagram, mailtoHref } from './layout.m
 import { typeSlugs, industrySlugs } from './working-genius-guides-content.mjs';
 import { guideSlugs } from './guides-content.mjs';
 import { buildHolidayLogo } from './build-holiday-logo.mjs';
-import { NEW_YEAR, RETIRE, promotion, seasonNow, seasonState, promotionLive } from './season.mjs';
+import { NEW_YEAR, RETIRE, seasonNow, seasonState } from './season.mjs';
 
 const paras = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('');
 
@@ -2466,8 +2466,7 @@ function seasonBanner({ link, copy }) {
 </aside>`;
 }
 
-// /welcome/: Josh's note, an illustrative hiring story, what owners can work on with us, the client offer (flagged),
-// and the next step. The same URL becomes an evergreen introduction on January 16, 2027.
+// /welcome/: Josh's note, an illustrative hiring story, what owners can work on with us, and the next step. The same URL becomes an evergreen introduction on January 16, 2027.
 export function welcome({ site, link, copy }) {
   const c = copy.welcome;
   const inbox = site.contact.recipients[0];
@@ -2478,20 +2477,6 @@ export function welcome({ site, link, copy }) {
     const ok = links.filter((l) => link.has(l.key));
     return ok.length ? `<p class="welcome-links">${ok.map((l) => `<a class="text-link" href="${esc(link.page(l.key, l.anchor))}">${esc(l.text)}</a>`).join('')}</p>` : '';
   };
-  const now = seasonNow();
-  const until = promotion.until;
-  const promoBuild = promotion.approved === true;
-  const clientBox = promoBuild
-    ? `<section class="section" aria-labelledby="welcome-clients">
-  <div class="wrap">
-    <aside class="welcome-clients" data-promo-box hidden>
-      <h2 id="welcome-clients" class="welcome-clients-title">${esc(c.clients.heading)}</h2>
-      ${promotionLive(now) ? `<div data-promo data-promo-until="${until}" hidden><p>${esc(c.clients.offer)}</p><p>${esc(c.clients.gift)}</p></div>` : ''}
-      <div data-promo-after data-promo-until="${until}" hidden><p>${esc(c.clients.after)}</p></div>
-    </aside>
-  </div>
-</section>`
-    : '';
   const book = link.has('bookJosh') ? link.page('bookJosh') : site.bookingUrl;
   const closingBtn = (label) => `<a class="button button-light" href="${esc(book)}">${esc(label)}</a>`;
   return `<section class="welcome-hero" aria-labelledby="welcome-title" ${seasonAttrs}>
@@ -2539,7 +2524,6 @@ export function welcome({ site, link, copy }) {
     </div>`).join('')}
   </div>
 </section>
-${clientBox}
 <section class="closing" aria-labelledby="closing-heading" ${seasonAttrs}>
   <div class="wrap closing-inner">
     <h2 id="closing-heading">${seasonal(c.closingHeading, (t) => esc(t), 'span')}</h2>

@@ -1750,12 +1750,7 @@ h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
 .welcome-dash th { background: var(--paper-deep); color: var(--ink); }
 .welcome-dash td { color: var(--ink); }
 
-.welcome-clients { max-width: 46rem; margin-inline: auto; padding: clamp(1.1rem, 1rem + 1vw, 1.75rem); background: var(--winter); border: 1px dashed var(--winter-ink); border-radius: 6px; }
-.welcome-clients[hidden] { display: none; }
-.welcome-clients-title { font-size: calc(1.3rem * var(--ds)); margin-bottom: 0.5rem; }
-.welcome-clients p { color: var(--ink); }
-.welcome-clients p + p { margin-top: 0.6rem; }
 .welcome-cta { display: contents; }
 .welcome-cta[hidden] { display: none; }
 @media (max-width: 52rem) { .welcome-story { grid-template-columns: 1fr; } }
-[data-season-show][hidden], [data-promo][hidden], [data-promo-after][hidden], [data-season-banner][hidden] { display: none !important; }
+[data-season-show][hidden], [data-season-banner][hidden] { display: none !important; }

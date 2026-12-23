@@ -1,10 +1,9 @@
 // Copy for the seasonal page at /welcome/ and the home invitation that links to it (drafted 2026-12-23 from Matt's
 // brief "Build the Maple Creek Advisors holiday and New Year 2027 message"). Timing lives in src/season.mjs.
 // Pending review by Josh and Matt before publishing:
-//   - Josh's note is his text from the brief, unchanged for the holiday state. The January and evergreen versions
-//     are light tense edits that Josh has not yet approved.
+//   - Josh's note: holiday text as Josh wrote it, without the date (Matt, 2026-12-23); January and evergreen tense edits approved.
 //   - The hiring story and the dashboard row are illustrative, with no real client behind them.
-//   - The client offer (prepay savings and the workshop place) is behind promotion.approved in src/season.mjs.
+//   - The client prepay offer and workshop place are not on the site: Josh covers them in his letter and invoicing (Matt, 2026-12-23).
 // House rules: no prices, no promised outcomes, no invented dates or availability, never the word for client quotes.
 
 export default function welcomeContent(site) {
@@ -32,7 +31,7 @@ export default function welcomeContent(site) {
       holiday: [
         'Thank you for trusting me with the questions that are hard to answer on your own. I especially appreciate the conversations that start with, “I’ve been thinking about this for a while.”',
         'I hope you get some time over the holidays to put work down and enjoy the people you’re building all this for.',
-        'In January, Maple Creek Coaching becomes Maple Creek Advisors. You and I will keep working together. When a decision calls for a closer look at your team, your systems or your numbers, I’ll have more people at the table to help.',
+        'Maple Creek Coaching is now Maple Creek Advisors. You and I will keep working together. When a decision calls for a closer look at your team, your systems or your numbers, I’ll have more people at the table to help.',
       ],
       newyear: [
         'Thank you for trusting me with the questions that are hard to answer on your own. I especially appreciate the conversations that start with, “I’ve been thinking about this for a while.”',
@@ -131,14 +130,6 @@ export default function welcomeContent(site) {
       },
     ],
 
-    // Current clients only. Rendered only while promotion.approved is true, and kept visually apart from the main
-    // invitation. `offer` shows through December 31, 2026; `after` replaces it from January 1, 2027.
-    clients: {
-      heading: 'Already working with Josh?',
-      offer: 'Ask about saving 10% when you prepay for three, six or twelve months by December 31, 2026. Reply to Josh’s letter for your individual quote and payment instructions.',
-      gift: 'Separately, the owner or operator of each current client company is welcome to one complimentary place at a Working Genius workshop, whether or not you prepay.',
-      after: 'Ask Josh about Working Genius workshop details for your company.',
-    },
 
     closingHeading: { holiday: 'Talk through a 2027 priority.', newyear: 'Talk through a 2027 priority.', evergreen: 'Talk through a priority.' },
     closingBody: 'Pick a time with Josh, or email us. Bring the decision you keep putting off.',
