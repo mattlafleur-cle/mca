@@ -6,7 +6,7 @@ US Letter landscape (11 x 8.5 in), printed on both sides and letter-folded into 
 
 | Side | Left | Middle | Right |
 | --- | --- | --- | --- |
-| Outside | Fold-in flap: who we are (3.625 in) | Back: contact and QR (3.6875 in) | Front cover (3.6875 in) |
+| Outside | Fold-in flap: who we are (3.625 in) | Back: contact, QR and BUILD (3.6875 in) | Front cover (3.6875 in) |
 | Inside | Your advisors (3.6875 in) | Ongoing advisory membership (3.6875 in) | Fold-in: add-ons and resources (3.625 in) |
 
 ## Files

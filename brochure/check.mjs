@@ -36,8 +36,8 @@ for p in r.pages:
 print(json.dumps({'lang': str(root.get('/Lang', '')), 'links': links}))
 `, file]).toString());
   ok(`${variant}: language metadata en-US`, pdfMeta.lang.toLowerCase().startsWith('en'), pdfMeta.lang);
-  const want = [contact.siteUrl, `mailto:${contact.email}`, contact.bookingUrl];
-  ok(`${variant}: links present (site, email, booking)`, want.every((u) => pdfMeta.links.includes(u)), `${pdfMeta.links.length} links`);
+  const want = [contact.siteUrl, `mailto:${contact.email}`, contact.bookingUrl, 'https://buildowners.com/'];
+  ok(`${variant}: links present (site, email, booking, BUILD)`, want.every((u) => pdfMeta.links.includes(u)), `${pdfMeta.links.length} links`);
   ok(`${variant}: no unexpected link targets`, pdfMeta.links.every((u) => want.includes(u)), [...new Set(pdfMeta.links)].join(' '));
   const fonts = execFileSync('pdffonts', [file]).toString().trim().split('\n').slice(2);
   ok(`${variant}: all fonts embedded`, fonts.length > 0 && fonts.every((l) => /\byes\b/.test(l.slice(50))), `${fonts.length} font entries`);

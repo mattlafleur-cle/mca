@@ -52,17 +52,17 @@ a { color: inherit; text-decoration: none; }
 .back .pin { justify-content: space-between; }
 .back h2 { font-size: 17pt; font-weight: 800; letter-spacing: -0.02em; }
 .back .sub { margin-top: 0.08in; font-size: 10pt; color: var(--ink-muted); }
-.qr { display: block; margin: 0.18in auto 0; width: 1.7in; background: #fff; padding: 0.1in; border-radius: 6px; border: 1px solid var(--rule); text-align: center; }
+.qr { display: block; margin: 0.14in auto 0; width: 1.45in; background: #fff; padding: 0.1in; border-radius: 6px; border: 1px solid var(--rule); text-align: center; }
 .qr svg { display: block; width: 100%; height: auto; }
 .qr p { margin-top: 0.04in; font-size: 8.5pt; font-weight: 600; line-height: 1.25; }
-.reach { margin-top: 0.18in; text-align: center; }
+.reach { margin-top: 0.12in; text-align: center; }
 .reach .site { font-size: 13pt; font-weight: 800; color: var(--red); }
 .reach .mail { margin-top: 0.02in; font-size: 10pt; font-weight: 600; }
 .offices { margin-top: 0.1in; font-size: 8.5pt; color: var(--ink-muted); text-align: center; }
 .proposal { padding-top: 0.12in; border-top: 1px solid var(--rule); }
 .proposal h3 { font-size: 10pt; margin-bottom: 0.04in; }
 .proposal p { font-size: 9pt; }
-.back-brand { display: flex; align-items: center; gap: 0.1in; margin-top: 0.16in; }
+.back-brand { display: flex; align-items: center; gap: 0.1in; }
 .back-brand .logo { width: 0.5in; height: 0.54in; overflow: hidden; }
 .back-brand .logo svg { width: 100%; height: 100%; }
 .back-brand span { font-size: 10pt; font-weight: 700; }
@@ -100,7 +100,8 @@ a { color: inherit; text-decoration: none; }
 .offers li::before { counter-increment: o; content: counter(o); position: absolute; left: 0; top: 0.11in; width: 0.28in; height: 0.28in; border-radius: 50%; background: var(--ink); color: var(--maple); display: grid; place-items: center; font-weight: 800; font-size: 9pt; }
 .offers b { display: block; font-size: 10.5pt; margin-bottom: 0.02in; }
 .offers p { font-size: 9.2pt; line-height: 1.38; }
-.membership .small { margin-top: auto; }
+.membership .proposal { margin-top: auto; padding: 0.12in 0.14in; border: 0; border-left: 4px solid var(--maple); background: var(--paper); border-radius: 3px; }
+.membership .small { margin-top: 0.08in; }
 
 /* Inside: add-ons and resources */
 .addon { margin-top: 0.12in; padding: 0.1in 0.12in; border: 1px solid var(--rule); border-top: 3px solid var(--maple); border-radius: 3px; }
@@ -114,3 +115,16 @@ a { color: inherit; text-decoration: none; }
 .beyond li { font-size: 8.6pt; line-height: 1.36; }
 .beyond li + li { margin-top: 0.06in; }
 .beyond li b { color: var(--winter-ink); }
+
+/* Outside back: BUILD promo */
+.build { display: block; padding: 0.14in 0.16in 0.18in; background: var(--ink); color: var(--on-dark); border-radius: 6px; position: relative; overflow: hidden; }
+.build::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--maple) 0 33.33%, var(--orange) 33.33% 66.66%, var(--red) 66.66%); }
+.build-head { display: flex; align-items: center; gap: 0.12in; padding-bottom: 0.08in; margin-bottom: 0.08in; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+.build-word { display: flex; gap: 0.02in; font-size: 24pt; font-weight: 800; line-height: 1; letter-spacing: 0.02em; }
+.build-word b:nth-child(1), .build-word b:nth-child(3), .build-word b:nth-child(5) { color: var(--maple); }
+.build-word b:nth-child(2), .build-word b:nth-child(4) { color: var(--orange); }
+.build-full { font-size: 8pt; font-weight: 600; line-height: 1.25; color: var(--on-dark-muted); }
+.build-copy p { font-size: 8.8pt; line-height: 1.38; color: var(--on-dark-muted); }
+.build-copy .build-tag { font-size: 11pt; font-weight: 800; line-height: 1.15; color: var(--on-dark); margin-bottom: 0.04in; }
+.build-copy .build-note { margin-top: 0.05in; font-size: 8.4pt; }
+.build-copy strong { color: var(--maple); white-space: nowrap; }

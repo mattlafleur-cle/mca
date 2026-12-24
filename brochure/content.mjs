@@ -35,6 +35,15 @@ export const outside = {
     ],
   },
   back: {
+    // BUILD blurb drawn from buildowners.com (2026-12-24). Keep it evergreen: no room dates, venues or prices.
+    build: {
+      url: 'https://buildowners.com/',
+      urlLabel: 'buildowners.com',
+      letters: [['B', 'Business'], ['U', 'United'], ['I', 'In'], ['L', 'Leadership'], ['D', 'Development']],
+      tagline: 'Nobody builds it alone.',
+      body: 'Breakfasts, lunches, workshops and happy hours across Northeast Ohio where owners help owners. No pitches: one real question, advice from people who have been there, and introductions within a day.',
+      note: 'Founded by Josh. Free to start, and separate from our advisory work.',
+    },
     close: 'What decision would you like to make in the next 90 days?',
     closeSub: 'Bring it to a 20-minute conversation. No preparation needed.',
     proposalHeading: 'How an engagement is set up',
@@ -81,7 +90,6 @@ export const inside = {
     ],
     beyondHeading: 'Beyond the engagement',
     beyond: [
-      ['BUILD', 'A separate peer community for business owners, with no pitch. Joining is voluntary.'],
       ['In development', 'An events calendar, a training video library and a curated business book library. We’ll share each one when it’s ready.'],
       ['Specialist introductions', 'For marketing, sales training or fractional HR, we can introduce you to outside specialists by request. They are independent and not included in our fees.'],
     ],

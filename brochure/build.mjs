@@ -86,12 +86,15 @@ ${readFileSync(join(here, 'styles.css'), 'utf8')}
       <div>
         <h2>${esc(B.close)}</h2>
         <p class="sub">${esc(B.closeSub)}</p>
-        <a class="qr" href="${contact.bookingUrl}">${qr}<p>${esc(contact.bookingLabel)}</p></a>
+        <a class="qr" href="${contact.bookingUrl}">${qr}<p>${esc(contact.bookingLabel).replace(/ (\d+-minute)/, '<br>$1')}</p></a>
         <div class="reach"><p class="site"><a href="${contact.siteUrl}">${contact.site}</a></p><p class="mail"><a href="mailto:${contact.email}">${contact.email}</a></p></div>
         <p class="offices">Offices in ${esc(contact.offices.slice(0, -1).join(', '))} and ${esc(contact.offices.at(-1))}, Ohio</p>
       </div>
+      <a class="build" href="${B.build.url}" aria-label="BUILD, Business United In Leadership Development, ${B.build.urlLabel}">
+        <div class="build-head"><p class="build-word" aria-hidden="true">${B.build.letters.map(([l]) => `<b>${l}</b>`).join('')}</p><p class="build-full">${B.build.letters.map(([, w]) => esc(w)).join(' ')}</p></div>
+        <div class="build-copy"><p class="build-tag">${esc(B.build.tagline)}</p><p>${esc(B.build.body)}</p><p class="build-note">${esc(B.build.note)} <strong>${esc(B.build.urlLabel)}</strong></p></div>
+      </a>
       <div>
-        <div class="proposal"><h3>${esc(B.proposalHeading)}</h3><p>${esc(B.proposal)}</p></div>
         <div class="back-brand"><div class="logo">${logo}</div><span>Maple Creek Advisors</span></div>
       </div>
     </div>
@@ -125,6 +128,7 @@ ${readFileSync(join(here, 'styles.css'), 'utf8')}
       <p class="eyebrow">${esc(M.eyebrow)}</p>
       <h2 class="headline">${esc(M.headline)}</h2>
       <ol class="offers">${M.items.map(([k, v]) => `<li><b>${esc(k)}</b><p>${esc(v)}</p></li>`).join('')}</ol>
+      <div class="proposal"><h3>${esc(B.proposalHeading)}</h3><p>${esc(B.proposal)}</p></div>
       <p class="small">${esc(M.trademark)}</p>
     </div>
   </div>
