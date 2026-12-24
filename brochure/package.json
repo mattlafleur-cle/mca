@@ -1,0 +1,16 @@
+{
+  "name": "mca-brochure",
+  "private": true,
+  "type": "module",
+  "description": "Maple Creek Advisors 2027 services brochure: HTML/CSS source rendered to PDF with Playwright. Not part of the website build.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs",
+    "all": "node build.mjs && node check.mjs"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
+  }
+}
